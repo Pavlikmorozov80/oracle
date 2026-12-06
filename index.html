@@ -524,7 +524,7 @@ else rej(new Error("биржа ответила "+(x.status||"0")));});};
 x.onerror=function(){finish(function(){rej(new Error("сеть недоступна (XHR тоже)"));});};
 x.ontimeout=function(){finish(function(){rej(new Error("таймаут (XHR)"));});};
 x.send();});}
-function candlesUrl(t,board,from){return "https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/"+board+"/securities/"+t+"/candles.json?iss.meta=off&from="+from+"&interval=24";}
+function candlesUrl(t,board,from){return "https://iss.moex.com/iss/engines/stock/markets/shares/boards/"+board+"/securities/"+t+"/candles.json?iss.meta=off&from="+from+"&interval=24";}
 async function fetchCandles(t){
 var b=TICKERS[t].b,from=new Date(Date.now()-400*86400000).toISOString().slice(0,10),
 out=[],start=0,page=0,lastRaw=null;
