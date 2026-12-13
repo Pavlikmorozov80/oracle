@@ -33,7 +33,7 @@ body { display: flex; flex-direction: column; }
 
 .crown { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; flex-shrink: 0; }
 .sigil-row { display: flex; align-items: center; gap: 16px; }
-.astrolabe { position: relative; width: 48px; height: 48px; }
+.astrolabe { position: relative; width: 48px; height: 48px; flex: none; }
 .ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255, 215, 0, 0.2); }
 .ring.r1 { animation: spinCW 30s linear infinite; border-style: dashed; }
 .ring.r2 { inset: 6px; animation: spinCCW 22s linear infinite; border-color: rgba(255, 215, 0, 0.4); }
@@ -44,7 +44,7 @@ body { display: flex; flex-direction: column; }
 @keyframes heart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
 .brand { font-size: 24px; font-weight: 900; letter-spacing: 7px; line-height: 1; color: var(--gold-hi); text-shadow: 0 0 18px rgba(255,215,0,0.4); }
 .brand-sub { font-size: 9px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-top: 5px; font-weight: 800; opacity: 0.8; }
-.phase-pill { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1px; font-weight: 700; padding: 6px 12px; border-radius: 14px; background: rgba(0,0,0,0.8); border: 1px solid var(--line); color: var(--dim); transition: all 0.4s; }
+.phase-pill { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1px; font-weight: 700; padding: 6px 12px; border-radius: 14px; background: rgba(0,0,0,0.8); border: 1px solid var(--line); color: var(--dim); transition: all 0.4s; white-space: nowrap; flex: none; }
 .phase-pill.open { color: var(--green); border-color: rgba(0, 255, 136, 0.4); box-shadow: 0 0 15px rgba(0, 255, 136, 0.2); }
 .phase-pill.evening { color: var(--gold); border-color: rgba(255, 215, 0, 0.4); }
 .phase-pill.closed { color: var(--red); border-color: rgba(255, 51, 102, 0.3); }
@@ -89,7 +89,7 @@ body { display: flex; flex-direction: column; }
 .now-summary .tile .v.red { color: var(--red); }
 
 .scoreboard { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; padding: 20px; }
-.score-item { text-align: center; position: relative; padding: 10px; border-radius: 16px; transition: background 0.5s; }
+.score-item { text-align: center; position: relative; padding: 10px; border-radius: 16px; transition: background 0.5s; min-width: 0; }
 .score-item.leader { background: rgba(255, 255, 255, 0.03); }
 .eye-container { position: relative; width: 70px; height: 70px; margin: 0 auto 12px; display: flex; justify-content: center; align-items: center; }
 .score-item.leader .eye-container::after { content: "👑"; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 22px; animation: crownFloat 3s ease-in-out infinite; filter: drop-shadow(0 0 10px var(--gold)); }
@@ -112,7 +112,7 @@ body { display: flex; flex-direction: column; }
 .score-pf.good { color: var(--green); }
 .score-pf.bad { color: var(--red); }
 .score-pf.neutral { color: var(--dim); }
-.score-cash { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text); margin-top: 4px; }
+.score-cash { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; }
 .score-cash.pos { color: var(--green); }
 .score-cash.neg { color: var(--red); }
 .score-trades { font-size: 9px; color: var(--dim); margin-top: 4px; }
@@ -168,7 +168,7 @@ body { display: flex; flex-direction: column; }
 .track { height: 5px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden; display: flex; gap: 2px; }
 .conf-seg { flex: 1; height: 100%; background: rgba(255,255,255,0.02); }
 .conf-seg.on { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
-.swipe-hint { font-size: 10px; font-family: var(--font-mono); color: var(--dim); cursor: pointer; }
+.swipe-hint { font-size: 10px; font-family: var(--font-mono); color: var(--dim); cursor: pointer; flex: none; }
 
 .tabbar { display: flex; position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 8px; flex-shrink: 0; box-shadow: 0 15px 50px rgba(0,0,0,0.95); }
 .tab-ind { position: absolute; top: 8px; bottom: 8px; left: 8px; width: 60px; border-radius: 12px; background: linear-gradient(180deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.02)); border: 1px solid rgba(255, 215, 0, 0.3); transition: all 0.45s cubic-bezier(0.22,1,0.36,1); pointer-events: none; }
@@ -199,11 +199,38 @@ body { display: flex; flex-direction: column; }
 .equity-wrap .k { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
 .equity-svg { width: 100%; height: 80px; display: block; }
 .trade-history { padding: 0 20px 20px; max-height: 260px; overflow-y: auto; }
-.trade-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.06); font-family: var(--font-mono); font-size: 11px; }
+.trade-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.06); font-family: var(--font-mono); font-size: 11px; gap: 8px; }
 .trade-row .t { color: var(--text); }
 .trade-row .d { color: var(--dim); }
 .trade-row .pct.pos { color: var(--green); }
 .trade-row .pct.neg { color: var(--red); }
+
+/* мобильная вёрстка: узкие экраны */
+@media (max-width: 480px){
+  .hall { padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px)); gap: 10px; }
+  .crown { padding: 12px 14px; }
+  .astrolabe { width: 38px; height: 38px; }
+  .brand { font-size: 17px; letter-spacing: 4px; }
+  .brand-sub { font-size: 8px; letter-spacing: 3px; }
+  .deck { padding: 14px; }
+  .dials { flex-direction: column; gap: 10px; }
+  .dial input { font-size: 16px; padding: 12px; }
+  #btn-awaken { font-size: 15px; letter-spacing: 5px; padding: 16px; }
+  .scoreboard { padding: 12px; gap: 6px; }
+  .eye-container { width: 50px; height: 50px; margin-bottom: 8px; }
+  .score-item.leader .eye-container::after { font-size: 16px; top: -12px; }
+  .score-pf { font-size: 13px; }
+  .score-cash { font-size: 9px; }
+  .score-trades { font-size: 8px; }
+  .rune { padding: 14px; }
+  .rune-top { padding-right: 96px; }
+  .rune-tick { font-size: 18px; }
+  .direction-badge { font-size: 16px; padding: 6px 10px; }
+  .live-price { font-size: 18px; }
+  .court-grid { padding: 12px; }
+  .court-tile .v { font-size: 15px; }
+  .tab { letter-spacing: 0.5px; font-size: 9px; }
+}
 </style>
 </head>
 <body>
@@ -340,7 +367,7 @@ body { display: flex; flex-direction: column; }
 var FEE_PCT = 0.0005, SLIP_PCT = 0.0005, COST_RT = 2 * (FEE_PCT + SLIP_PCT);
 var ATR_STOP = 2.5, ATR_TAKE = 5.0, HOLD_MAX = 5;
 var MAX_POS = 4, RISK_DEFAULT = 2, STAKE_CAP = 0.20, MIN_STAKE = 500;
-var MIN_CANDLES = 80, INTERVAL = 10, START_CASH = 100000;   // ← ПРАВКА 1: было 15, у MOEX нет 15-минутных свечей
+var MIN_CANDLES = 80, INTERVAL = 10, START_CASH = 100000;   // ← ИСПРАВЛЕНО: у MOEX нет 15-минутных свечей
 var BORROW_POWER = 0.5, ATR_N = 14, BRONZE_RANGE_MAX = 0.7;
 var EYE_NAMES = { gold: "Золотая", silver: "Серебряная", bronze: "Бронзовая" };
 
@@ -548,7 +575,7 @@ function openPosition(eyeName, sig, ticker, entry, stop, take, candleD, history,
     journal(EYE_NAMES[eyeName] + (isBorrowedType(sig.type) ? " (заимств.): " : ": ") +
         (sig.signal > 0 ? "лонг " : "шорт ") + ticker +
         " по " + fmt(entry) + " · " + shares + " шт · на " + fmt(shares * entry, 0) + " ₽", "ok");
-    if(!window._running) ORACLE_SOUND.up();   // ← ПРАВКА 2: во время реконструкции прошлого звук молчит
+    if(!window._running) ORACLE_SOUND.up();   // ← ИСПРАВЛЕНО: реконструкция прошлого молчит
     return p;
 }
 function closePosition(eyeName, p, price, kind, candleD){
@@ -571,8 +598,7 @@ function closePosition(eyeName, p, price, kind, candleD){
     journal(EYE_NAMES[eyeName] + ": " + p.t +
         (kind === "take" ? " → тейк " : kind === "stop" ? " → стоп " : kind === "manual" ? " → сдано " : " → сгорело по времени ") +
         fmt(price) + " · " + (pnl >= 0 ? "+" : "") + fmt(pnl, 0) + " ₽", pnl >= 0 ? "ok" : "err");
-    // ← ПРАВКА 3: звучит только на живых сделках, не при прокрутке истории
-    if(!window._running) { if(pnl >= 0) ORACLE_SOUND.up(); else ORACLE_SOUND.down(); }
+    if(!window._running) { if(pnl >= 0) ORACLE_SOUND.up(); else ORACLE_SOUND.down(); }   // ← ИСПРАВЛЕНО: тихая реконструкция
     return rec;
 }
 
@@ -757,32 +783,32 @@ function fmtSpan(ms){
     return d + " дн " + (h % 24) + " ч";
 }
 
-// ВШИТЫЙ ПРОКСИ С АВТОПЕРЕКЛЮЧЕНИЕМ
+// ТРИ ДОРОГИ К БИРЖЕ: 1 — прямо к MOEX, 2 — свой worker, 3 — резервный прокси
+// ← ИСПРАВЛЕНО: раньше первой шла только прокси-дорога, и её смерть ослепляла Оракула
 var PROXY_BASE = "https://hidden-mud-1f4b.mordvinoff80.workers.dev/?url=";
 var FALLBACK_PROXY = "https://api.allorigins.win/raw?url=";
 
-function fetchJson(url, useFallback){
+function fetchJson(url, mode){
     return new Promise(function(res, rej){
-        try{
-            var base = useFallback ? FALLBACK_PROXY : PROXY_BASE;
-            var target = base + encodeURIComponent(url);
-            var x = new XMLHttpRequest();
-            x.open("GET", target, true); x.timeout = 14000;
-            x.onload = function(){
-                var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && x.responseText);
-                if(ok){ try{ res(JSON.parse(x.responseText)); } catch(e){ rej(new Error("битый ответ")); } }
-                else rej(new Error("биржа " + (x.status || "0")));
-            };
-            x.onerror = function(){ rej(new Error("сеть")); };
-            x.ontimeout = function(){ rej(new Error("таймаут")); };
-            x.send();
-        }catch(e){ rej(new Error("сеть")); }
+        var target = mode === 1 ? url :
+            (mode === 2 ? PROXY_BASE + encodeURIComponent(url)
+                        : FALLBACK_PROXY + encodeURIComponent(url));
+        var x = new XMLHttpRequest();
+        x.open("GET", target, true); x.timeout = 14000;
+        x.onload = function(){
+            var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && x.responseText);
+            if(ok){ try{ res(JSON.parse(x.responseText)); } catch(e){ rej(new Error("битый ответ")); } }
+            else rej(new Error("биржа " + (x.status || "0")));
+        };
+        x.onerror = function(){ rej(new Error("сеть")); };
+        x.ontimeout = function(){ rej(new Error("таймаут")); };
+        x.send();
     });
 }
 function fetchSmart(url){
-    return fetchJson(url, false).catch(function(){
-        return fetchJson(url, true);
-    });
+    return fetchJson(url, 1)
+        .catch(function(){ return fetchJson(url, 2); })
+        .catch(function(){ return fetchJson(url, 3); });
 }
 
 function fetchCandlesRange(t, board, from, pages){
