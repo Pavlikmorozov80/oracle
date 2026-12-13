@@ -367,7 +367,7 @@ body { display: flex; flex-direction: column; }
 var FEE_PCT = 0.0005, SLIP_PCT = 0.0005, COST_RT = 2 * (FEE_PCT + SLIP_PCT);
 var ATR_STOP = 2.5, ATR_TAKE = 5.0, HOLD_MAX = 5;
 var MAX_POS = 4, RISK_DEFAULT = 2, STAKE_CAP = 0.20, MIN_STAKE = 500;
-var MIN_CANDLES = 80, INTERVAL = 10, START_CASH = 100000;   // ← ИСПРАВЛЕНО: у MOEX нет 15-минутных свечей
+var MIN_CANDLES = 80, INTERVAL = 10, START_CASH = 100000;   // у MOEX нет 15-минутных свечей
 var BORROW_POWER = 0.5, ATR_N = 14, BRONZE_RANGE_MAX = 0.7;
 var EYE_NAMES = { gold: "Золотая", silver: "Серебряная", bronze: "Бронзовая" };
 
@@ -384,7 +384,7 @@ function cssEscape(s){ if(window.CSS && CSS.escape) return CSS.escape(s); return
 function candleDateOnly(d){ return String(d).slice(0, 10); }
 
 var KEY = "oracle_investor_22";
-var CACHE_KEY = "oracle22_cache";
+var CACHE_KEY = "oracle22_cache_v10";   // ← ИСПРАВЛЕНО: в имени кэша живёт интервал, старые свечи не подмешаются
 var GEN_KEY = "oracle22_gen";
 
 function freshEye(cash){ return { cash: cash || START_CASH, positions: [], closed: [], peak: cash || START_CASH, born: Date.now() }; }
@@ -431,12 +431,14 @@ function journal(msg, kind){
     save();
 }
 
+// ← ИСПРАВЛЕНО: счёт = касса + бумажное состояние. Лонг — акции по текущей цене,
+// шорт — залог с результатом. Покупка больше не выглядит как потеря.
 function equityOf(eye, quotes){
     var eq = eye.cash;
     eye.positions.forEach(function(p){
         var q = quotes && quotes[p.t];
         var price = (q && q.p > 0) ? q.p : p.entry;
-        eq += p.dir * p.shares * (price - p.entry);
+        eq += p.dir > 0 ? p.shares * price : p.shares * (2 * p.entry - price);
     });
     return eq;
 }
@@ -575,7 +577,7 @@ function openPosition(eyeName, sig, ticker, entry, stop, take, candleD, history,
     journal(EYE_NAMES[eyeName] + (isBorrowedType(sig.type) ? " (заимств.): " : ": ") +
         (sig.signal > 0 ? "лонг " : "шорт ") + ticker +
         " по " + fmt(entry) + " · " + shares + " шт · на " + fmt(shares * entry, 0) + " ₽", "ok");
-    if(!window._running) ORACLE_SOUND.up();   // ← ИСПРАВЛЕНО: реконструкция прошлого молчит
+    if(!window._running) ORACLE_SOUND.up();   // тихая реконструкция прошлого не звучит
     return p;
 }
 function closePosition(eyeName, p, price, kind, candleD){
@@ -598,7 +600,7 @@ function closePosition(eyeName, p, price, kind, candleD){
     journal(EYE_NAMES[eyeName] + ": " + p.t +
         (kind === "take" ? " → тейк " : kind === "stop" ? " → стоп " : kind === "manual" ? " → сдано " : " → сгорело по времени ") +
         fmt(price) + " · " + (pnl >= 0 ? "+" : "") + fmt(pnl, 0) + " ₽", pnl >= 0 ? "ok" : "err");
-    if(!window._running) { if(pnl >= 0) ORACLE_SOUND.up(); else ORACLE_SOUND.down(); }   // ← ИСПРАВЛЕНО: тихая реконструкция
+    if(!window._running) { if(pnl >= 0) ORACLE_SOUND.up(); else ORACLE_SOUND.down(); }   // тишина при докрутке
     return rec;
 }
 
@@ -721,20 +723,21 @@ function resetRace(){
 var cacheAll = {};
 try{ var cc0 = JSON.parse(localStorage.getItem(CACHE_KEY)); if(cc0) cacheAll = cc0; }catch(e){}
 function cachePut(t, candles){
-    cacheAll[t] = { lastDate: candles.length ? candles[candles.length-1].d : today(), candles: candles, savedAt: today() };
+    cacheAll[t] = { lastDate: candles.length ? candles[candles.length-1].d : today(), candles: candles, savedAt: today(), ivl: INTERVAL };   // ← ИСПРАВЛЕНО: метка интервала
     try{ localStorage.setItem(CACHE_KEY, JSON.stringify(cacheAll)); }
     catch(e){ cachePrune(); try{ localStorage.setItem(CACHE_KEY, JSON.stringify(cacheAll)); }catch(e2){} }
 }
 function cacheGet(t){
     var c = cacheAll[t];
     if(!c || !c.lastDate || !(c.candles && c.candles.length >= MIN_CANDLES)) return null;
+    if(c.ivl !== INTERVAL) return null;   // ← ИСПРАВЛЕНО: чужой интервал — кэш отбрасывается
     if(daysAgo(c.lastDate) > 3) return null;
     return c.candles;
 }
 function cachePrune(){
     Object.keys(cacheAll).forEach(function(k){
         var c = cacheAll[k];
-        if(!c || !c.savedAt || daysAgo(c.savedAt) > 7) delete cacheAll[k];
+        if(!c || !c.savedAt || daysAgo(c.savedAt) > 7 || c.ivl !== INTERVAL) delete cacheAll[k];
     });
     try{ localStorage.setItem(CACHE_KEY, JSON.stringify(cacheAll)); }catch(e){}
 }
@@ -784,7 +787,6 @@ function fmtSpan(ms){
 }
 
 // ТРИ ДОРОГИ К БИРЖЕ: 1 — прямо к MOEX, 2 — свой worker, 3 — резервный прокси
-// ← ИСПРАВЛЕНО: раньше первой шла только прокси-дорога, и её смерть ослепляла Оракула
 var PROXY_BASE = "https://hidden-mud-1f4b.mordvinoff80.workers.dev/?url=";
 var FALLBACK_PROXY = "https://api.allorigins.win/raw?url=";
 
@@ -1677,3 +1679,4 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 </body>
 </html>
+
