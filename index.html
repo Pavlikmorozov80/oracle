@@ -89,7 +89,8 @@ body { display: flex; flex-direction: column; }
 .now-summary .tile .v.red { color: var(--red); }
 
 .scoreboard { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; padding: 20px; }
-.score-item { text-align: center; position: relative; padding: 10px; border-radius: 16px; transition: background 0.5s; min-width: 0; }
+.score-item { text-align: center; position: relative; padding: 10px; border-radius: 16px; transition: background 0.5s; min-width: 0; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.score-item:hover { background: rgba(255, 255, 255, 0.02); }
 .score-item.leader { background: rgba(255, 255, 255, 0.03); }
 .eye-container { position: relative; width: 70px; height: 70px; margin: 0 auto 12px; display: flex; justify-content: center; align-items: center; }
 .score-item.leader .eye-container::after { content: "👑"; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 22px; animation: crownFloat 3s ease-in-out infinite; filter: drop-shadow(0 0 10px var(--gold)); }
@@ -103,6 +104,7 @@ body { display: flex; flex-direction: column; }
 .eye.bronze { background: radial-gradient(circle at 30% 30%, #ffb870, #cd7f32, #8b4513); box-shadow: 0 0 var(--glow, 30px) rgba(205, 127, 50, 0.6), inset 0 0 20px rgba(255,255,255,0.5); }
 .eye.sad { animation: sadPulse 3s infinite; }
 @keyframes sadPulse { 50% { filter: saturate(0.2) brightness(0.4); } }
+.eye.notice { filter: brightness(1.6) saturate(1.4) !important; }
 @keyframes pupil-move { 0% { transform: translate(-10%, 0); } 50% { transform: translate(10%, 0); } 100% { transform: translate(-10%, 0); } }
 
 .score-name { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; font-weight: 800; }
@@ -116,6 +118,7 @@ body { display: flex; flex-direction: column; }
 .score-cash.pos { color: var(--green); }
 .score-cash.neg { color: var(--red); }
 .score-trades { font-size: 9px; color: var(--dim); margin-top: 4px; }
+.score-tap-hint { font-size: 8px; letter-spacing: 1px; color: var(--dim); opacity: 0.55; margin-top: 6px; text-transform: uppercase; }
 
 .rune { background: linear-gradient(180deg, rgba(20, 20, 35, 0.7), rgba(5, 5, 10, 0.98)); border: 1px solid var(--line); border-left: 5px solid var(--dim); border-radius: 16px; padding: 18px; animation: rise 0.7s cubic-bezier(0.22,1,0.36,1) both; position: relative; overflow: hidden; touch-action: pan-y; }
 .rune.gold { border-left-color: var(--gold); }
@@ -205,6 +208,24 @@ body { display: flex; flex-direction: column; }
 .trade-row .pct.pos { color: var(--green); }
 .trade-row .pct.neg { color: var(--red); }
 
+/* ===== ОКО: личное досье глаза (панель поверх) ===== */
+.eye-modal { position: fixed; inset: 0; z-index: 50; background: rgba(2, 2, 10, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity 0.35s ease; display: flex; align-items: flex-end; }
+.eye-modal.show { opacity: 1; pointer-events: auto; }
+.eye-modal-card { position: relative; width: 100%; max-width: 600px; margin: 0 auto; max-height: 92%; overflow-y: auto; scrollbar-width: none; background: linear-gradient(180deg, #0d0d1a, #050509); border: 1px solid var(--line); border-bottom: none; border-radius: 24px 24px 0 0; padding: 20px 18px calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateY(100%); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 -20px 60px rgba(0,0,0,0.9); }
+.eye-modal.show .eye-modal-card { transform: translateY(0); }
+.eye-modal-card::-webkit-scrollbar { display: none; }
+.eye-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--dim); font-size: 15px; cursor: pointer; z-index: 5; transition: all 0.3s; }
+.eye-close:hover { color: var(--gold); border-color: var(--gold); }
+.eye-grab { width: 44px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.12); margin: 0 auto 16px; }
+.eye-portrait-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.eye-portrait-row .eye-container { width: 84px; height: 84px; margin: 0; flex: none; }
+.eye-modal-name { font-family: var(--font-disp); font-size: 24px; font-weight: 900; color: var(--gold-hi); letter-spacing: 2px; text-shadow: 0 0 14px rgba(255,215,0,0.4); }
+.eye-modal-nature { font-size: 11px; color: var(--dim); line-height: 1.7; margin-top: 6px; font-style: italic; }
+.eye-modal-crown { font-size: 12px; color: var(--gold); margin-top: 4px; letter-spacing: 1px; }
+.eye-stats { padding: 0; margin-bottom: 4px; }
+.eye-section-note { padding: 2px 4px 10px; font-size: 10px; color: var(--dim); font-family: var(--font-mono); }
+.eye-borrow-line { margin: 12px 4px 4px; padding: 10px 14px; background: rgba(181, 92, 255, 0.06); border: 1px dashed rgba(181, 92, 255, 0.4); border-radius: 10px; font-size: 11px; color: var(--purple); font-family: var(--font-mono); }
+
 /* мобильная вёрстка: узкие экраны */
 @media (max-width: 480px){
   .hall { padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px)); gap: 10px; }
@@ -222,6 +243,7 @@ body { display: flex; flex-direction: column; }
   .score-pf { font-size: 13px; }
   .score-cash { font-size: 9px; }
   .score-trades { font-size: 8px; }
+  .score-tap-hint { font-size: 7px; }
   .rune { padding: 14px; }
   .rune-top { padding-right: 96px; }
   .rune-tick { font-size: 18px; }
@@ -230,6 +252,9 @@ body { display: flex; flex-direction: column; }
   .court-grid { padding: 12px; }
   .court-tile .v { font-size: 15px; }
   .tab { letter-spacing: 0.5px; font-size: 9px; }
+  .eye-modal-card { padding: 16px 14px calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .eye-portrait-row .eye-container { width: 64px; height: 64px; }
+  .eye-modal-name { font-size: 20px; }
 }
 </style>
 </head>
@@ -278,7 +303,7 @@ body { display: flex; flex-direction: column; }
             <div class="pane-title">Гонка глаз · счеты в деньгах</div>
             <div class="glass">
                 <div class="scoreboard" id="scoreboard">
-                    <div class="score-item gold" id="score-gold">
+                    <div class="score-item gold" id="score-gold" data-eye="gold">
                         <div class="eye-container">
                             <div class="eye gold"><div class="glint"></div></div>
                         </div>
@@ -286,8 +311,9 @@ body { display: flex; flex-direction: column; }
                         <div class="score-pf neutral" id="pf-gold">—</div>
                         <div class="score-cash" id="cash-gold">—</div>
                         <div class="score-trades" id="tr-gold">0 сделок</div>
+                        <div class="score-tap-hint">коснись · досье</div>
                     </div>
-                    <div class="score-item silver" id="score-silver">
+                    <div class="score-item silver" id="score-silver" data-eye="silver">
                         <div class="eye-container">
                             <div class="eye silver"><div class="glint"></div></div>
                         </div>
@@ -295,8 +321,9 @@ body { display: flex; flex-direction: column; }
                         <div class="score-pf neutral" id="pf-silver">—</div>
                         <div class="score-cash" id="cash-silver">—</div>
                         <div class="score-trades" id="tr-silver">0 сделок</div>
+                        <div class="score-tap-hint">коснись · досье</div>
                     </div>
-                    <div class="score-item bronze" id="score-bronze">
+                    <div class="score-item bronze" id="score-bronze" data-eye="bronze">
                         <div class="eye-container">
                             <div class="eye bronze"><div class="glint"></div></div>
                         </div>
@@ -304,6 +331,7 @@ body { display: flex; flex-direction: column; }
                         <div class="score-pf neutral" id="pf-bronze">—</div>
                         <div class="score-cash" id="cash-bronze">—</div>
                         <div class="score-trades" id="tr-bronze">0 сделок</div>
+                        <div class="score-tap-hint">коснись · досье</div>
                     </div>
                 </div>
                 <div style="padding:0 20px 20px; text-align:center; font-size:11px; color:var(--dim);" id="leader-info">
@@ -359,6 +387,28 @@ body { display: flex; flex-direction: column; }
         <button class="tab" data-tab="memory"><span class="ic">✦</span>Память</button>
     </div>
 </div>
+
+<!-- ОКО: личное досье глаза -->
+<div id="eye-modal" class="eye-modal">
+    <div class="eye-modal-card" id="eye-modal-card">
+        <div class="eye-grab"></div>
+        <button class="eye-close" id="eye-close">✕</button>
+        <div class="eye-portrait-row">
+            <div class="eye-container"><div class="eye gold" id="eye-portrait"><div class="glint"></div></div></div>
+            <div>
+                <div class="eye-modal-name" id="eye-modal-name">—</div>
+                <div class="eye-modal-nature" id="eye-modal-nature">—</div>
+                <div class="eye-modal-crown" id="eye-modal-crown"></div>
+            </div>
+        </div>
+        <div class="court-grid eye-stats" id="eye-stats"></div>
+        <div class="eye-borrow-line hidden" id="eye-borrow-line"></div>
+        <div class="pane-title">Позиции глаза</div>
+        <div id="eye-positions" style="display:flex; flex-direction:column; gap:12px; padding:10px 4px;"></div>
+        <div class="pane-title">Летопись глаза</div>
+        <div id="eye-history" class="trade-history" style="padding:8px 4px 0;"></div>
+    </div>
+</div>
 <script>
 "use strict";
 
@@ -371,6 +421,11 @@ var MAX_POS = 4, RISK_DEFAULT = 2, STAKE_CAP = 0.20, MIN_STAKE = 500;
 var MIN_CANDLES = 80, INTERVAL = 10, START_CASH = 100000;
 var BORROW_POWER = 0.5, ATR_N = 14, BRONZE_RANGE_MAX = 0.7;
 var EYE_NAMES = { gold: "Золотая", silver: "Серебряная", bronze: "Бронзовая" };
+var EYE_NATURES = {
+    gold: "Смотрит на тени свечей. Не любит шумных рынков — входит только там, где тихо и кто-то оставил след.",
+    silver: "Чует сжатие волны. Терпелива: ждёт, пока рынок задремлет, и заходит на самом дне или на самой вершине.",
+    bronze: "Слушает толпу. Если объём кричит, а цена стоит — она уже в сделке. Импульсивна, но дисциплинирована."
+};
 
 function $(id){ return document.getElementById(id); }
 function fmt(x, n){ if(x == null || !isFinite(x)) return "—"; n = (n === undefined) ? 2 : n; return x.toLocaleString("ru-RU", { minimumFractionDigits: n, maximumFractionDigits: n }); }
@@ -602,6 +657,7 @@ function closePosition(eyeName, p, price, kind, candleD){
         (kind === "take" ? " → тейк " : kind === "stop" ? " → стоп " : kind === "manual" ? " → сдано " : " → сгорело по времени ") +
         fmt(price) + " · " + (pnl >= 0 ? "+" : "") + fmt(pnl, 0) + " ₽", pnl >= 0 ? "ok" : "err");
     if(!window._running) { if(pnl >= 0) ORACLE_SOUND.up(); else ORACLE_SOUND.down(); }
+    if(window.__eyeModalOpen === eyeName && typeof renderEye === "function") renderEye(eyeName);
     return rec;
 }
 
@@ -732,7 +788,7 @@ function cacheGet(t){
     var c = cacheAll[t];
     if(!c || !c.lastDate || !(c.candles && c.candles.length >= MIN_CANDLES)) return null;
     if(c.ivl !== INTERVAL) return null;
-    if(daysAgo(c.lastDate) > 3) return null;
+    if(daysAgo(candleDateOnly(c.lastDate)) > 3) return null;
     return c.candles;
 }
 function cachePrune(){
@@ -760,7 +816,7 @@ var ORACLE_SOUND = {
 };
 
 // ==========================================
-// СЕТЬ MOEX: ПЯТЬ ДОРОГ + ДИАГНОСТИКА
+// СЕТЬ MOEX: ЧЕТЫРЕ ЖИВЫЕ ДОРОГИ + ДИАГНОСТИКА
 // ==========================================
 function moscowStamp(){
     try{
@@ -787,12 +843,11 @@ function fmtSpan(ms){
     return d + " дн " + (h % 24) + " ч";
 }
 
-// ПЯТЬ ДОРОГ К БИРЖЕ: 1 — прямо к MOEX, 2 — свой worker (если воскресите),
-// 3–5 — публичные посредники. Мёртвая дорога просто выпадает из списка.
-var ROAD_NAMES = ["прямая к MOEX", "свой worker", "allorigins", "corsproxy", "codetabs"];
+// ЧЕТЫРЕ ДОРОГИ К БИРЖЕ: 1 — прямо к MOEX, 2–4 — публичные посредники.
+// Мёртвый worker убран по итогам аудита: домен больше не существует.
+var ROAD_NAMES = ["прямая к MOEX", "allorigins", "corsproxy", "codetabs"];
 var ROADS = [
     function(url){ return url; },
-    function(url){ return "https://hidden-mud-1f4b.mordvinoff80.workers.dev/?url=" + encodeURIComponent(url); },
     function(url){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(url); },
     function(url){ return "https://corsproxy.io/?" + encodeURIComponent(url); },
     function(url){ return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url); }
@@ -845,7 +900,7 @@ async function runRoadDiagnostics(){
         }catch(e){
             verdict = "не прошла · " + (e.message || "сбой");
         }
-        journal("дорога «" + ROAD_NAMES[k] + "»: " + verdict, alive && verdict.indexOf("ЖИВА") === 0 ? "ok" : "err");
+        journal("дорога «" + ROAD_NAMES[k] + "»: " + verdict, verdict.indexOf("ЖИВА") === 0 ? "ok" : "err");
     }
     journal(alive ? "диагностика завершена: живых дорог " + alive + " из " + ROADS.length : "все дороги мертвы — проверьте интернет", alive ? "ok" : "err");
     if(alive) ORACLE_SOUND.up(); else ORACLE_SOUND.down();
@@ -911,7 +966,8 @@ function fetchQuotes(list){
             var q = {};
             if(!raw || !raw.marketdata || !raw.marketdata.columns) return q;
             var cols = raw.marketdata.columns;
-            var iS = cols.indexOf("SECID"), iP = cols.indexOf("LASTTOPRICE"), iL = cols.indexOf("LAST"), iC = cols.indexOf("LASTCHANGEPRC");
+            var iS = cols.indexOf("SECID"), iP = cols.indexOf("LASTTOPRICE"), iL = cols.indexOf("LAST");
+            var iC = cols.indexOf("LASTCHANGEPRCNT"); if(iC < 0) iC = cols.indexOf("LASTCHANGEPRC");
             raw.marketdata.data.forEach(function(r){
                 var pr = (iP >= 0 && r[iP] != null) ? r[iP] : ((iL >= 0 && r[iL] != null) ? r[iL] : null);
                 q[r[iS]] = { p: pr, ch: (iC >= 0 && r[iC] != null) ? r[iC] : null };
@@ -1127,6 +1183,7 @@ async function liveTick(){
             if(typeof renderTraces === "function") renderTraces();
             if(typeof renderScoreboard === "function") renderScoreboard();
             if(typeof renderCourt === "function") renderCourt();
+            if(window.__eyeModalOpen && typeof renderEye === "function") renderEye(window.__eyeModalOpen);
         } else if(typeof updateLivePricesUI === "function"){
             updateLivePricesUI(quotes);
         }
@@ -1339,6 +1396,69 @@ function renderNow(res){
     el.innerHTML = base + pulseHtml + extra;
 }
 
+// Карточка позиции: одна на вкладку «Позиции» и на досье глаза
+function buildRune(p, idx){
+    var quotes = window._lastQuotes || {};
+    var curPrice = quotes[p.t] && quotes[p.t].p > 0 ? quotes[p.t].p : p.entry;
+    var chg = quotes[p.t] && quotes[p.t].ch ? quotes[p.t].ch : 0;
+    var chClass = chg > 0 ? "up" : (chg < 0 ? "down" : "");
+    var pnlNow = p.dir * p.shares * (curPrice - p.entry);
+    var eyeLabel = EYE_NAMES[p.eye] + (isBorrowedType(p.type) ? " · заимств." : "");
+    var daysHeld = p.daysHeld || 0;
+    var card = document.createElement("div");
+    card.className = "rune " + p.eye;
+    card.style.animationDelay = (idx * 50) + "ms";
+    card.innerHTML =
+        (p.dir > 0
+            ? '<div class="direction-badge long"><span class="arr">↑</span>LONG</div>'
+            : '<div class="direction-badge short"><span class="arr">↓</span>SHORT</div>') +
+        '<div class="rune-top">' +
+            '<div class="rune-name"><div class="rune-tick">' + p.t + '</div><div class="rune-org">' + tickerName(p.t) + ' · ' + eyeLabel + '</div></div>' +
+        '</div>' +
+        '<div class="rune-live"><span class="live-arrow ' + chClass + '" data-ticker="' + cssEscape(p.t) + '">' + (chg > 0 ? "↑" : chg < 0 ? "↓" : "→") + '</span><span class="live-price ' + chClass + '" data-ticker="' + cssEscape(p.t) + '">' + fmt(curPrice) + '</span></div>' +
+        '<div class="pnl-line"><span class="k">P&L сейчас</span><span class="v ' + (pnlNow >= 0 ? "pos" : "neg") + '">' + (pnlNow >= 0 ? "+" : "") + fmt(pnlNow, 0) + ' ₽</span></div>' +
+        '<div class="progress-live">' +
+            '<div class="pl-labels"><span>до стопа ' + fmt(Math.abs((curPrice - p.stop) / curPrice * 100), 2) + '%</span><span>до тейка ' + fmt(Math.abs((p.take - curPrice) / curPrice * 100), 2) + '%</span></div>' +
+            '<div class="pl-track"><div class="pl-fill" data-key="' + cssEscape(p.key) + '" style="width:' + Math.round(clamp((curPrice - p.stop) / ((p.take - p.stop) || 1), 0, 1) * 100) + '%"></div></div>' +
+        '</div>' +
+        '<div class="chart-container"><canvas data-chart="' + cssEscape(p.key) + '" style="width:100%; height:180px; display:block;"></canvas></div>' +
+        '<div class="ritual-seal"><span class="icon">👁</span><span class="text">' + p.reason + '</span></div>' +
+        '<div class="rune-grid">' +
+            '<div><div class="rune-k">вход</div><div class="rune-v gold">' + fmt(p.entry) + '</div></div>' +
+            '<div><div class="rune-k">стоп</div><div class="rune-v down">' + fmt(p.stop) + '</div></div>' +
+            '<div><div class="rune-k">тейк</div><div class="rune-v green">' + fmt(p.take) + '</div></div>' +
+            '<div><div class="rune-k">объём</div><div class="rune-v">' + fmt(p.shares * p.entry, 0) + ' ₽</div></div>' +
+            '<div><div class="rune-k">штук</div><div class="rune-v">' + p.shares + '</div></div>' +
+            '<div><div class="rune-k">дней</div><div class="rune-v">' + daysHeld + '/' + HOLD_MAX + '</div></div>' +
+        '</div>' +
+        '<div class="rune-foot">' +
+            '<div class="conf-block"><div class="conf-k">уверенность ' + Math.round(p.strength * 100) + '%</div><div class="track">' + Array(10).fill(0).map(function(_, i){ return '<span class="conf-seg' + (i < Math.round(p.strength * 10) ? " on" : "") + '"></span>'; }).join("") + '</div></div>' +
+            '<span class="swipe-hint">← сдай позицию</span>' +
+        '</div>';
+    var cv = card.querySelector("canvas");
+    if(cv){
+        var arr = cacheGet(p.t) || p.history;
+        if(arr) drawMarker(cv, arr, p, quotes);
+    }
+    function manualClose(){
+        var q = window._lastQuotes && window._lastQuotes[p.t] && window._lastQuotes[p.t].p > 0 ? window._lastQuotes[p.t].p : p.entry;
+        closePosition(p.eye, p, q, "manual", today());
+        renderTraces(); renderScoreboard(); renderCourt(); renderJournal();
+    }
+    var sx = 0, dx = 0, dragging = false;
+    card.addEventListener("touchstart", function(e){ sx = e.touches[0].clientX; dx = 0; dragging = true; card.style.transition = "none"; }, { passive: true });
+    card.addEventListener("touchmove", function(e){ if(!dragging) return; dx = e.touches[0].clientX - sx; if(dx < 0) card.style.transform = "translateX(" + Math.max(dx, -120) + "px)"; }, { passive: true });
+    card.addEventListener("touchend", function(){
+        dragging = false;
+        if(dx < -70){
+            card.style.transform = ""; card.classList.add("leaving");
+            setTimeout(manualClose, 250);
+        } else { card.style.transition = "transform 0.25s"; card.style.transform = "translateX(0)"; }
+    });
+    card.querySelector(".swipe-hint").addEventListener("click", manualClose);
+    return card;
+}
+
 function renderTraces(){
     var container = $("paths-container"); if(!container) return;
     var all = [];
@@ -1352,70 +1472,7 @@ function renderTraces(){
         return;
     }
     container.innerHTML = "";
-    var quotes = window._lastQuotes || {};
-    all.forEach(function(p, idx){
-        var curPrice = quotes[p.t] && quotes[p.t].p > 0 ? quotes[p.t].p : p.entry;
-        var chg = quotes[p.t] && quotes[p.t].ch ? quotes[p.t].ch : 0;
-        var chClass = chg > 0 ? "up" : (chg < 0 ? "down" : "");
-        var pnlNow = p.dir * p.shares * (curPrice - p.entry);
-        var eyeLabel = EYE_NAMES[p.eye] + (isBorrowedType(p.type) ? " · заимств." : "");
-        var daysHeld = p.daysHeld || 0;
-        var card = document.createElement("div");
-        card.className = "rune " + p.eye;
-        card.style.animationDelay = (idx * 50) + "ms";
-        card.innerHTML =
-            (p.dir > 0
-                ? '<div class="direction-badge long"><span class="arr">↑</span>LONG</div>'
-                : '<div class="direction-badge short"><span class="arr">↓</span>SHORT</div>') +
-            '<div class="rune-top">' +
-                '<div class="rune-name"><div class="rune-tick">' + p.t + '</div><div class="rune-org">' + tickerName(p.t) + ' · ' + eyeLabel + '</div></div>' +
-            '</div>' +
-            '<div class="rune-live"><span class="live-arrow ' + chClass + '" data-ticker="' + cssEscape(p.t) + '">' + (chg > 0 ? "↑" : chg < 0 ? "↓" : "→") + '</span><span class="live-price ' + chClass + '" data-ticker="' + cssEscape(p.t) + '">' + fmt(curPrice) + '</span></div>' +
-            '<div class="pnl-line"><span class="k">P&L сейчас</span><span class="v ' + (pnlNow >= 0 ? "pos" : "neg") + '">' + (pnlNow >= 0 ? "+" : "") + fmt(pnlNow, 0) + ' ₽</span></div>' +
-            '<div class="progress-live">' +
-                '<div class="pl-labels"><span>до стопа ' + fmt(Math.abs((curPrice - p.stop) / curPrice * 100), 2) + '%</span><span>до тейка ' + fmt(Math.abs((p.take - curPrice) / curPrice * 100), 2) + '%</span></div>' +
-                '<div class="pl-track"><div class="pl-fill" data-key="' + cssEscape(p.key) + '" style="width:' + Math.round(clamp((curPrice - p.stop) / ((p.take - p.stop) || 1), 0, 1) * 100) + '%"></div></div>' +
-            '</div>' +
-            '<div class="chart-container"><canvas data-chart="' + cssEscape(p.key) + '" style="width:100%; height:180px; display:block;"></canvas></div>' +
-            '<div class="ritual-seal"><span class="icon">👁</span><span class="text">' + p.reason + '</span></div>' +
-            '<div class="rune-grid">' +
-                '<div><div class="rune-k">вход</div><div class="rune-v gold">' + fmt(p.entry) + '</div></div>' +
-                '<div><div class="rune-k">стоп</div><div class="rune-v down">' + fmt(p.stop) + '</div></div>' +
-                '<div><div class="rune-k">тейк</div><div class="rune-v green">' + fmt(p.take) + '</div></div>' +
-                '<div><div class="rune-k">объём</div><div class="rune-v">' + fmt(p.shares * p.entry, 0) + ' ₽</div></div>' +
-                '<div><div class="rune-k">штук</div><div class="rune-v">' + p.shares + '</div></div>' +
-                '<div><div class="rune-k">дней</div><div class="rune-v">' + daysHeld + '/' + HOLD_MAX + '</div></div>' +
-            '</div>' +
-            '<div class="rune-foot">' +
-                '<div class="conf-block"><div class="conf-k">уверенность ' + Math.round(p.strength * 100) + '%</div><div class="track">' + Array(10).fill(0).map(function(_, i){ return '<span class="conf-seg' + (i < Math.round(p.strength * 10) ? " on" : "") + '"></span>'; }).join("") + '</div></div>' +
-                '<span class="swipe-hint">← сдай позицию</span>' +
-            '</div>';
-        var cv = card.querySelector("canvas");
-        if(cv){
-            var arr = cacheGet(p.t) || p.history;
-            if(arr) drawMarker(cv, arr, p, quotes);
-        }
-        var sx = 0, dx = 0, dragging = false;
-        card.addEventListener("touchstart", function(e){ sx = e.touches[0].clientX; dx = 0; dragging = true; card.style.transition = "none"; }, { passive: true });
-        card.addEventListener("touchmove", function(e){ if(!dragging) return; dx = e.touches[0].clientX - sx; if(dx < 0) card.style.transform = "translateX(" + Math.max(dx, -120) + "px)"; }, { passive: true });
-        card.addEventListener("touchend", function(){
-            dragging = false;
-            if(dx < -70){
-                card.style.transform = ""; card.classList.add("leaving");
-                setTimeout(function(){
-                    var q = window._lastQuotes && window._lastQuotes[p.t] && window._lastQuotes[p.t].p > 0 ? window._lastQuotes[p.t].p : p.entry;
-                    closePosition(p.eye, p, q, "manual", today());
-                    renderTraces(); renderScoreboard(); renderCourt(); renderJournal();
-                }, 250);
-            } else { card.style.transition = "transform 0.25s"; card.style.transform = "translateX(0)"; }
-        });
-        card.querySelector(".swipe-hint").addEventListener("click", function(){
-            var q = window._lastQuotes && window._lastQuotes[p.t] && window._lastQuotes[p.t].p > 0 ? window._lastQuotes[p.t].p : p.entry;
-            closePosition(p.eye, p, q, "manual", today());
-            renderTraces(); renderScoreboard(); renderCourt(); renderJournal();
-        });
-        container.appendChild(card);
-    });
+    all.forEach(function(p, idx){ container.appendChild(buildRune(p, idx)); });
 }
 
 function renderCourt(){
@@ -1514,6 +1571,99 @@ function updateLivePricesUI(quotes){
         });
     });
     renderScoreboard();
+}
+
+// ==========================================
+// ОКО: личное досье глаза по тапу
+// ==========================================
+function eyeTile(k, v, cls){
+    return '<div class="court-tile"><div class="k">' + k + '</div><div class="v ' + (cls || "") + '">' + v + '</div></div>';
+}
+function renderEye(eyeName){
+    var eye = store.eyes[eyeName];
+    if(!eye) return;
+    var modal = $("eye-modal"); if(!modal) return;
+
+    var portrait = $("eye-portrait");
+    if(portrait){ portrait.className = "eye " + eyeName; portrait.innerHTML = '<div class="glint"></div>'; }
+
+    $("eye-modal-name").textContent = EYE_NAMES[eyeName];
+    $("eye-modal-nature").textContent = EYE_NATURES[eyeName] || "";
+    var crown = $("eye-modal-crown");
+    crown.textContent = getLeader() === eyeName ? "👑 Лидер гонки" : "";
+
+    var eq = equityOf(eye, window._lastQuotes || {});
+    var pnl = eq - START_CASH;
+    var pf = eyeProfitFactor(eyeName);
+    var closed = eye.closed;
+    var wins = closed.filter(function(r){ return r.pnl > 0; }).length;
+    var best = closed.length ? Math.max.apply(null, closed.map(function(r){ return r.pnl; })) : 0;
+    var worst = closed.length ? Math.min.apply(null, closed.map(function(r){ return r.pnl; })) : 0;
+
+    $("eye-stats").innerHTML =
+        eyeTile("Счёт", fmt(eq, 0) + " ₽", pnl >= 0 ? "green" : "red") +
+        eyeTile("ПФ", closed.length ? fmt(pf, 2) : "—") +
+        eyeTile("Winrate", closed.length ? Math.round(wins / closed.length * 100) + "%" : "—") +
+        eyeTile("Сделок", closed.length) +
+        eyeTile("Лучшая", (best > 0 ? "+" : "") + fmt(best, 0) + " ₽", best > 0 ? "green" : "") +
+        eyeTile("Худшая", fmt(worst, 0) + " ₽", worst < 0 ? "red" : "");
+
+    var usedBorrow = eye.positions.some(function(p){ return isBorrowedType(p.type); }) ||
+                     closed.some(function(r){ return isBorrowedType(r.type); });
+    var bl = $("eye-borrow-line");
+    if(bl){
+        bl.classList.toggle("hidden", !usedBorrow);
+        if(usedBorrow) bl.textContent = "сегодня пользовался чужим чутьём лидера — ставка уменьшена вдвое";
+    }
+
+    var pc = $("eye-positions");
+    if(!eye.positions.length){
+        pc.innerHTML = '<div class="empty-hall" style="padding:24px 10px;">Рук нет — глаз ждёт свою сферу.</div>';
+    } else {
+        pc.innerHTML = "";
+        eye.positions.forEach(function(p, i){ pc.appendChild(buildRune(p, i)); });
+    }
+
+    var hist = $("eye-history");
+    if(!closed.length){
+        hist.innerHTML = '<div style="padding:16px 4px; color:var(--dim); font-size:11px;">Закрытых сделок пока нет.</div>';
+    } else {
+        var rows = closed.slice().sort(function(a, b){ return (b.when || "") < (a.when || "") ? -1 : 1; }).slice(0, 30);
+        hist.innerHTML = rows.map(function(r){
+            return '<div class="trade-row"><span class="t">' + r.t + '</span><span class="d">' + candleDateOnly(r.candle) + ' · ' + (r.kind === "take" ? "тейк" : r.kind === "stop" ? "стоп" : r.kind === "expiry" ? "срок" : r.kind === "manual" ? "сдача" : "сгорело") + '</span><span class="pct ' + (r.pnl >= 0 ? "pos" : "neg") + '">' + (r.pnl >= 0 ? "+" : "") + fmt(r.pnl, 0) + ' ₽</span></div>';
+        }).join("");
+    }
+}
+function openEyeModal(eyeName){
+    var modal = $("eye-modal"); if(!modal) return;
+    window.__eyeModalOpen = eyeName;
+    renderEye(eyeName);
+    modal.classList.add("show");
+    var portrait = $("eye-portrait");
+    if(portrait){
+        portrait.classList.add("notice");
+        setTimeout(function(){ portrait.classList.remove("notice"); }, 700);
+    }
+}
+function closeEyeModal(){
+    var modal = $("eye-modal"); if(!modal) return;
+    modal.classList.remove("show");
+    window.__eyeModalOpen = null;
+}
+function bindEyeModal(){
+    var modal = $("eye-modal"); if(!modal) return;
+    modal.addEventListener("click", function(e){ if(e.target === modal) closeEyeModal(); });
+    var card = $("eye-modal-card");
+    if(card) card.addEventListener("click", function(e){ e.stopPropagation(); });
+    var btn = $("eye-close");
+    if(btn) btn.addEventListener("click", closeEyeModal);
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeEyeModal(); });
+    document.querySelectorAll(".score-item").forEach(function(item){
+        item.addEventListener("click", function(){
+            var name = item.getAttribute("data-eye");
+            if(name) openEyeModal(name);
+        });
+    });
 }
 
 // ==========================================
@@ -1703,7 +1853,7 @@ document.addEventListener("DOMContentLoaded", function(){
         try{ localStorage.setItem("o_risk", $("risk").value); }catch(e){}
     });
 
-    bindTabs(); bindMemory();
+    bindTabs(); bindMemory(); bindEyeModal();
 
     if($("btn-awaken")) $("btn-awaken").addEventListener("click", function(e){
         var r = document.createElement("span"); r.className = "ripple";
@@ -1725,7 +1875,7 @@ document.addEventListener("DOMContentLoaded", function(){
     silentCatchUp();
     startLiveUpdates();
 
-    // автодиагностика при первом входе за сутки — чтобы слепота не заста́ла врасплох
+    // автодиагностика при первом входе за сутки — чтобы слепота не застала врасплох
     try{
         var lastDiag = localStorage.getItem("oracle22_lastDiag");
         if(lastDiag !== today()){
@@ -1737,4 +1887,3 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 </body>
 </html>
-
