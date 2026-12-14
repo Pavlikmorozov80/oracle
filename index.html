@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#02020a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>ОРАКУЛ · ИНВЕСТОР 22.4</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -415,6 +418,11 @@ body { display: flex; flex-direction: column; }
 // ==========================================
 // ЯДРО: устав, память, счета глаз
 // ==========================================
+if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+        navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+}
 var FEE_PCT = 0.0005, SLIP_PCT = 0.0005, COST_RT = 2 * (FEE_PCT + SLIP_PCT);
 var ATR_STOP = 2.5, ATR_TAKE = 5.0, HOLD_MAX = 5;
 var MAX_POS = 4, RISK_DEFAULT = 2, STAKE_CAP = 0.20, MIN_STAKE = 500;
@@ -814,7 +822,6 @@ var ORACLE_SOUND = {
     up(){ this.play(660, 0.3); },
     down(){ this.play(220, 0.4); }
 };
-
 // ==========================================
 // СЕТЬ MOEX: ЧЕТЫРЕ ЖИВЫЕ ДОРОГИ + ДИАГНОСТИКА
 // ==========================================
