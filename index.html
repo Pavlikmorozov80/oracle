@@ -3,16 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#02020a">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>ОРАКУЛ · ИНВЕСТОР 22.4</title>
+<title>ОРАКУЛ · ДРЕВО ЖИЗНИ 23.1</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 :root {
-    --bg: #02020a;
-    --panel: rgba(10, 10, 20, 0.95);
-    --line: rgba(180, 140, 60, 0.2);
+    --bg: #02050a;
+    --panel: rgba(8, 14, 12, 0.92);
+    --line: rgba(255, 215, 0, 0.28);
     --gold: #ffd700;
     --gold-hi: #fff8dc;
     --silver: #e0e0e0;
@@ -21,244 +18,163 @@
     --green: #00ff88;
     --red: #ff3366;
     --text: #f0f4ff;
-    --dim: #6a7590;
+    --dim: #8a9a90;
     --font-disp: Georgia, serif;
     --font-ui: system-ui, sans-serif;
     --font-mono: monospace;
     --r: 20px;
 }
-html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font-ui); overflow: hidden; background-image: radial-gradient(circle at 50% 0%, rgba(180, 140, 60, 0.05), transparent 70%), radial-gradient(circle at 10% 90%, rgba(181, 92, 255, 0.05), transparent 50%), radial-gradient(circle at 90% 80%, rgba(0, 255, 136, 0.03), transparent 50%); }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font-ui); overflow: hidden; background: radial-gradient(circle at 50% 38%, rgba(40, 120, 70, 0.35), #02060a 75%); }
 body { display: flex; flex-direction: column; }
 #nebula { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 
-.hall { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; max-width: 600px; width: 100%; margin: 0 auto; padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)); gap: 16px; }
-.glass { position: relative; background: linear-gradient(180deg, rgba(20, 20, 35, 0.98), rgba(5, 5, 10, 0.99)); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 20px 60px rgba(0,0,0,0.95), inset 0 1px 0 rgba(255, 215, 0, 0.1); overflow: hidden; }
+.hall { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; max-width: 600px; width: 100%; margin: 0 auto; padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); gap: 10px; }
+.glass { position: relative; background: linear-gradient(180deg, rgba(10, 22, 16, 0.92), rgba(3, 8, 6, 0.96)); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 20px 60px rgba(0,0,0,0.95), inset 0 1px 0 rgba(255, 215, 0, 0.15); overflow: hidden; }
 
-.crown { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; flex-shrink: 0; }
-.sigil-row { display: flex; align-items: center; gap: 16px; }
-.astrolabe { position: relative; width: 48px; height: 48px; flex: none; }
-.ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255, 215, 0, 0.2); }
+.crown { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; flex-shrink: 0; }
+.sigil-row { display: flex; align-items: center; gap: 14px; }
+.astrolabe { position: relative; width: 44px; height: 44px; }
+.ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255, 215, 0, 0.25); }
 .ring.r1 { animation: spinCW 30s linear infinite; border-style: dashed; }
-.ring.r2 { inset: 6px; animation: spinCCW 22s linear infinite; border-color: rgba(255, 215, 0, 0.4); }
-.ring.r3 { inset: 12px; animation: spinCW 45s linear infinite; border-color: var(--gold); border-width: 2px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.4); }
-.sigil-core { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--gold); text-shadow: 0 0 20px var(--gold); animation: heart 8s ease-in-out infinite; }
+.ring.r2 { inset: 5px; animation: spinCCW 22s linear infinite; border-color: rgba(255, 215, 0, 0.45); }
+.ring.r3 { inset: 10px; animation: spinCW 45s linear infinite; border-color: var(--gold); border-width: 2px; box-shadow: 0 0 20px rgba(255, 215, 0, 0.45); }
+.sigil-core { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--gold); text-shadow: 0 0 16px var(--gold); animation: heart 8s ease-in-out infinite; }
 @keyframes spinCW { to { transform: rotate(360deg); } }
 @keyframes spinCCW { to { transform: rotate(-360deg); } }
-@keyframes heart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
-.brand { font-size: 24px; font-weight: 900; letter-spacing: 7px; line-height: 1; color: var(--gold-hi); text-shadow: 0 0 18px rgba(255,215,0,0.4); }
-.brand-sub { font-size: 9px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-top: 5px; font-weight: 800; opacity: 0.8; }
-.phase-pill { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1px; font-weight: 700; padding: 6px 12px; border-radius: 14px; background: rgba(0,0,0,0.8); border: 1px solid var(--line); color: var(--dim); transition: all 0.4s; white-space: nowrap; flex: none; }
-.phase-pill.open { color: var(--green); border-color: rgba(0, 255, 136, 0.4); box-shadow: 0 0 15px rgba(0, 255, 136, 0.2); }
+@keyframes heart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+.brand { font-size: 22px; font-weight: 900; letter-spacing: 6px; line-height: 1; color: var(--gold-hi); text-shadow: 0 0 18px rgba(255,215,0,0.45); }
+.brand-sub { font-size: 8px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-top: 4px; font-weight: 800; opacity: 0.85; }
+.phase-pill { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1px; font-weight: 700; padding: 5px 10px; border-radius: 12px; background: rgba(0,0,0,0.8); border: 1px solid var(--line); color: var(--dim); transition: all 0.4s; }
+.phase-pill.open { color: var(--green); border-color: rgba(0, 255, 136, 0.4); box-shadow: 0 0 12px rgba(0, 255, 136, 0.25); }
 .phase-pill.evening { color: var(--gold); border-color: rgba(255, 215, 0, 0.4); }
-.phase-pill.closed { color: var(--red); border-color: rgba(255, 51, 102, 0.3); }
+.phase-pill.closed { color: var(--red); border-color: rgba(255, 51, 102, 0.35); }
 
-.chamber { flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 16px; scrollbar-width: none; padding: 2px; }
-.chamber::-webkit-scrollbar { display: none; }
-.pane-title { display: flex; align-items: center; gap: 12px; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); font-weight: 800; padding: 10px 4px 0; opacity: 0.9; }
-.pane-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+/* ИНТЕРАКТИВНОЕ ДРЕВО ПОВЕРХ КАРТИНКИ */
+.tree-stage { position: relative; flex: 1; min-height: 320px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: var(--r); border: 1px solid var(--line); background: radial-gradient(circle at 50% 45%, rgba(35, 95, 55, 0.45), rgba(2, 8, 6, 0.96) 78%); box-shadow: inset 0 0 80px rgba(0,0,0,0.9); }
+.tree-image-wrap { position: relative; width: 100%; height: 100%; max-height: 480px; aspect-ratio: 720 / 1150; margin: 0 auto; }
+.tree-image { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 0 40px rgba(255,215,0,0.18)); }
+.tree-fallback { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; text-align: center; color: var(--dim); font-size: 11px; padding: 20px; }
+.tree-stage.no-img .tree-image { display: none; }
+.tree-stage.no-img .tree-fallback { display: flex; }
 
-.deck { padding: 22px; }
-.dials { display: flex; gap: 14px; }
-.dial { flex: 1; }
-.dial label { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; font-weight: 700; }
-.dial input { width: 100%; background: rgba(0,0,0,0.8); border: 1px solid var(--line); border-radius: 14px; padding: 14px; color: var(--gold-hi); font-family: var(--font-mono); font-size: 18px; outline: none; transition: border 0.3s, box-shadow 0.3s; }
-.dial input:focus { border-color: var(--gold); box-shadow: 0 0 25px rgba(255, 215, 0, 0.2); }
-.awaken-rim { position: relative; margin-top: 18px; border-radius: 14px; padding: 2px; overflow: hidden; isolation: isolate; }
-.awaken-rim::before { content: ""; position: absolute; inset: -50%; background: conic-gradient(from 0deg, transparent, var(--gold), transparent 25%, var(--purple), transparent 75%); animation: rimSpin 8s linear infinite; z-index: -1; }
-@keyframes rimSpin { to { transform: rotate(360deg); } }
-#btn-awaken { width: 100%; padding: 20px; background: #0a0a14; border: none; border-radius: 12px; color: var(--gold-hi); font-family: var(--font-disp); font-size: 18px; font-weight: 800; letter-spacing: 8px; text-transform: uppercase; cursor: pointer; transition: all 0.4s; display: flex; align-items: center; justify-content: center; gap: 12px; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6); position: relative; overflow: hidden; }
-#btn-awaken:hover { background: #141425; letter-spacing: 10px; color: #fff; box-shadow: 0 0 40px rgba(255, 215, 0, 0.3); }
+/* Хотспоты (невидимые зоны, светятся при наведении) */
+.hotspot { position: absolute; border-radius: 50%; cursor: pointer; background: transparent; border: 2px solid transparent; transition: all 0.3s; }
+.hotspot:hover { background: rgba(255,215,0,0.12); border-color: rgba(255,215,0,0.75); box-shadow: 0 0 22px rgba(255,215,0,0.55); }
+.hotspot.pulse { animation: hotspotPulse 2.4s ease-in-out infinite; }
+@keyframes hotspotPulse { 0%,100% { box-shadow: 0 0 0 rgba(255,215,0,0); } 50% { box-shadow: 0 0 26px rgba(255,215,0,0.6); } }
+
+.hs-sun { left: 33%; top: 33%; width: 34%; height: 24%; }
+.hs-leader { left: 36%; top: 4%; width: 28%; height: 13%; border-radius: 50%; }
+.hs-gold { left: 2%; top: 21%; width: 25%; height: 18%; }
+.hs-bronze { left: 73%; top: 21%; width: 25%; height: 18%; }
+.hs-silver { left: 34%; top: 72%; width: 32%; height: 15%; }
+.hs-court { left: 30%; top: 83%; width: 40%; height: 12%; }
+
+.hot-label { position: absolute; font-family: var(--font-mono); font-size: 8px; color: var(--gold); background: rgba(0,0,0,0.65); padding: 2px 5px; border-radius: 6px; border: 1px solid rgba(255,215,0,0.3); white-space: nowrap; pointer-events: none; opacity: 0.9; }
+.hl-gold { left: 4%; top: 40%; }
+.hl-bronze { right: 4%; top: 40%; }
+.hl-silver { left: 50%; top: 88%; transform: translateX(-50%); }
+.hl-leader { left: 50%; top: 18%; transform: translateX(-50%); }
+.hl-sun { left: 50%; top: 59%; transform: translateX(-50%); }
+
+/* Импульсы по линиям */
+.impulse-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.impulse-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #ffd700; box-shadow: 0 0 16px #ffd700; transform: translate(-50%,-50%); animation: dotTravel 1s ease-out forwards; }
+@keyframes dotTravel { from { opacity: 1; } to { opacity: 0; } }
+
+/* Управление */
+.controls-row { display: flex; gap: 8px; align-items: center; padding: 10px 14px; }
+.controls-row .dial { flex: 1; }
+.controls-row label { display: block; font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; font-weight: 700; }
+.controls-row input { width: 100%; background: rgba(0,0,0,0.75); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; color: var(--gold-hi); font-family: var(--font-mono); font-size: 14px; outline: none; }
+.controls-row input:focus { border-color: var(--gold); box-shadow: 0 0 16px rgba(255, 215, 0, 0.25); }
+#btn-awaken { padding: 12px 16px; background: #0f1f14; border: 1px solid var(--gold); border-radius: 10px; color: var(--gold-hi); font-family: var(--font-disp); font-size: 11px; font-weight: 800; letter-spacing: 2px; cursor: pointer; }
 #btn-awaken:disabled { opacity: 0.5; cursor: wait; }
-#btn-awaken.awaken-loading { animation: pulseBtn 2s ease-in-out infinite; }
-@keyframes pulseBtn { 50% { box-shadow: inset 0 0 60px rgba(255, 215, 0, 0.4); } }
-.ripple { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,215,0,0.6); transform: translate(-50%,-50%); animation: ripple 0.6s ease-out; pointer-events: none; }
-@keyframes ripple { to { width: 320px; height: 320px; opacity: 0; } }
-.oracle-say { margin-top: 14px; min-height: 40px; font-family: var(--font-mono); font-size: 12px; line-height: 1.7; color: var(--dim); text-align: center; transition: color 0.3s; }
-.oracle-say.hot { color: var(--gold); text-shadow: 0 0 10px var(--gold); }
-.oracle-say.bad { color: var(--red); }
 
-.catchup { margin-top: 12px; background: rgba(0,0,0,0.55); border: 1px solid rgba(181, 92, 255, 0.35); border-radius: 12px; padding: 12px 14px; font-family: var(--font-mono); font-size: 11px; line-height: 1.8; color: var(--purple); display: none; }
-.catchup.show { display: block; }
-.catchup .cu-title { color: var(--gold); font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
-.catchup .cu-line { color: var(--dim); }
-.catchup .cu-line b.pos { color: var(--green); }
-.catchup .cu-line b.neg { color: var(--red); }
-
-.now-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-.now-summary .tile { background: rgba(0,0,0,0.5); border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; }
-.now-summary .tile .k { font-size: 9px; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; }
-.now-summary .tile .v { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--gold); margin-top: 4px; }
+.now-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 12px 10px; }
+.now-summary .tile { background: rgba(0,0,0,0.55); border: 1px solid var(--line); border-radius: 10px; padding: 6px 4px; text-align: center; }
+.now-summary .tile .k { font-size: 7px; letter-spacing: 1px; color: var(--dim); text-transform: uppercase; }
+.now-summary .tile .v { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--gold); margin-top: 2px; }
 .now-summary .tile .v.green { color: var(--green); }
 .now-summary .tile .v.red { color: var(--red); }
 
-.scoreboard { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; padding: 20px; }
-.score-item { text-align: center; position: relative; padding: 10px; border-radius: 16px; transition: background 0.5s; min-width: 0; cursor: pointer; -webkit-user-select: none; user-select: none; }
-.score-item:hover { background: rgba(255, 255, 255, 0.02); }
-.score-item.leader { background: rgba(255, 255, 255, 0.03); }
-.eye-container { position: relative; width: 70px; height: 70px; margin: 0 auto 12px; display: flex; justify-content: center; align-items: center; }
-.score-item.leader .eye-container::after { content: "👑"; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 22px; animation: crownFloat 3s ease-in-out infinite; filter: drop-shadow(0 0 10px var(--gold)); }
-@keyframes crownFloat { 50% { transform: translateX(-50%) translateY(-4px); } }
-.eye { width: 100%; height: 100%; border-radius: 50%; position: relative; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 var(--glow, 30px) currentColor, inset 0 0 10px rgba(0,0,0,0.5); overflow: hidden; border: 2px solid rgba(255,255,255,0.2); transition: filter 0.6s, box-shadow 0.6s; }
-.eye::before { content: ""; position: absolute; width: 60%; height: 60%; border-radius: 50%; background: radial-gradient(circle, rgba(0,0,0,0.8) 20%, transparent 80%); z-index: 1; animation: pupil-move 6s infinite alternate; }
-.eye::after { content: ""; position: absolute; width: var(--pupil-size, 30%); height: var(--pupil-size, 30%); border-radius: 50%; background: #000; z-index: 2; box-shadow: 0 0 10px rgba(0,0,0,0.8); animation: pupil-move 6s infinite alternate; transition: width 0.6s, height 0.6s; }
-.eye .glint { position: absolute; top: 20%; left: 20%; width: 15%; height: 15%; border-radius: 50%; background: #fff; opacity: 0.8; z-index: 3; filter: blur(1px); }
-.eye.gold { background: radial-gradient(circle at 30% 30%, #fff8dc, #ffd700, #b8860b); box-shadow: 0 0 var(--glow, 30px) rgba(255, 215, 0, 0.6), inset 0 0 20px rgba(255,255,255,0.5); }
-.eye.silver { background: radial-gradient(circle at 30% 30%, #ffffff, #e0e0e0, #a9a9a9); box-shadow: 0 0 var(--glow, 30px) rgba(224, 224, 224, 0.6), inset 0 0 20px rgba(255,255,255,0.5); }
-.eye.bronze { background: radial-gradient(circle at 30% 30%, #ffb870, #cd7f32, #8b4513); box-shadow: 0 0 var(--glow, 30px) rgba(205, 127, 50, 0.6), inset 0 0 20px rgba(255,255,255,0.5); }
-.eye.sad { animation: sadPulse 3s infinite; }
-@keyframes sadPulse { 50% { filter: saturate(0.2) brightness(0.4); } }
-.eye.notice { filter: brightness(1.6) saturate(1.4) !important; }
-@keyframes pupil-move { 0% { transform: translate(-10%, 0); } 50% { transform: translate(10%, 0); } 100% { transform: translate(-10%, 0); } }
+.oracle-say { padding: 0 14px 10px; min-height: 26px; font-family: var(--font-mono); font-size: 10px; line-height: 1.5; color: var(--dim); text-align: center; }
+.oracle-say.hot { color: var(--gold); text-shadow: 0 0 8px var(--gold); }
+.oracle-say.bad { color: var(--red); }
 
-.score-name { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; font-weight: 800; }
-.score-pf { font-family: var(--font-mono); font-size: 18px; font-weight: 800; position: relative; z-index: 1; transition: color 0.4s; }
-.score-pf.flash { animation: pfFlash 0.6s; }
-@keyframes pfFlash { 0% { transform: scale(1.3); text-shadow: 0 0 30px currentColor; } 100% { transform: scale(1); } }
-.score-pf.good { color: var(--green); }
-.score-pf.bad { color: var(--red); }
-.score-pf.neutral { color: var(--dim); }
-.score-cash { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; }
-.score-cash.pos { color: var(--green); }
-.score-cash.neg { color: var(--red); }
-.score-trades { font-size: 9px; color: var(--dim); margin-top: 4px; }
-.score-tap-hint { font-size: 8px; letter-spacing: 1px; color: var(--dim); opacity: 0.55; margin-top: 6px; text-transform: uppercase; }
+.catchup { margin: 0 12px 10px; background: rgba(0,0,0,0.6); border: 1px solid rgba(181, 92, 255, 0.4); border-radius: 10px; padding: 8px 10px; font-family: var(--font-mono); font-size: 9px; line-height: 1.6; color: var(--purple); display: none; }
+.catchup.show { display: block; }
+.catchup .cu-title { color: var(--gold); font-weight: 700; margin-bottom: 2px; }
 
-.rune { background: linear-gradient(180deg, rgba(20, 20, 35, 0.7), rgba(5, 5, 10, 0.98)); border: 1px solid var(--line); border-left: 5px solid var(--dim); border-radius: 16px; padding: 18px; animation: rise 0.7s cubic-bezier(0.22,1,0.36,1) both; position: relative; overflow: hidden; touch-action: pan-y; }
+.chamber { flex: 1; min-height: 150px; max-height: 38vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
+.chamber::-webkit-scrollbar { display: none; }
+.pane-title { display: flex; align-items: center; gap: 10px; font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 800; padding: 4px 4px 0; }
+.pane-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+
+.rune { background: linear-gradient(180deg, rgba(16, 28, 20, 0.85), rgba(4, 8, 6, 0.98)); border: 1px solid var(--line); border-left: 4px solid var(--dim); border-radius: 14px; padding: 14px; animation: rise 0.6s both; position: relative; touch-action: pan-y; }
 .rune.gold { border-left-color: var(--gold); }
 .rune.silver { border-left-color: var(--silver); }
 .rune.bronze { border-left-color: var(--bronze); }
-@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-.rune.leaving { opacity: 0; transform: translateX(-100%) scale(0.9) !important; transition: all 0.4s ease; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.rune.leaving { opacity: 0; transform: translateX(-100%) scale(0.9) !important; transition: all 0.35s; }
 
-.direction-badge { position: absolute; top: 16px; right: 16px; font-family: var(--font-disp); font-size: 22px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; padding: 8px 16px; border-radius: 12px; display: flex; align-items: center; gap: 8px; z-index: 10; }
-.direction-badge.long { background: rgba(0, 255, 136, 0.15); color: var(--green); border: 2px solid var(--green); }
-.direction-badge.short { background: rgba(255, 51, 102, 0.15); color: var(--red); border: 2px solid var(--red); }
-.direction-badge .arr { font-size: 26px; }
-
-.rune-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; padding-right: 120px; }
-.rune-name { display: flex; flex-direction: column; gap: 3px; }
-.rune-tick { font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--text); }
-.rune-org { font-size: 12px; color: var(--dim); }
-.rune-live { text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 8px; }
-.live-price { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--gold); transition: color 0.3s; padding: 2px 6px; border-radius: 8px; }
+.direction-badge { position: absolute; top: 12px; right: 12px; font-family: var(--font-disp); font-size: 16px; font-weight: 900; padding: 4px 10px; border-radius: 8px; display: flex; align-items: center; gap: 5px; }
+.direction-badge.long { background: rgba(0, 255, 136, 0.15); color: var(--green); border: 1px solid var(--green); }
+.direction-badge.short { background: rgba(255, 51, 102, 0.15); color: var(--red); border: 1px solid var(--red); }
+.rune-top { margin-bottom: 8px; padding-right: 90px; }
+.rune-tick { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--text); }
+.rune-org { font-size: 10px; color: var(--dim); }
+.rune-live { text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.live-price { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--gold); }
 .live-price.up { color: var(--green); }
 .live-price.down { color: var(--red); }
-.live-arrow { font-size: 20px; font-weight: 700; display: inline-block; transition: all 0.3s; }
-.live-arrow.up { color: var(--green); transform: translateY(-3px); }
-.live-arrow.down { color: var(--red); transform: translateY(3px); }
-
-.pnl-line { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; padding: 10px 14px; background: rgba(0,0,0,0.5); border: 1px solid var(--line); border-radius: 10px; }
-.pnl-line .k { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); }
-.pnl-line .v { font-family: var(--font-mono); font-size: 16px; font-weight: 700; }
-.pnl-line .v.pos { color: var(--green); }
-.pnl-line .v.neg { color: var(--red); }
-
-.progress-live { margin: 8px 0 4px; }
-.progress-live .pl-labels { display: flex; justify-content: space-between; font-size: 9px; font-family: var(--font-mono); color: var(--dim); margin-bottom: 4px; }
-.progress-live .pl-track { position: relative; height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden; }
-.progress-live .pl-fill { position: absolute; top: 0; bottom: 0; left: 0; background: linear-gradient(90deg, var(--red), var(--gold), var(--green)); transition: width 0.5s; }
-
-.chart-container { width: 100%; height: 180px; margin-bottom: 12px; position: relative; border-radius: 12px; overflow: hidden; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.08); }
-.ritual-seal { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 8px 14px; background: rgba(255, 215, 0, 0.05); border: 1px dashed rgba(255, 215, 0, 0.3); border-radius: 10px; }
-.ritual-seal .icon { font-size: 14px; color: var(--gold); }
-.ritual-seal .text { font-size: 11px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
-.rune-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-.rune-k { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; font-weight: 700; }
-.rune-v { font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--text); }
+.live-arrow { font-size: 16px; font-weight: 700; }
+.live-arrow.up { color: var(--green); }
+.live-arrow.down { color: var(--red); }
+.pnl-line { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; padding: 6px 10px; background: rgba(0,0,0,0.5); border: 1px solid var(--line); border-radius: 8px; font-size: 11px; }
+.pnl-line .v.pos { color: var(--green); font-family: var(--font-mono); font-weight: 700; }
+.pnl-line .v.neg { color: var(--red); font-family: var(--font-mono); font-weight: 700; }
+.chart-container { width: 100%; height: 150px; margin: 8px 0; border-radius: 10px; overflow: hidden; background: rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.08); }
+.ritual-seal { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 6px 10px; background: rgba(255, 215, 0, 0.06); border: 1px dashed rgba(255, 215, 0, 0.3); border-radius: 8px; font-size: 9px; color: var(--gold); }
+.rune-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+.rune-k { font-size: 8px; text-transform: uppercase; color: var(--dim); }
+.rune-v { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text); }
 .rune-v.gold { color: var(--gold); }
 .rune-v.down { color: var(--red); }
 .rune-v.green { color: var(--green); }
-.rune-foot { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
-.conf-block { flex: 1; }
-.conf-k { font-size: 9px; color: var(--dim); margin-bottom: 5px; letter-spacing: 1px; }
-.track { height: 5px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden; display: flex; gap: 2px; }
-.conf-seg { flex: 1; height: 100%; background: rgba(255,255,255,0.02); }
-.conf-seg.on { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
-.swipe-hint { font-size: 10px; font-family: var(--font-mono); color: var(--dim); cursor: pointer; flex: none; }
+.rune-foot { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 8px; font-size: 9px; color: var(--dim); }
+.swipe-hint { cursor: pointer; color: var(--gold); }
 
-.tabbar { display: flex; position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 8px; flex-shrink: 0; box-shadow: 0 15px 50px rgba(0,0,0,0.95); }
-.tab-ind { position: absolute; top: 8px; bottom: 8px; left: 8px; width: 60px; border-radius: 12px; background: linear-gradient(180deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.02)); border: 1px solid rgba(255, 215, 0, 0.3); transition: all 0.45s cubic-bezier(0.22,1,0.36,1); pointer-events: none; }
-.tab { flex: 1; padding: 12px 2px; background: transparent; border: none; color: var(--dim); font-family: var(--font-ui); font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; position: relative; z-index: 1; transition: color 0.3s; }
-.tab .ic { display: block; font-size: 18px; margin-bottom: 5px; }
-.tab.active { color: var(--gold); }
-.tab .badge { position: absolute; top: 2px; right: 8px; min-width: 16px; height: 16px; line-height: 16px; background: var(--gold); color: #000; font-size: 9px; font-weight: 800; border-radius: 8px; padding: 0 4px; }
+.tabbar { display: flex; position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 6px; flex-shrink: 0; }
+.tab-ind { position: absolute; top: 6px; bottom: 6px; left: 6px; width: 60px; border-radius: 10px; background: linear-gradient(180deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.03)); border: 1px solid rgba(255, 215, 0, 0.35); transition: all 0.4s cubic-bezier(0.22,1,0.36,1); pointer-events: none; }
+.tab { flex: 1; padding: 8px 2px; background: transparent; border: none; color: var(--dim); font-family: var(--font-ui); font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; position: relative; z-index: 1; }
+.tab .ic { display: block; font-size: 15px; margin-bottom: 3px; }
+.tab.active { color: var(--gold); text-shadow: 0 0 8px var(--gold); }
+.tab .badge { position: absolute; top: 0; right: 6px; min-width: 14px; height: 14px; line-height: 14px; background: var(--gold); color: #000; font-size: 8px; font-weight: 800; border-radius: 7px; padding: 0 3px; }
 .hidden { display: none !important; }
 
-.empty-hall { text-align: center; padding: 60px 20px; color: var(--dim); font-size: 14px; line-height: 2; }
-.empty-hall .mark { font-size: 50px; opacity: 0.15; margin-bottom: 16px; display: inline-block; animation: heart 6s infinite; }
-.skeleton { height: 280px; border-radius: 16px; background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.08), rgba(255,255,255,0.03)); background-size: 200% 100%; animation: shimmerSkel 1.5s infinite; }
+.empty-hall { text-align: center; padding: 30px 16px; color: var(--dim); font-size: 12px; line-height: 1.8; }
+.empty-hall .mark { font-size: 36px; opacity: 0.2; margin-bottom: 8px; display: inline-block; }
+.skeleton { height: 140px; border-radius: 14px; background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.08), rgba(255,255,255,0.03)); background-size: 200% 100%; animation: shimmerSkel 1.4s infinite; }
 @keyframes shimmerSkel { to { background-position: -200% 0; } }
 
-.court-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 20px; }
-.court-tile { background: rgba(0,0,0,0.4); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
-.court-tile .k { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); }
-.court-tile .v { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--gold); margin-top: 4px; }
+.court-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+.court-tile { background: rgba(0,0,0,0.45); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.court-tile .k { font-size: 8px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+.court-tile .v { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--gold); margin-top: 2px; }
 .court-tile .v.green { color: var(--green); }
 .court-tile .v.red { color: var(--red); }
-.tourney { padding: 0 20px 20px; }
-.tourney .t-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); font-family: var(--font-mono); font-size: 12px; }
-.tourney .t-row .nm { color: var(--text); font-weight: 700; }
+.tourney { padding: 0 12px 12px; }
+.tourney .t-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); font-family: var(--font-mono); font-size: 11px; }
 .tourney .t-row .nm.crown::before { content: "👑 "; }
 .tourney .t-row .cash.pos { color: var(--green); }
 .tourney .t-row .cash.neg { color: var(--red); }
-.equity-wrap { padding: 0 20px 20px; }
-.equity-wrap .k { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
-.equity-svg { width: 100%; height: 80px; display: block; }
-.trade-history { padding: 0 20px 20px; max-height: 260px; overflow-y: auto; }
-.trade-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.06); font-family: var(--font-mono); font-size: 11px; gap: 8px; }
-.trade-row .t { color: var(--text); }
-.trade-row .d { color: var(--dim); }
+.equity-wrap { padding: 0 12px 12px; }
+.equity-svg { width: 100%; height: 60px; display: block; }
+.trade-history { padding: 0 12px 12px; max-height: 150px; overflow-y: auto; }
+.trade-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.06); font-family: var(--font-mono); font-size: 10px; }
 .trade-row .pct.pos { color: var(--green); }
 .trade-row .pct.neg { color: var(--red); }
-
-/* ===== ОКО: личное досье глаза (панель поверх) ===== */
-.eye-modal { position: fixed; inset: 0; z-index: 50; background: rgba(2, 2, 10, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity 0.35s ease; display: flex; align-items: flex-end; }
-.eye-modal.show { opacity: 1; pointer-events: auto; }
-.eye-modal-card { position: relative; width: 100%; max-width: 600px; margin: 0 auto; max-height: 92%; overflow-y: auto; scrollbar-width: none; background: linear-gradient(180deg, #0d0d1a, #050509); border: 1px solid var(--line); border-bottom: none; border-radius: 24px 24px 0 0; padding: 20px 18px calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateY(100%); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 -20px 60px rgba(0,0,0,0.9); }
-.eye-modal.show .eye-modal-card { transform: translateY(0); }
-.eye-modal-card::-webkit-scrollbar { display: none; }
-.eye-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--dim); font-size: 15px; cursor: pointer; z-index: 5; transition: all 0.3s; }
-.eye-close:hover { color: var(--gold); border-color: var(--gold); }
-.eye-grab { width: 44px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.12); margin: 0 auto 16px; }
-.eye-portrait-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-.eye-portrait-row .eye-container { width: 84px; height: 84px; margin: 0; flex: none; }
-.eye-modal-name { font-family: var(--font-disp); font-size: 24px; font-weight: 900; color: var(--gold-hi); letter-spacing: 2px; text-shadow: 0 0 14px rgba(255,215,0,0.4); }
-.eye-modal-nature { font-size: 11px; color: var(--dim); line-height: 1.7; margin-top: 6px; font-style: italic; }
-.eye-modal-crown { font-size: 12px; color: var(--gold); margin-top: 4px; letter-spacing: 1px; }
-.eye-stats { padding: 0; margin-bottom: 4px; }
-.eye-section-note { padding: 2px 4px 10px; font-size: 10px; color: var(--dim); font-family: var(--font-mono); }
-.eye-borrow-line { margin: 12px 4px 4px; padding: 10px 14px; background: rgba(181, 92, 255, 0.06); border: 1px dashed rgba(181, 92, 255, 0.4); border-radius: 10px; font-size: 11px; color: var(--purple); font-family: var(--font-mono); }
-
-/* мобильная вёрстка: узкие экраны */
-@media (max-width: 480px){
-  .hall { padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px)); gap: 10px; }
-  .crown { padding: 12px 14px; }
-  .astrolabe { width: 38px; height: 38px; }
-  .brand { font-size: 17px; letter-spacing: 4px; }
-  .brand-sub { font-size: 8px; letter-spacing: 3px; }
-  .deck { padding: 14px; }
-  .dials { flex-direction: column; gap: 10px; }
-  .dial input { font-size: 16px; padding: 12px; }
-  #btn-awaken { font-size: 15px; letter-spacing: 5px; padding: 16px; }
-  .scoreboard { padding: 12px; gap: 6px; }
-  .eye-container { width: 50px; height: 50px; margin-bottom: 8px; }
-  .score-item.leader .eye-container::after { font-size: 16px; top: -12px; }
-  .score-pf { font-size: 13px; }
-  .score-cash { font-size: 9px; }
-  .score-trades { font-size: 8px; }
-  .score-tap-hint { font-size: 7px; }
-  .rune { padding: 14px; }
-  .rune-top { padding-right: 96px; }
-  .rune-tick { font-size: 18px; }
-  .direction-badge { font-size: 16px; padding: 6px 10px; }
-  .live-price { font-size: 18px; }
-  .court-grid { padding: 12px; }
-  .court-tile .v { font-size: 15px; }
-  .tab { letter-spacing: 0.5px; font-size: 9px; }
-  .eye-modal-card { padding: 16px 14px calc(20px + env(safe-area-inset-bottom, 0px)); }
-  .eye-portrait-row .eye-container { width: 64px; height: 64px; }
-  .eye-modal-name { font-size: 20px; }
-}
 </style>
 </head>
 <body>
@@ -276,164 +192,118 @@ body { display: flex; flex-direction: column; }
             </div>
             <div>
                 <div class="brand">ОРАКУЛ</div>
-                <div class="brand-sub">Инвестор · 22.4</div>
+                <div class="brand-sub">Древо Жизни · 23.1</div>
             </div>
         </div>
         <div class="phase-pill" id="phase-pill">…</div>
     </div>
 
-    <div class="chamber">
-        <div id="tab-now" class="pane">
-            <div class="glass deck">
-                <div class="dials">
-                    <div class="dial">
-                        <label>Счёт глаза, ₽</label>
-                        <input type="number" id="dep" value="100000" inputmode="numeric">
-                    </div>
-                    <div class="dial">
-                        <label>Риск, %</label>
-                        <input type="number" id="risk" value="2" inputmode="decimal" step="0.5">
-                    </div>
-                </div>
-                <div class="awaken-rim">
-                    <button id="btn-awaken"><span class="lbl">ПРОБУДИТЬ ОРАКУЛА</span></button>
-                </div>
-                <div class="oracle-say" id="oracle-say"></div>
-                <div class="catchup" id="catchup-box"></div>
-                <div class="now-summary" id="now-summary"></div>
+    <!-- ИНТЕРАКТИВНАЯ ГРАВЮРА -->
+    <div class="glass tree-stage" id="tree-stage">
+        <div class="tree-image-wrap" id="tree-wrap">
+            <img class="tree-image" id="tree-img" src="tree.jpg" alt="Древо Жизни" onerror="document.getElementById('tree-stage').classList.add('no-img')">
+            <div class="tree-fallback">
+                🌿 Положите картинку <b>tree.jpg</b> в папку с файлом<br>и обновите страницу.
             </div>
 
-            <div class="pane-title">Гонка глаз · счеты в деньгах</div>
-            <div class="glass">
-                <div class="scoreboard" id="scoreboard">
-                    <div class="score-item gold" id="score-gold" data-eye="gold">
-                        <div class="eye-container">
-                            <div class="eye gold"><div class="glint"></div></div>
-                        </div>
-                        <div class="score-name">Золотая</div>
-                        <div class="score-pf neutral" id="pf-gold">—</div>
-                        <div class="score-cash" id="cash-gold">—</div>
-                        <div class="score-trades" id="tr-gold">0 сделок</div>
-                        <div class="score-tap-hint">коснись · досье</div>
-                    </div>
-                    <div class="score-item silver" id="score-silver" data-eye="silver">
-                        <div class="eye-container">
-                            <div class="eye silver"><div class="glint"></div></div>
-                        </div>
-                        <div class="score-name">Серебряная</div>
-                        <div class="score-pf neutral" id="pf-silver">—</div>
-                        <div class="score-cash" id="cash-silver">—</div>
-                        <div class="score-trades" id="tr-silver">0 сделок</div>
-                        <div class="score-tap-hint">коснись · досье</div>
-                    </div>
-                    <div class="score-item bronze" id="score-bronze" data-eye="bronze">
-                        <div class="eye-container">
-                            <div class="eye bronze"><div class="glint"></div></div>
-                        </div>
-                        <div class="score-name">Бронзовая</div>
-                        <div class="score-pf neutral" id="pf-bronze">—</div>
-                        <div class="score-cash" id="cash-bronze">—</div>
-                        <div class="score-trades" id="tr-bronze">0 сделок</div>
-                        <div class="score-tap-hint">коснись · досье</div>
-                    </div>
-                </div>
-                <div style="padding:0 20px 20px; text-align:center; font-size:11px; color:var(--dim);" id="leader-info">
-                    Лидера определит деньги на счетах. Все стартуют со 100 000 ₽.
-                </div>
+            <!-- Хотспоты -->
+            <div class="hotspot hs-sun pulse" id="hs-sun" title="Пробудить Оракула"></div>
+            <div class="hotspot hs-leader" id="hs-leader" title="Лидер"></div>
+            <div class="hotspot hs-gold" id="hs-gold" title="Золотая сфера"></div>
+            <div class="hotspot hs-bronze" id="hs-bronze" title="Бронзовая сфера"></div>
+            <div class="hotspot hs-silver" id="hs-silver" title="Серебряная сфера"></div>
+            <div class="hotspot hs-court" id="hs-court" title="Турнирный стол"></div>
+
+            <!-- Подписи со счетами -->
+            <div class="hot-label hl-gold" id="lbl-gold">ЗОЛОТАЯ · — ₽</div>
+            <div class="hot-label hl-bronze" id="lbl-bronze">БРОНЗОВАЯ · — ₽</div>
+            <div class="hot-label hl-silver" id="lbl-silver">СЕРЕБРЯНАЯ · — ₽</div>
+            <div class="hot-label hl-leader" id="lbl-leader">ЛИДЕР</div>
+            <div class="hot-label hl-sun" id="lbl-sun">☀ СКАН</div>
+
+            <div class="impulse-layer" id="impulse-layer"></div>
+        </div>
+    </div>
+
+    <!-- Управление -->
+    <div class="glass">
+        <div class="controls-row">
+            <div class="dial">
+                <label>Счёт глаза, ₽</label>
+                <input type="number" id="dep" value="100000" inputmode="numeric">
+            </div>
+            <div class="dial">
+                <label>Риск, %</label>
+                <input type="number" id="risk" value="2" inputmode="decimal" step="0.5">
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:flex-end;">
+                <button id="btn-awaken">👁 СКАН</button>
             </div>
         </div>
+        <div class="now-summary" id="now-summary"></div>
+        <div class="oracle-say" id="oracle-say"></div>
+        <div class="catchup" id="catchup-box"></div>
+    </div>
 
-        <div id="tab-paths" class="pane hidden">
+    <!-- Вкладки -->
+    <div class="chamber" id="chamber">
+        <div id="tab-paths" class="pane">
             <div class="pane-title">Позиции в игре</div>
-            <div id="paths-container" style="display:flex; flex-direction:column; gap:14px;">
+            <div id="paths-container" style="display:flex; flex-direction:column; gap:10px; padding: 6px 2px;">
                 <div class="glass empty-hall">
                     <div class="mark">👁</div>
-                    Позиций нет.<br>Разбудите Оракула — глаза начнут торговать.
+                    Позиций нет.<br>Тапни по Солнцу или нажми СКАН.
                 </div>
             </div>
         </div>
-
         <div id="tab-court" class="pane hidden">
             <div class="pane-title">Турнирный стол</div>
             <div class="glass">
                 <div class="court-grid" id="court-grid"></div>
                 <div class="tourney" id="tourney"></div>
                 <div class="equity-wrap">
-                    <div class="k">Кривая счёта лидера</div>
-                    <svg class="equity-svg" id="equity-svg" viewBox="0 0 400 80" preserveAspectRatio="none"></svg>
+                    <div style="font-size:8px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:4px;">Кривая счёта лидера</div>
+                    <svg class="equity-svg" id="equity-svg" viewBox="0 0 400 60" preserveAspectRatio="none"></svg>
                 </div>
                 <div class="trade-history" id="trade-history"></div>
             </div>
         </div>
-
         <div id="tab-memory" class="pane hidden">
             <div class="pane-title">Память</div>
-            <div class="glass" style="padding:20px;">
-                <div class="journal" id="log-box" style="background:#000; border:1px solid var(--line); border-radius:12px; padding:14px; font-family:var(--font-mono); font-size:11px; max-height:220px; overflow-y:auto; color:var(--dim); line-height:2;"><div>Журнал пуст.</div></div>
-                <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
-                    <div style="display:flex; gap:10px;">
-                        <button class="mbtn" id="btn-backup" style="flex:1; padding:14px; background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:12px; color:var(--text); font-size:11px; cursor:pointer;">💾 Копия души</button>
-                        <button class="mbtn" id="btn-wipe" style="flex:1; padding:14px; background:rgba(255,51,102,0.08); border:1px solid rgba(255,51,102,0.4); border-radius:12px; color:var(--red); font-size:11px; cursor:pointer;">🗑 Обнулить турнир</button>
+            <div class="glass" style="padding:14px;">
+                <div id="log-box" style="background:#000; border:1px solid var(--line); border-radius:10px; padding:10px; font-family:var(--font-mono); font-size:10px; max-height:150px; overflow-y:auto; color:var(--dim); line-height:1.8;"><div>Журнал пуст.</div></div>
+                <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+                    <div style="display:flex; gap:8px;">
+                        <button id="btn-backup" style="flex:1; padding:10px; background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:10px; color:var(--text); font-size:10px; cursor:pointer;">💾 Копия души</button>
+                        <button id="btn-wipe" style="flex:1; padding:10px; background:rgba(255,51,102,0.1); border:1px solid rgba(255,51,102,0.45); border-radius:10px; color:var(--red); font-size:10px; cursor:pointer;">🗑 Обнулить</button>
                     </div>
-                    <button id="btn-diag" style="padding:14px; background:rgba(0,255,136,0.06); border:1px solid rgba(0,255,136,0.35); border-radius:12px; color:var(--green); font-size:11px; cursor:pointer; width:100%;">🧭 Диагностика дорог к бирже</button>
-                    <button id="btn-resurrect" style="padding:14px; background:rgba(181,92,255,0.08); border:1px solid rgba(181,92,255,0.4); border-radius:12px; color:var(--purple); font-size:11px; cursor:pointer; width:100%;">🕯 Вдохнуть душу из копии</button>
+                    <button id="btn-resurrect" style="padding:10px; background:rgba(181,92,255,0.1); border:1px solid rgba(181,92,255,0.45); border-radius:10px; color:var(--purple); font-size:10px; cursor:pointer;">🕯 Вдохнуть душу из копии</button>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Таббар -->
     <div class="tabbar">
         <div class="tab-ind" id="tab-ind"></div>
-        <button class="tab active" data-tab="now"><span class="ic">◉</span>Взгляд</button>
-        <button class="tab" data-tab="paths"><span class="ic">👁</span>Позиции<span class="badge hidden" id="paths-badge">0</span></button>
+        <button class="tab active" data-tab="paths"><span class="ic">👁</span>Позиции<span class="badge hidden" id="paths-badge">0</span></button>
         <button class="tab" data-tab="court"><span class="ic">⚖</span>Стол</button>
         <button class="tab" data-tab="memory"><span class="ic">✦</span>Память</button>
     </div>
 </div>
 
-<!-- ОКО: личное досье глаза -->
-<div id="eye-modal" class="eye-modal">
-    <div class="eye-modal-card" id="eye-modal-card">
-        <div class="eye-grab"></div>
-        <button class="eye-close" id="eye-close">✕</button>
-        <div class="eye-portrait-row">
-            <div class="eye-container"><div class="eye gold" id="eye-portrait"><div class="glint"></div></div></div>
-            <div>
-                <div class="eye-modal-name" id="eye-modal-name">—</div>
-                <div class="eye-modal-nature" id="eye-modal-nature">—</div>
-                <div class="eye-modal-crown" id="eye-modal-crown"></div>
-            </div>
-        </div>
-        <div class="court-grid eye-stats" id="eye-stats"></div>
-        <div class="eye-borrow-line hidden" id="eye-borrow-line"></div>
-        <div class="pane-title">Позиции глаза</div>
-        <div id="eye-positions" style="display:flex; flex-direction:column; gap:12px; padding:10px 4px;"></div>
-        <div class="pane-title">Летопись глаза</div>
-        <div id="eye-history" class="trade-history" style="padding:8px 4px 0;"></div>
-    </div>
-</div>
 <script>
 "use strict";
 
 // ==========================================
-// ЯДРО: устав, память, счета глаз
+// ЧАСТЬ 2 · ЯДРО
 // ==========================================
-if("serviceWorker" in navigator){
-    window.addEventListener("load", function(){
-        navigator.serviceWorker.register("sw.js").catch(function(){});
-    });
-}
 var FEE_PCT = 0.0005, SLIP_PCT = 0.0005, COST_RT = 2 * (FEE_PCT + SLIP_PCT);
 var ATR_STOP = 2.5, ATR_TAKE = 5.0, HOLD_MAX = 5;
 var MAX_POS = 4, RISK_DEFAULT = 2, STAKE_CAP = 0.20, MIN_STAKE = 500;
 var MIN_CANDLES = 80, INTERVAL = 10, START_CASH = 100000;
 var BORROW_POWER = 0.5, ATR_N = 14, BRONZE_RANGE_MAX = 0.7;
 var EYE_NAMES = { gold: "Золотая", silver: "Серебряная", bronze: "Бронзовая" };
-var EYE_NATURES = {
-    gold: "Смотрит на тени свечей. Не любит шумных рынков — входит только там, где тихо и кто-то оставил след.",
-    silver: "Чует сжатие волны. Терпелива: ждёт, пока рынок задремлет, и заходит на самом дне или на самой вершине.",
-    bronze: "Слушает толпу. Если объём кричит, а цена стоит — она уже в сделке. Импульсивна, но дисциплинирована."
-};
 
 function $(id){ return document.getElementById(id); }
 function fmt(x, n){ if(x == null || !isFinite(x)) return "—"; n = (n === undefined) ? 2 : n; return x.toLocaleString("ru-RU", { minimumFractionDigits: n, maximumFractionDigits: n }); }
@@ -447,17 +317,13 @@ function emaAt(c, i, n){ if(i < n) return null; var k = 2 / (n + 1), e = c[i - n
 function cssEscape(s){ if(window.CSS && CSS.escape) return CSS.escape(s); return String(s).replace(/([^\w-])/g, "\\$1"); }
 function candleDateOnly(d){ return String(d).slice(0, 10); }
 
-var KEY = "oracle_investor_22";
-var CACHE_KEY = "oracle22_cache_v10";
-var GEN_KEY = "oracle22_gen";
+var KEY = "oracle_investor_23";
+var CACHE_KEY = "oracle23_cache";
+var GEN_KEY = "oracle23_gen";
 
 function freshEye(cash){ return { cash: cash || START_CASH, positions: [], closed: [], peak: cash || START_CASH, born: Date.now() }; }
 function freshStore(){
-    return {
-        gen: 0, born: today(),
-        eyes: { gold: freshEye(), silver: freshEye(), bronze: freshEye() },
-        journal: [], instruments: [], lastCandle: null, seenLeader: null
-    };
+    return { gen: 0, born: today(), eyes: { gold: freshEye(), silver: freshEye(), bronze: freshEye() }, journal: [], instruments: [], lastCandle: null, seenLeader: null };
 }
 var store = freshStore();
 try{
@@ -467,7 +333,6 @@ try{
     if(savedCash) START_CASH = Number(savedCash) || 100000;
 }catch(e){}
 
-var _saveWarned = false;
 function save(){
     try{
         store.gen++;
@@ -475,14 +340,12 @@ function save(){
         localStorage.setItem(GEN_KEY, String(store.gen));
         localStorage.setItem("oracle_start_cash", String(START_CASH));
     }catch(e){
-        if(!_saveWarned){ _saveWarned = true; log("память переполнена — подрезаю историю", "err"); }
         trimMemory();
         try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e2){}
     }
 }
 function trimMemory(){
     store.journal = store.journal.slice(0, 120);
-    store.instruments = store.instruments.slice(0, 100);
     Object.keys(store.eyes).forEach(function(t){
         var e = store.eyes[t];
         if(e.closed.length > 300) e.closed = e.closed.slice(-300);
@@ -494,15 +357,12 @@ function journal(msg, kind){
     if(store.journal.length > 200) store.journal.pop();
     save();
 }
-
-// Счёт = касса + бумажное состояние: лонг — акции по текущей цене,
-// шорт — залог с результатом. Покупка больше не выглядит как потеря.
 function equityOf(eye, quotes){
     var eq = eye.cash;
     eye.positions.forEach(function(p){
         var q = quotes && quotes[p.t];
         var price = (q && q.p > 0) ? q.p : p.entry;
-        eq += p.dir > 0 ? p.shares * price : p.shares * (2 * p.entry - price);
+        eq += p.dir * p.shares * (price - p.entry);
     });
     return eq;
 }
@@ -512,13 +372,10 @@ function eyeProfitFactor(t){
     if(!arr.length) return null;
     var gain = 0, pain = 0;
     arr.forEach(function(p){ if(p.pnl > 0) gain += p.pnl; else pain += Math.abs(p.pnl); });
-    if(pain > 0) return gain / pain;
-    return gain > 0 ? 9.99 : 0;
+    return pain > 0 ? gain / pain : (gain > 0 ? 9.99 : 0);
 }
-
 function baseType(t){ return String(t || "").replace("_borrowed", ""); }
 function isBorrowedType(t){ return String(t || "").indexOf("_borrowed") >= 0; }
-
 function getLeader(){
     var best = null, bestPnl = 0;
     ["gold","silver","bronze"].forEach(function(t){
@@ -550,17 +407,14 @@ function findSignals(c, i){
     out.push({ signal: best.signal, reason: best.reason + " · заимствовано лидером", type: best.type + "_borrowed", strength: best.strength * BORROW_POWER, borrowedFrom: best.type });
     return out;
 }
-
 function goldSphere(c, i){
     if(i < 10) return null;
     var avgVol = 0; for(var j = i - 5; j < i; j++) avgVol += (c[j].v || 0); avgVol /= 5;
     if(avgVol <= 0) return null;
     var volRatio = (c[i].v || 0) / avgVol;
     if(volRatio > 0.7) return null;
-    var range = c[i].h - c[i].l;
-    var body = Math.abs(c[i].c - c[i].o);
-    if(range <= 0) return null;
-    if(body / range > 0.4) return null;
+    var range = c[i].h - c[i].l, body = Math.abs(c[i].c - c[i].o);
+    if(range <= 0 || body / range > 0.4) return null;
     if(c[i].h > c[i-1].h && c[i].c < c[i-1].h) return { signal: -1, reason: "Золотая: тень вверх, объём умер", type: "gold", strength: clamp(1 - volRatio, 0.3, 1) };
     if(c[i].l < c[i-1].l && c[i].c > c[i-1].l) return { signal: 1, reason: "Золотая: тень вниз, объём умер", type: "gold", strength: clamp(1 - volRatio, 0.3, 1) };
     return null;
@@ -576,8 +430,8 @@ function silverSphere(c, i){
     var lowPrev  = Math.min.apply(null, c.slice(i-10, i-5).map(function(x){ return x.l; }));
     var lowNow   = Math.min.apply(null, c.slice(i-5,  i+1).map(function(x){ return x.l; }));
     var green = c[i].c > c[i].o, red = c[i].c < c[i].o;
-    if(lowNow < lowPrev && green) return { signal: 1, reason: "Серебряная: днище, волна сжалась, свеча зелёная", type: "silver", strength: clamp(atrFall, 0.2, 1) };
-    if(highNow > highPrev && red) return { signal: -1, reason: "Серебряная: вершина, волна сжалась, свеча красная", type: "silver", strength: clamp(atrFall, 0.2, 1) };
+    if(lowNow < lowPrev && green) return { signal: 1, reason: "Серебряная: днище, волна сжалась", type: "silver", strength: clamp(atrFall, 0.2, 1) };
+    if(highNow > highPrev && red) return { signal: -1, reason: "Серебряная: вершина, волна сжалась", type: "silver", strength: clamp(atrFall, 0.2, 1) };
     return null;
 }
 function bronzeSphere(c, i){
@@ -586,33 +440,27 @@ function bronzeSphere(c, i){
     if(avgVol <= 0) return null;
     var volRatio = (c[i].v || 0) / avgVol;
     if(volRatio < 2.0) return null;
-    var range = c[i].h - c[i].l;
-    var avgRange = 0; for(var k = i - 10; k < i; k++) avgRange += (c[k].h - c[k].l); avgRange /= 10;
-    if(avgRange <= 0) return null;
-    if(range / avgRange > BRONZE_RANGE_MAX) return null;
-    return { signal: c[i].c > c[i].o ? 1 : -1, reason: "Бронзовая: объём ×" + fmt(volRatio, 1) + ", цена стоит", type: "bronze", strength: clamp(volRatio / 3, 0.5, 1) };
+    var range = c[i].h - c[i].l, avgRange = 0;
+    for(var k = i - 10; k < i; k++) avgRange += (c[k].h - c[k].l);
+    avgRange /= 10;
+    if(avgRange <= 0 || range / avgRange > BRONZE_RANGE_MAX) return null;
+    return { signal: c[i].c > c[i].o ? 1 : -1, reason: "Бронзовая: объём ×" + fmt(volRatio, 1), type: "bronze", strength: clamp(volRatio / 3, 0.5, 1) };
 }
-
 function passTest(c){
     if(!c || c.length < MIN_CANDLES) return false;
-    var i = c.length - 1;
-    var avgVol = 0, n = Math.min(20, c.length);
+    var i = c.length - 1, avgVol = 0, n = Math.min(20, c.length);
     for(var j = i - n + 1; j <= i; j++) avgVol += (c[j].v || 0);
     avgVol /= n;
     if(avgVol < 500) return false;
     var a = atrAt(c, i, ATR_N) / c[i].c;
-    if(!(a > 0.001 && a < 0.06)) return false;
-    if(!(c[i].c > 0 && c[i].o > 0)) return false;
-    return true;
+    return a > 0.001 && a < 0.06 && c[i].c > 0 && c[i].o > 0;
 }
-
 function openPosition(eyeName, sig, ticker, entry, stop, take, candleD, history, quotes){
     var eye = store.eyes[eyeName];
     if(eye.positions.length >= MAX_POS) return null;
     if(eye.positions.some(function(p){ return p.t === ticker; })) return null;
     if(!(entry > 0) || !(stop > 0) || !(take > 0)) return null;
-    var riskPerShare = Math.abs(entry - stop);
-    var riskPct = riskPerShare / entry;
+    var riskPct = Math.abs(entry - stop) / entry;
     if(riskPct < 0.003) return null;
     var eq = equityOf(eye, quotes);
     var riskSetting = clamp(parseFloat($("risk") && $("risk").value) || RISK_DEFAULT, 0.5, 5);
@@ -622,53 +470,31 @@ function openPosition(eyeName, sig, ticker, entry, stop, take, candleD, history,
     if(stake < MIN_STAKE) return null;
     var shares = Math.floor(stake / entry);
     if(shares < 1) return null;
-    var cost = shares * entry;
-    var fee = cost * (FEE_PCT + SLIP_PCT);
+    var cost = shares * entry, fee = cost * (FEE_PCT + SLIP_PCT);
     if(eye.cash < cost + fee) return null;
     eye.cash -= (cost + fee);
-    var p = {
-        key: ticker + "|" + candleD + "|" + sig.signal + "|" + sig.type + "|" + eyeName,
-        t: ticker, dir: sig.signal,
-        entry: entry, stop: stop, take: take,
-        shares: shares, openedFee: fee,
-        type: sig.type, eye: eyeName,
-        reason: sig.reason, strength: sig.strength,
-        candle: candleD, openedAt: Date.now(),
-        daysHeld: 0, lastSeenDate: candleDateOnly(candleD),
-        history: (history || []).slice(-60)
-    };
+    var p = { key: ticker + "|" + candleD + "|" + sig.signal + "|" + sig.type + "|" + eyeName, t: ticker, dir: sig.signal, entry: entry, stop: stop, take: take, shares: shares, openedFee: fee, type: sig.type, eye: eyeName, reason: sig.reason, strength: sig.strength, candle: candleD, openedAt: Date.now(), daysHeld: 0, lastSeenDate: candleDateOnly(candleD), history: (history || []).slice(-60) };
     eye.positions.push(p);
-    journal(EYE_NAMES[eyeName] + (isBorrowedType(sig.type) ? " (заимств.): " : ": ") +
-        (sig.signal > 0 ? "лонг " : "шорт ") + ticker +
-        " по " + fmt(entry) + " · " + shares + " шт · на " + fmt(shares * entry, 0) + " ₽", "ok");
-    if(!window._running) ORACLE_SOUND.up();
+    journal(EYE_NAMES[eyeName] + ": " + (sig.signal > 0 ? "лонг " : "шорт ") + ticker + " по " + fmt(entry) + " · " + shares + " шт", "ok");
+    ORACLE_SOUND.up();
+    fireImpulse(eyeName);
     return p;
 }
 function closePosition(eyeName, p, price, kind, candleD){
     var eye = store.eyes[eyeName];
-    var proceeds = p.shares * price;
-    var fee = proceeds * (FEE_PCT + SLIP_PCT);
+    var proceeds = p.shares * price, fee = proceeds * (FEE_PCT + SLIP_PCT);
     var pnl = p.dir * p.shares * (price - p.entry) - p.openedFee - fee;
     eye.cash += proceeds - fee;
     var basis = p.shares * p.entry + p.openedFee;
-    var rec = {
-        t: p.t, dir: p.dir, type: p.type, eye: eyeName,
-        entry: p.entry, exit: price, pct: pnl / basis,
-        pnl: pnl, fee: p.openedFee + fee,
-        kind: kind, candle: p.candle, closeCandle: candleD || today(),
-        reason: p.reason, strength: p.strength, when: new Date().toISOString()
-    };
+    var rec = { t: p.t, dir: p.dir, type: p.type, eye: eyeName, entry: p.entry, exit: price, pct: pnl / basis, pnl: pnl, fee: p.openedFee + fee, kind: kind, candle: p.candle, closeCandle: candleD || today(), reason: p.reason, strength: p.strength, when: new Date().toISOString() };
     eye.closed.push(rec);
     eye.positions = eye.positions.filter(function(x){ return x.key !== p.key; });
     leaderChanged();
-    journal(EYE_NAMES[eyeName] + ": " + p.t +
-        (kind === "take" ? " → тейк " : kind === "stop" ? " → стоп " : kind === "manual" ? " → сдано " : " → сгорело по времени ") +
-        fmt(price) + " · " + (pnl >= 0 ? "+" : "") + fmt(pnl, 0) + " ₽", pnl >= 0 ? "ok" : "err");
-    if(!window._running) { if(pnl >= 0) ORACLE_SOUND.up(); else ORACLE_SOUND.down(); }
-    if(window.__eyeModalOpen === eyeName && typeof renderEye === "function") renderEye(eyeName);
+    journal(EYE_NAMES[eyeName] + ": " + p.t + " → " + kind + " · " + (pnl >= 0 ? "+" : "") + fmt(pnl, 0) + " ₽", pnl >= 0 ? "ok" : "err");
+    if(pnl >= 0) ORACLE_SOUND.up(); else ORACLE_SOUND.down();
+    fireImpulse(eyeName);
     return rec;
 }
-
 function candleFate(p, c){
     if(p.dir > 0){
         if(c.l <= p.stop) return { kind: "stop", price: p.stop };
@@ -690,58 +516,29 @@ function liveFate(p, price){
     }
     return null;
 }
-
 function readPulse(parsed){
-    var n = parsed.length;
-    if(!n) return null;
-    var atrs = [], upHour = 0, dnHour = 0, volHot = 0, trendUp = 0;
+    var n = parsed.length; if(!n) return null;
+    var atrs = [], upHour = 0, dnHour = 0, volHot = 0;
     parsed.forEach(function(x){
         var i = x.c.length - 1, c = x.c;
         atrs.push(atrAt(c, i, ATR_N) / c[i].c);
         var ref = c[Math.max(0, i - 4)].c;
         if(c[i].c > ref * 1.0005) upHour++; else if(c[i].c < ref * 0.9995) dnHour++;
         var avgV = 0, m = Math.min(20, c.length);
-        for(var j = i - m + 1; j <= i; j++) avgV += (c[j].v || 0); avgV /= m;
+        for(var j = i - m + 1; j <= i; j++) avgV += (c[j].v || 0);
+        avgV /= m;
         if(avgV > 0 && (c[i].v || 0) >= avgV * 2) volHot++;
-        var eF = emaAt(c, i, 20), eS = emaAt(c, i, 60);
-        if(eF && eS && eF > eS) trendUp++;
     });
     atrs.sort(function(a, b){ return a - b; });
     var medAtr = atrs[Math.floor(atrs.length / 2)] || 0;
-    var breath = medAtr < 0.002 ? { st: "calm", label: "дремлет" } : medAtr < 0.006 ? { st: "normal", label: "дышит ровно" } : { st: "hot", label: "лихорадит" };
-    var moved = upHour + dnHour;
-    var breadth = moved > 0 ? upHour / moved : 0.5;
-    var mood = breadth > 0.6 ? { st: "up", label: "течение вверх" } : breadth < 0.4 ? { st: "down", label: "течение вниз" } : { st: "flat", label: "стоит" };
-    var volPct = volHot / n;
-    var crowd = volPct > 0.25 ? { st: "hot", label: "толпа волнуется" } : volPct > 0.08 ? { st: "warm", label: "шумит" } : { st: "quiet", label: "тихо" };
-    var mm = moscowNow();
-    var bodyClock;
-    if(mm.wd === 0 || mm.wd === 6) bodyClock = { label: "выходной" };
-    else if(mm.min >= 600 && mm.min < 690) bodyClock = { label: "открытие · нервно" };
-    else if(mm.min >= 690 && mm.min < 780) bodyClock = { label: "утро · деловито" };
-    else if(mm.min >= 780 && mm.min < 960) bodyClock = { label: "день · сонно" };
-    else if(mm.min >= 960 && mm.min < 1140) bodyClock = { label: "префинал · решительно" };
-    else if(mm.min >= 1140 && mm.min <= 1430) bodyClock = { label: "вечер · тонко" };
-    else bodyClock = { label: "вне торгов" };
-    return {
-        when: new Date().toLocaleString("ru-RU", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" }),
-        breath: breath, mood: mood, crowd: crowd, bodyClock: bodyClock,
-        breadth: breadth, medAtr: medAtr, upHour: upHour, dnHour: dnHour, papers: n, trendUp: trendUp
-    };
+    var breath = medAtr < 0.002 ? { st: "calm", label: "дремлет" } : medAtr < 0.006 ? { st: "normal", label: "дышит" } : { st: "hot", label: "лихорадит" };
+    var moved = upHour + dnHour, breadth = moved > 0 ? upHour / moved : 0.5;
+    var mood = breadth > 0.6 ? { st: "up", label: "вверх" } : breadth < 0.4 ? { st: "down", label: "вниз" } : { st: "flat", label: "стоит" };
+    return { breath: breath, mood: mood, papers: n };
 }
 function pulseStorm(p){ return !!(p && p.breath && p.breath.st === "hot"); }
-function recordPulse(p){ if(!p) return; store.instruments.push(p); if(store.instruments.length > 150) store.instruments.shift(); }
 
-var TICKERS = [
-    ["SBER", "Сбербанк"], ["MOEX", "Мосбиржа"], ["GAZP", "Газпром"],
-    ["LKOH", "Лукойл"], ["TATN", "Татнефть"], ["ROSN", "Роснефть"],
-    ["NVTK", "Новатэк"], ["GMKN", "Норникель"], ["ALRS", "АЛРОСА"],
-    ["CHMF", "Северсталь"], ["MAGN", "ММК"], ["NLMK", "НЛМК"],
-    ["PLZL", "Полюс"], ["YDEX", "Яндекс"], ["OZON", "Озон"],
-    ["VKCO", "ВКонтакте"], ["X5", "X5 Group"], ["MGNT", "Магнит"],
-    ["AFLT", "Аэрофлот"], ["PHOR", "Фосагро"], ["HYDR", "РусГидро"],
-    ["MTSS", "МТС"], ["SMLT", "Самолет"], ["LSRG", "ЛСР"]
-].map(function(p){ return { t: p[0], name: p[1], b: "TQBR" }; });
+var TICKERS = [["SBER", "Сбербанк"], ["MOEX", "Мосбиржа"], ["GAZP", "Газпром"], ["LKOH", "Лукойл"], ["TATN", "Татнефть"], ["ROSN", "Роснефть"], ["NVTK", "Новатэк"], ["GMKN", "Норникель"], ["ALRS", "АЛРОСА"], ["CHMF", "Северсталь"], ["MAGN", "ММК"], ["NLMK", "НЛМК"], ["PLZL", "Полюс"], ["YDEX", "Яндекс"], ["OZON", "Озон"], ["VKCO", "ВКонтакте"], ["X5", "X5 Group"], ["MGNT", "Магнит"], ["AFLT", "Аэрофлот"], ["PHOR", "Фосагро"], ["HYDR", "РусГидро"], ["MTSS", "МТС"], ["SMLT", "Самолет"], ["LSRG", "ЛСР"]].map(function(p){ return { t: p[0], name: p[1], b: "TQBR" }; });
 var TICKER_BY = {}; TICKERS.forEach(function(x){ TICKER_BY[x.t] = x; });
 function tickerName(t){ var x = TICKER_BY[t]; return x ? x.name : t; }
 
@@ -750,7 +547,6 @@ function moscowNow(){
     try{
         var dtf = new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Moscow", hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
         var parts = {}; dtf.formatToParts(ref).forEach(function(p){ parts[p.type] = p.value; });
-        if(!parts.year || !parts.month || !parts.day) throw new Error("Intl");
         var h = parseInt(parts.hour, 10); if(h === 24) h = 0;
         return { wd: new Date(parts.year + "-" + parts.month + "-" + parts.day + "T12:00:00Z").getUTCDay(), min: h * 60 + parseInt(parts.minute, 10) };
     }catch(e){ return { wd: ref.getDay(), min: ref.getHours() * 60 + ref.getMinutes() }; }
@@ -759,10 +555,9 @@ function marketPhase(){
     var m = moscowNow();
     if(m.wd === 0 || m.wd === 6) return { phase: "closed", label: "БИРЖА СПИТ" };
     if(m.min >= 600 && m.min < 1125) return { phase: "open", label: "БИРЖА ОТКРЫТА" };
-    if(m.min >= 1140 && m.min <= 1430) return { phase: "evening", label: "ВЕЧЕРНЯЯ СЕССИЯ" };
+    if(m.min >= 1140 && m.min <= 1430) return { phase: "evening", label: "ВЕЧЕРНЯЯ" };
     return { phase: "closed", label: "БИРЖА СПИТ" };
 }
-
 function ensureCapital(){
     var dep = Math.floor(Number($("dep") && $("dep").value)) || 0;
     if(dep > 0 && dep !== START_CASH){
@@ -772,8 +567,7 @@ function ensureCapital(){
         });
         if(untouched){
             ["gold","silver","bronze"].forEach(function(t){ store.eyes[t] = freshEye(dep); });
-            START_CASH = dep;
-            save();
+            START_CASH = dep; save();
         }
     }
 }
@@ -784,29 +578,25 @@ function resetRace(){
     ["gold","silver","bronze"].forEach(function(t){ store.eyes[t] = freshEye(dep); });
     save();
 }
-
 var cacheAll = {};
 try{ var cc0 = JSON.parse(localStorage.getItem(CACHE_KEY)); if(cc0) cacheAll = cc0; }catch(e){}
 function cachePut(t, candles){
-    cacheAll[t] = { lastDate: candles.length ? candles[candles.length-1].d : today(), candles: candles, savedAt: today(), ivl: INTERVAL };
-    try{ localStorage.setItem(CACHE_KEY, JSON.stringify(cacheAll)); }
-    catch(e){ cachePrune(); try{ localStorage.setItem(CACHE_KEY, JSON.stringify(cacheAll)); }catch(e2){} }
+    cacheAll[t] = { lastDate: candles.length ? candles[candles.length-1].d : today(), candles: candles, savedAt: today() };
+    try{ localStorage.setItem(CACHE_KEY, JSON.stringify(cacheAll)); }catch(e){}
 }
 function cacheGet(t){
     var c = cacheAll[t];
     if(!c || !c.lastDate || !(c.candles && c.candles.length >= MIN_CANDLES)) return null;
-    if(c.ivl !== INTERVAL) return null;
-    if(daysAgo(candleDateOnly(c.lastDate)) > 3) return null;
+    if(daysAgo(c.lastDate) > 3) return null;
     return c.candles;
 }
 function cachePrune(){
     Object.keys(cacheAll).forEach(function(k){
         var c = cacheAll[k];
-        if(!c || !c.savedAt || daysAgo(c.savedAt) > 7 || c.ivl !== INTERVAL) delete cacheAll[k];
+        if(!c || !c.savedAt || daysAgo(c.savedAt) > 7) delete cacheAll[k];
     });
     try{ localStorage.setItem(CACHE_KEY, JSON.stringify(cacheAll)); }catch(e){}
 }
-
 var ORACLE_SOUND = {
     ctx: null,
     play(freq, dur){
@@ -814,16 +604,17 @@ var ORACLE_SOUND = {
             if(!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
             var c = this.ctx, o = c.createOscillator(), g = c.createGain();
             o.type = "sine"; o.frequency.value = freq;
-            g.gain.setValueAtTime(0.05, c.currentTime);
+            g.gain.setValueAtTime(0.04, c.currentTime);
             g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur);
             o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + dur);
         }catch(e){}
     },
-    up(){ this.play(660, 0.3); },
-    down(){ this.play(220, 0.4); }
+    up(){ this.play(660, 0.25); },
+    down(){ this.play(220, 0.35); }
 };
+
 // ==========================================
-// СЕТЬ MOEX: ЧЕТЫРЕ ЖИВЫЕ ДОРОГИ + ДИАГНОСТИКА
+// ЧАСТЬ 3 · СЕТЬ
 // ==========================================
 function moscowStamp(){
     try{
@@ -850,69 +641,25 @@ function fmtSpan(ms){
     return d + " дн " + (h % 24) + " ч";
 }
 
-// ЧЕТЫРЕ ДОРОГИ К БИРЖЕ: 1 — прямо к MOEX, 2–4 — публичные посредники.
-// Мёртвый worker убран по итогам аудита: домен больше не существует.
-var ROAD_NAMES = ["прямая к MOEX", "allorigins", "corsproxy", "codetabs"];
-var ROADS = [
-    function(url){ return url; },
-    function(url){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(url); },
-    function(url){ return "https://corsproxy.io/?" + encodeURIComponent(url); },
-    function(url){ return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url); }
-];
-
-function fetchJson(url, mode){
+var PROXY_BASE = "https://hidden-mud-1f4b.mordvinoff80.workers.dev/?url=";
+function fetchJson(url){
     return new Promise(function(res, rej){
-        var make = ROADS[mode - 1];
-        if(!make){ rej(new Error("нет дороги")); return; }
-        var x = new XMLHttpRequest();
-        x.open("GET", make(url), true); x.timeout = 10000;
-        x.onload = function(){
-            var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && x.responseText);
-            if(ok){ try{ res(JSON.parse(x.responseText)); } catch(e){ rej(new Error("битый ответ")); } }
-            else rej(new Error("биржа " + (x.status || "0")));
-        };
-        x.onerror = function(){ rej(new Error("сеть")); };
-        x.ontimeout = function(){ rej(new Error("таймаут")); };
-        x.send();
+        try{
+            var target = PROXY_BASE + encodeURIComponent(url);
+            var x = new XMLHttpRequest();
+            x.open("GET", target, true); x.timeout = 15000;
+            x.onload = function(){
+                var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && x.responseText);
+                if(ok){ try{ res(JSON.parse(x.responseText)); } catch(e){ rej(new Error("битый ответ")); } }
+                else rej(new Error("биржа " + (x.status || "0")));
+            };
+            x.onerror = function(){ rej(new Error("сеть")); };
+            x.ontimeout = function(){ rej(new Error("таймаут")); };
+            x.send();
+        }catch(e){ rej(new Error("сеть")); }
     });
 }
-function fetchSmart(url){
-    var errs = [];
-    function attempt(k){
-        if(k > ROADS.length){
-            journal("биржа недосягаема со всех дорог: " + errs.join(" · "), "err");
-            return Promise.reject(new Error("все дороги закрыты"));
-        }
-        return fetchJson(url, k).catch(function(e){
-            errs.push(ROAD_NAMES[k-1] + "—" + e.message);
-            if(k === 1) journal("прямая дорога не прошла (" + e.message + "), иду через посредников", "warn");
-            return attempt(k + 1);
-        });
-    }
-    return attempt(1);
-}
-
-// ДИАГНОСТИКА: пробный запрос по каждой дороге, отчёт в летопись
-var DIAG_TEST_URL = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBER.json?iss.meta=off&iss.only=marketdata";
-async function runRoadDiagnostics(){
-    journal("🧭 диагностика дорог к бирже запущена", "warn");
-    var alive = 0;
-    for(var k = 0; k < ROADS.length; k++){
-        var t0 = Date.now(), ms, verdict;
-        try{
-            await fetchJson(DIAG_TEST_URL, k + 1);
-            ms = Date.now() - t0;
-            verdict = "ЖИВА · " + ms + " мс";
-            alive++;
-        }catch(e){
-            verdict = "не прошла · " + (e.message || "сбой");
-        }
-        journal("дорога «" + ROAD_NAMES[k] + "»: " + verdict, verdict.indexOf("ЖИВА") === 0 ? "ok" : "err");
-    }
-    journal(alive ? "диагностика завершена: живых дорог " + alive + " из " + ROADS.length : "все дороги мертвы — проверьте интернет", alive ? "ok" : "err");
-    if(alive) ORACLE_SOUND.up(); else ORACLE_SOUND.down();
-    return alive;
-}
+function fetchSmart(url){ return fetchJson(url); }
 
 function fetchCandlesRange(t, board, from, pages){
     var out = [], start = 0;
@@ -928,8 +675,7 @@ function fetchCandlesRange(t, board, from, pages){
                 var row = raw.candles.data[r];
                 var d = String(row[iD] || "").slice(0, 16);
                 var o = row[iO], c2 = row[iC], h = row[iH], l = row[iL];
-                if(!d || !(o > 0) || !(c2 > 0) || !(h > 0) || !(l > 0)) continue;
-                if(h < l) continue;
+                if(!d || !(o > 0) || !(c2 > 0) || !(h > 0) || !(l > 0) || h < l) continue;
                 out.push({ d: d, o: o, c: c2, h: h, l: l, v: (iV >= 0 ? row[iV] : 0) || 0 });
             }
             if(raw.candles.data.length < 500) return;
@@ -973,8 +719,7 @@ function fetchQuotes(list){
             var q = {};
             if(!raw || !raw.marketdata || !raw.marketdata.columns) return q;
             var cols = raw.marketdata.columns;
-            var iS = cols.indexOf("SECID"), iP = cols.indexOf("LASTTOPRICE"), iL = cols.indexOf("LAST");
-            var iC = cols.indexOf("LASTCHANGEPRCNT"); if(iC < 0) iC = cols.indexOf("LASTCHANGEPRC");
+            var iS = cols.indexOf("SECID"), iP = cols.indexOf("LASTTOPRICE"), iL = cols.indexOf("LAST"), iC = cols.indexOf("LASTCHANGEPRC");
             raw.marketdata.data.forEach(function(r){
                 var pr = (iP >= 0 && r[iP] != null) ? r[iP] : ((iL >= 0 && r[iL] != null) ? r[iL] : null);
                 q[r[iS]] = { p: pr, ch: (iC >= 0 && r[iC] != null) ? r[iC] : null };
@@ -987,13 +732,7 @@ function fetchQuotes(list){
         return q;
     });
 }
-
-// ==========================================
-// ДОКРУТКА ВРЕМЕНИ: тихая реконструкция прошлого
-// ==========================================
-function parseAllCandlesToNow(candles, nowStamp){
-    return candles.filter(function(c){ return addMinutes(c.d, INTERVAL) <= nowStamp; });
-}
+function parseAllCandlesToNow(candles, nowStamp){ return candles.filter(function(c){ return addMinutes(c.d, INTERVAL) <= nowStamp; }); }
 function processReconstruction(tickersCandles, fromStamp, toStamp){
     var events = { closes: [], opens: [], ticks: 0, from: fromStamp, to: toStamp };
     if(!fromStamp) return Promise.resolve(events);
@@ -1011,13 +750,10 @@ function processReconstruction(tickersCandles, fromStamp, toStamp){
         eyesList.forEach(function(en){
             var eye = store.eyes[en];
             eye.positions.slice().forEach(function(p){
-                var arr = tickersCandles[p.t];
-                if(!arr) return;
-                var idx = -1;
-                for(var k = arr.length - 1; k >= 0; k--){ if(arr[k].d === ts){ idx = k; break; } }
+                var arr = tickersCandles[p.t]; if(!arr) return;
+                var idx = -1; for(var k = arr.length - 1; k >= 0; k--){ if(arr[k].d === ts){ idx = k; break; } }
                 if(idx < 0) return;
-                var c = arr[idx];
-                var dOnly = candleDateOnly(c.d);
+                var c = arr[idx], dOnly = candleDateOnly(c.d);
                 if(p.lastSeenDate && dOnly > p.lastSeenDate){ p.daysHeld = (p.daysHeld || 0) + 1; }
                 p.lastSeenDate = dOnly;
                 var fate = candleFate(p, c);
@@ -1027,8 +763,7 @@ function processReconstruction(tickersCandles, fromStamp, toStamp){
         });
         Object.keys(tickersCandles).forEach(function(t){
             var arr = tickersCandles[t];
-            var idx = -1;
-            for(var k = arr.length - 1; k >= 0; k--){ if(arr[k].d === ts){ idx = k; break; } }
+            var idx = -1; for(var k = arr.length - 1; k >= 0; k--){ if(arr[k].d === ts){ idx = k; break; } }
             if(idx < 10) return;
             var sigs = findSignals(arr, idx);
             sigs.forEach(function(sig){
@@ -1036,22 +771,12 @@ function processReconstruction(tickersCandles, fromStamp, toStamp){
                 if(!en) return;
                 var eye = store.eyes[en];
                 var dupKey = t + "|" + arr[idx].d + "|" + sig.signal + "|" + sig.type + "|" + en;
-                var already = eye.positions.some(function(p){ return p.key === dupKey; }) ||
-                              eye.closed.some(function(r){ return (r.t + "|" + r.candle + "|" + r.dir + "|" + r.type + "|" + r.eye) === dupKey; });
-                if(already) return;
-                var entry = arr[idx].c;
-                var a = atrAt(arr, idx, ATR_N) / entry;
+                if(eye.positions.some(function(p){ return p.key === dupKey; })) return;
+                var entry = arr[idx].c, a = atrAt(arr, idx, ATR_N) / entry;
                 if(!(a > 0)) return;
                 var stop, take;
-                if(sig.signal > 0){
-                    stop = Math.min(arr[idx].l, entry * (1 - 0.02));
-                    take = entry * (1 + ATR_TAKE * a);
-                    if(stop >= entry) stop = entry * 0.97;
-                } else {
-                    stop = Math.max(arr[idx].h, entry * (1 + 0.02));
-                    take = entry * (1 - ATR_TAKE * a);
-                    if(stop <= entry) stop = entry * 1.03;
-                }
+                if(sig.signal > 0){ stop = Math.min(arr[idx].l, entry * (1 - 0.02)); take = entry * (1 + ATR_TAKE * a); if(stop >= entry) stop = entry * 0.97; }
+                else { stop = Math.max(arr[idx].h, entry * (1 + 0.02)); take = entry * (1 - ATR_TAKE * a); if(stop <= entry) stop = entry * 1.03; }
                 var p = openPosition(en, sig, t, entry, stop, take, arr[idx].d, arr.slice(0, idx + 1), {});
                 if(p) events.opens.push(p);
             });
@@ -1061,68 +786,41 @@ function processReconstruction(tickersCandles, fromStamp, toStamp){
     save();
     return Promise.resolve(events);
 }
-
 function catchUpReport(events){
-    var box = $("catchup-box");
-    if(!box) return;
-    if(!events || (!events.closes.length && !events.opens.length)){
-        if(box.classList.contains("show")) box.classList.remove("show");
-        return;
-    }
+    var box = $("catchup-box"); if(!box) return;
+    if(!events || (!events.closes.length && !events.opens.length)){ box.classList.remove("show"); return; }
     var span = events.from ? fmtSpan(new Date(events.to.replace(" ","T") + ":00").getTime() - new Date(events.from.replace(" ","T") + ":00").getTime()) : "—";
     var lines = ['<div class="cu-title">ПОКА ВАС НЕ БЫЛО · ' + span + '</div>'];
-    lines.push('<div class="cu-line">доиграно свечей: ' + events.ticks + '</div>');
-    if(events.opens.length) lines.push('<div class="cu-line">открыто позиций: ' + events.opens.length + '</div>');
-    events.closes.slice(0, 6).forEach(function(r){
-        var nm = EYE_NAMES[r.eye] || r.eye;
-        lines.push('<div class="cu-line">' + nm + ": " + r.t + " " + (r.kind === "take" ? "тейк" : r.kind === "stop" ? "стоп" : "срок") +
-            " <b class='" + (r.pnl >= 0 ? "pos" : "neg") + "'>" + (r.pnl >= 0 ? "+" : "") + fmt(r.pnl, 0) + " ₽</b></div>");
-    });
-    if(events.closes.length > 6) lines.push('<div class="cu-line">…и ещё ' + (events.closes.length - 6) + ' закрытых — в Летописи.</div>');
+    lines.push('доиграно свечей: ' + events.ticks + ' · закрыто: ' + events.closes.length + ' · открыто: ' + events.opens.length);
     box.innerHTML = lines.join("");
     box.classList.add("show");
 }
-
 async function scanVisions(onProgress){
     var sayFn = onProgress || function(){};
-    var ph = marketPhase();
-    var nowStamp = moscowStamp();
-
+    var ph = marketPhase(), nowStamp = moscowStamp();
     await sayFn("Оракул открывает глаза…");
-    await new Promise(function(r){ setTimeout(r, 400); });
-
+    await new Promise(function(r){ setTimeout(r, 300); });
     var quotes = await fetchQuotes(TICKERS);
     window._lastQuotes = quotes;
-
-    await sayFn("читаю ленты биржи…");
     var parsed = [], failed = [];
     for(var i = 0; i < TICKERS.length; i++){
         var tk = TICKERS[i];
         await sayFn("смотрю " + tk.t + " (" + (i+1) + "/" + TICKERS.length + ")");
-        try{
-            var c = await fetchCandles(tk.t);
-            if(passTest(c)) parsed.push({ t: tk.t, c: c });
-            else failed.push(tk.t);
-        }catch(e){ failed.push(tk.t); }
+        try{ var c = await fetchCandles(tk.t); if(passTest(c)) parsed.push({ t: tk.t, c: c }); else failed.push(tk.t); }
+        catch(e){ failed.push(tk.t); }
     }
     if(!parsed.length) throw new Error("биржа слепа: ни одной бумаги.");
-
-    await sayFn("реконструирую пропущенное время…");
+    await sayFn("реконструирую время…");
     var tickersCandles = {};
     parsed.forEach(function(x){ tickersCandles[x.t] = parseAllCandlesToNow(x.c, nowStamp); });
-    var fromStamp = store.lastCandle;
-    var events = await processReconstruction(tickersCandles, fromStamp, nowStamp);
+    var events = await processReconstruction(tickersCandles, store.lastCandle, nowStamp);
     catchUpReport(events);
-
     var pulse = readPulse(parsed.map(function(x){ return { t: x.t, c: x.c }; }));
-    recordPulse(pulse);
     window._lastPulse = pulse;
-
     var newOpens = 0;
     if(!pulseStorm(pulse)){
         parsed.forEach(function(x){
-            var arr = tickersCandles[x.t];
-            if(!arr.length) return;
+            var arr = tickersCandles[x.t]; if(!arr.length) return;
             var idx = arr.length - 1;
             var sigs = findSignals(arr, idx);
             sigs.forEach(function(sig){
@@ -1135,40 +833,27 @@ async function scanVisions(onProgress){
                 var a = atrAt(arr, idx, ATR_N) / entry;
                 if(!(a > 0)) return;
                 var stop, take;
-                if(sig.signal > 0){
-                    stop = Math.min(arr[idx].l, entry * (1 - 0.02));
-                    take = entry * (1 + ATR_TAKE * a);
-                    if(stop >= entry) stop = entry * 0.97;
-                } else {
-                    stop = Math.max(arr[idx].h, entry * (1 + 0.02));
-                    take = entry * (1 - ATR_TAKE * a);
-                    if(stop <= entry) stop = entry * 1.03;
-                }
+                if(sig.signal > 0){ stop = Math.min(arr[idx].l, entry * (1 - 0.02)); take = entry * (1 + ATR_TAKE * a); if(stop >= entry) stop = entry * 0.97; }
+                else { stop = Math.max(arr[idx].h, entry * (1 + 0.02)); take = entry * (1 - ATR_TAKE * a); if(stop <= entry) stop = entry * 1.03; }
                 var dupKey = x.t + "|" + arr[idx].d + "|" + sig.signal + "|" + sig.type + "|" + en;
-                var already = eye.positions.some(function(p){ return p.key === dupKey; }) ||
-                              eye.closed.some(function(r){ return (r.t + "|" + r.candle + "|" + r.dir + "|" + r.type + "|" + r.eye) === dupKey; });
-                if(already) return;
+                if(eye.positions.some(function(p){ return p.key === dupKey; })) return;
                 var p = openPosition(en, sig, x.t, entry, stop, take, arr[idx].d, arr.slice(-60), quotes);
                 if(p) newOpens++;
             });
         });
     } else {
-        journal("Рынок лихорадит — по уставу новые входы закрыты для всех глаз", "warn");
+        journal("Рынок лихорадит — новые входы закрыты", "warn");
     }
-
-    var finalLine = "Свечей доиграно: " + events.ticks + " · закрыто: " + events.closes.length + " · новых: " + newOpens + " · бумаг в игре: " + parsed.length;
+    var finalLine = "Свечей: " + events.ticks + " · закрыто: " + events.closes.length + " · новых: " + newOpens + " · бумаг: " + parsed.length;
     save();
     return { events: events, pulse: pulse, failed: failed, total: parsed.length, newOpens: newOpens, finalLine: finalLine };
 }
-
 var _liveTimer = null;
 async function liveTick(){
     var ph = marketPhase();
     if(ph.phase === "closed") return;
     var allPositions = [];
-    ["gold","silver","bronze"].forEach(function(en){
-        store.eyes[en].positions.forEach(function(p){ allPositions.push(p); });
-    });
+    ["gold","silver","bronze"].forEach(function(en){ store.eyes[en].positions.forEach(function(p){ allPositions.push(p); }); });
     if(!allPositions.length) return;
     var tmap = {}; allPositions.forEach(function(p){ tmap[p.t] = true; });
     try{
@@ -1177,332 +862,216 @@ async function liveTick(){
         var changed = false;
         ["gold","silver","bronze"].forEach(function(en){
             store.eyes[en].positions.slice().forEach(function(p){
-                var q = quotes[p.t];
-                if(!q || !(q.p > 0)) return;
+                var q = quotes[p.t]; if(!q || !(q.p > 0)) return;
                 var fate = liveFate(p, q.p);
-                if(fate){
-                    closePosition(en, p, fate.price, fate.kind, moscowStamp().slice(0, 10));
-                    changed = true;
-                }
+                if(fate){ closePosition(en, p, fate.price, fate.kind, moscowStamp().slice(0, 10)); changed = true; }
             });
         });
-        if(changed){
-            if(typeof renderTraces === "function") renderTraces();
-            if(typeof renderScoreboard === "function") renderScoreboard();
-            if(typeof renderCourt === "function") renderCourt();
-            if(window.__eyeModalOpen && typeof renderEye === "function") renderEye(window.__eyeModalOpen);
-        } else if(typeof updateLivePricesUI === "function"){
-            updateLivePricesUI(quotes);
-        }
+        if(changed){ renderTraces(); renderScoreboard(); renderCourt(); }
+        else updateLivePricesUI(quotes);
     }catch(e){}
 }
 function startLiveUpdates(){
     if(_liveTimer) clearInterval(_liveTimer);
     _liveTimer = setInterval(liveTick, 5000);
 }
+
 // ==========================================
-// ИНТЕРФЕЙС: графики, рендеры, стол
+// ЧАСТЬ 4 · ИНТЕРФЕЙС + ИНТЕРАКТИВНАЯ КАРТИНКА
 // ==========================================
-function say(msg, cls){
-    var el = $("oracle-say"); if(!el) return;
-    el.textContent = msg;
-    el.className = "oracle-say" + (cls ? " " + cls : "");
-}
+function say(msg, cls){ var el = $("oracle-say"); if(el){ el.textContent = msg; el.className = "oracle-say" + (cls ? " " + cls : ""); } }
 function log(msg, kind){
     var el = $("log-box"); if(!el) return;
     if(el.firstElementChild && el.firstElementChild.textContent === "Журнал пуст.") el.innerHTML = "";
     var now = new Date().toLocaleTimeString("ru-RU", { hour12: false, hour: "2-digit", minute: "2-digit" });
     var div = document.createElement("div");
     div.textContent = "[" + now + "] " + msg;
-    if(kind === "err") div.style.color = "var(--red)";
-    else if(kind === "warn") div.style.color = "var(--gold)";
-    else div.style.color = "var(--green)";
+    div.style.color = kind === "err" ? "var(--red)" : kind === "warn" ? "var(--gold)" : "var(--green)";
     el.appendChild(div); el.scrollTop = el.scrollHeight;
 }
-function updatePhase(){
-    var ph = marketPhase();
-    var el = $("phase-pill"); if(!el) return;
-    el.textContent = ph.label;
-    el.className = "phase-pill " + ph.phase;
+function updatePhase(){ var ph = marketPhase(); var el = $("phase-pill"); if(el){ el.textContent = ph.label; el.className = "phase-pill " + ph.phase; } }
+
+// Импульс по линиям картинки (от Солнца к нужной колонне)
+function fireImpulse(eyeName){
+    var layer = $("impulse-layer"); if(!layer) return;
+    var targets = { gold: [16, 30], bronze: [84, 30], silver: [50, 80] };
+    var tgt = targets[eyeName] || [50, 50];
+    for(var i = 0; i < 4; i++){
+        (function(delay){
+            setTimeout(function(){
+                var dot = document.createElement("div");
+                dot.className = "impulse-dot";
+                dot.style.left = (50 + (tgt[0] - 50) * (delay / 3)) + "%";
+                dot.style.top = (45 + (tgt[1] - 45) * (delay / 3)) + "%";
+                if(eyeName === "silver") dot.style.background = "#ffffff";
+                if(eyeName === "bronze") dot.style.background = "#cd7f32";
+                layer.appendChild(dot);
+                setTimeout(function(){ try{ dot.remove(); }catch(e){} }, 1000);
+            }, delay * 160);
+        })(i);
+    }
 }
 
 function drawCandlesChart(canvas, candles, opts){
     opts = opts || {};
     var dpr = window.devicePixelRatio || 1;
-    var W = canvas.clientWidth || 340, H = canvas.clientHeight || 180;
+    var W = canvas.clientWidth || 340, H = canvas.clientHeight || 150;
     canvas.width = W * dpr; canvas.height = H * dpr;
     var ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-
     if(!candles || !candles.length){
-        ctx.fillStyle = "#6a7590"; ctx.font = "11px monospace";
-        ctx.textAlign = "center"; ctx.fillText("нет данных", W/2, H/2);
+        ctx.fillStyle = "#8a9a90"; ctx.font = "10px monospace"; ctx.textAlign = "center"; ctx.fillText("нет данных", W/2, H/2);
         return;
     }
-    var data = candles.slice(-64);
-
+    var data = candles.slice(-60);
     var lo = Infinity, hi = -Infinity;
     data.forEach(function(c){ if(c.l < lo) lo = c.l; if(c.h > hi) hi = c.h; });
     if(opts.entry > 0){ lo = Math.min(lo, opts.entry); hi = Math.max(hi, opts.entry); }
     if(opts.stop > 0){ lo = Math.min(lo, opts.stop); hi = Math.max(hi, opts.stop); }
     if(opts.take > 0){ lo = Math.min(lo, opts.take); hi = Math.max(hi, opts.take); }
-    var padTop = 14, padBot = 18, padR = 58, padL = 4;
+    var padTop = 12, padBot = 14, padR = 50, padL = 4;
     var span = (hi - lo) || 1;
     hi += span * 0.06; lo -= span * 0.06; span = hi - lo;
     function yOf(v){ return padTop + (1 - (v - lo) / span) * (H - padTop - padBot); }
     var cw = (W - padR - padL) / data.length;
-
-    for(var g = 0; g <= 4; g++){
-        var gy = padTop + g * (H - padTop - padBot) / 4;
-        ctx.strokeStyle = "rgba(255,215,0,0.05)"; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W - padR, gy); ctx.stroke();
-        var gv = hi - g * span / 4;
-        ctx.fillStyle = "#6a7590"; ctx.font = "9px monospace"; ctx.textAlign = "left";
-        ctx.fillText(fmt(gv, 1), W - padR + 4, gy + 3);
+    for(var g = 0; g <= 3; g++){
+        var gy = padTop + g * (H - padTop - padBot) / 3;
+        ctx.strokeStyle = "rgba(255,215,0,0.06)"; ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W - padR, gy); ctx.stroke();
+        var gv = hi - g * span / 3;
+        ctx.fillStyle = "#8a9a90"; ctx.font = "8px monospace"; ctx.textAlign = "left";
+        ctx.fillText(fmt(gv, 1), W - padR + 3, gy + 3);
     }
-
     data.forEach(function(c, i){
-        var x = padL + i * cw + cw * 0.15;
-        var w = Math.max(1.5, cw * 0.6);
+        var x = padL + i * cw + cw * 0.15, w = Math.max(1.5, cw * 0.6);
         var up = c.c >= c.o;
         ctx.strokeStyle = up ? "#00ff88" : "#ff3366";
         ctx.fillStyle = up ? "rgba(0,255,136,0.75)" : "rgba(255,51,102,0.75)";
         var yH = yOf(c.h), yL = yOf(c.l), yO = yOf(c.o), yC = yOf(c.c);
         ctx.beginPath(); ctx.moveTo(x + w/2, yH); ctx.lineTo(x + w/2, yL); ctx.stroke();
-        var top = Math.min(yO, yC), bh = Math.max(1.5, Math.abs(yC - yO));
-        ctx.fillRect(x, top, w, bh);
-        if(opts.entryCandle && c.d === opts.entryCandle){
-            var ex = x + w/2, ey = yOf(opts.entry);
-            ctx.fillStyle = "#ffd700";
-            ctx.beginPath(); ctx.arc(ex, ey, 4, 0, 7); ctx.fill();
-            ctx.strokeStyle = "#ffd700"; ctx.lineWidth = 1.5;
-            ctx.beginPath(); ctx.arc(ex, ey, 7, 0, 7); ctx.stroke();
-            if(opts.dir > 0){
-                ctx.beginPath(); ctx.moveTo(ex, ey + 10); ctx.lineTo(ex - 4, ey + 16); ctx.lineTo(ex + 4, ey + 16); ctx.closePath(); ctx.fillStyle = "#ffd700"; ctx.fill();
-            } else {
-                ctx.beginPath(); ctx.moveTo(ex, ey - 10); ctx.lineTo(ex - 4, ey - 16); ctx.lineTo(ex + 4, ey - 16); ctx.closePath(); ctx.fillStyle = "#ffd700"; ctx.fill();
-            }
-        }
-        if(opts.exitCandle && c.d === opts.exitCandle && opts.exit > 0){
-            var fx = x + w/2, fy = yOf(opts.exit);
-            ctx.lineWidth = 2;
-            if(opts.exitKind === "take"){
-                ctx.strokeStyle = "#00ff88";
-                ctx.beginPath(); ctx.moveTo(fx - 4, fy); ctx.lineTo(fx - 1, fy + 4); ctx.lineTo(fx + 4, fy - 4); ctx.stroke();
-            } else {
-                ctx.strokeStyle = "#ff3366";
-                ctx.beginPath(); ctx.moveTo(fx - 4, fy - 4); ctx.lineTo(fx + 4, fy + 4); ctx.moveTo(fx + 4, fy - 4); ctx.lineTo(fx - 4, fy + 4); ctx.stroke();
-            }
-        }
+        ctx.fillRect(x, Math.min(yO, yC), w, Math.max(1.5, Math.abs(yC - yO)));
     });
-
     function line(v, color, label){
         if(!(v > 0)) return;
         var y = yOf(v);
-        ctx.strokeStyle = color; ctx.lineWidth = 1;
-        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = color; ctx.font = "9px monospace"; ctx.textAlign = "left";
-        ctx.fillText(label + " " + fmt(v, 1), padL + 2, y - 3);
+        ctx.fillStyle = color; ctx.font = "8px monospace"; ctx.textAlign = "left";
+        ctx.fillText(label + " " + fmt(v, 1), padL + 2, y - 2);
     }
     line(opts.take, "#00ff88", "тейк");
     line(opts.entry, "#ffd700", "вход");
     line(opts.stop, "#ff3366", "стоп");
 }
-
 function drawMarker(canvas, candles, p, quotes){
     if(!canvas) return;
-    var entryCandle = p.candle;
-    var exitRec = null;
-    var eye = store.eyes[p.eye];
-    if(eye){
-        for(var i = eye.closed.length - 1; i >= 0; i--){
-            if(eye.closed[i].t === p.t && eye.closed[i].candle === p.candle){ exitRec = eye.closed[i]; break; }
-        }
-    }
     var live = quotes && quotes[p.t] && quotes[p.t].p > 0 ? quotes[p.t].p : null;
     var all = candles.slice();
     if(live && all.length){
         var last = all[all.length - 1];
         all[all.length - 1] = { d: last.d, o: last.o, c: live, h: Math.max(last.h, live), l: Math.min(last.l, live), v: last.v };
     }
-    drawCandlesChart(canvas, all, {
-        entry: p.entry, stop: p.stop, take: p.take, dir: p.dir,
-        entryCandle: entryCandle,
-        exitCandle: exitRec ? exitRec.closeCandle : null,
-        exit: exitRec ? exitRec.exit : null,
-        exitKind: exitRec ? exitRec.kind : null
-    });
+    drawCandlesChart(canvas, all, { entry: p.entry, stop: p.stop, take: p.take, dir: p.dir });
 }
 
-function updateEye(t, pf, total){
-    var eye = document.querySelector("#score-" + t + " .eye"); if(!eye) return;
-    var intensity = clamp((pf || 0) / 2, 0, 1);
-    eye.style.setProperty("--pupil-size", (30 - intensity * 12) + "%");
-    eye.style.setProperty("--glow", (20 + intensity * 40) + "px");
-    eye.style.filter = "saturate(" + (0.4 + intensity * 0.6) + ") brightness(" + (0.7 + intensity * 0.3) + ")";
-    eye.classList.toggle("sad", total >= 5 && pf != null && pf < 0.8);
-}
-
-function renderScoreboard(){
+function renderTreeLabels(){
     var leader = getLeader();
-    ["gold","silver","bronze"].forEach(function(t){
-        var e = store.eyes[t];
-        var eq = equityOf(e, window._lastQuotes || {});
-        var pnl = eq - START_CASH;
-        var pf = eyeProfitFactor(t);
-        var el = $("pf-" + t), cashEl = $("cash-" + t), trEl = $("tr-" + t), itemEl = $("score-" + t);
+    var quotes = window._lastQuotes || {};
+    ["gold","silver","bronze"].forEach(function(en){
+        var eq = equityOf(store.eyes[en], quotes);
+        var el = $("lbl-" + en);
         if(el){
-            var newText = e.closed.length ? "ПФ " + fmt(pf, 2) : "—";
-            if(el.textContent !== newText){
-                el.textContent = newText;
-                el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
-            }
-            el.className = "score-pf " + (e.closed.length ? (pf > 1.2 ? "good" : pf < 0.8 ? "bad" : "neutral") : "neutral");
+            el.textContent = EYE_NAMES[en].toUpperCase() + " · " + fmt(eq, 0) + " ₽";
+            el.style.borderColor = eq >= START_CASH ? "rgba(0,255,136,0.55)" : "rgba(255,51,102,0.55)";
+            el.style.color = eq >= START_CASH ? "#a6ffb8" : "#ff9aa8";
         }
-        if(cashEl){
-            cashEl.textContent = fmt(eq, 0) + " ₽";
-            cashEl.className = "score-cash " + (pnl > 0.5 ? "pos" : pnl < -0.5 ? "neg" : "");
-        }
-        if(trEl) trEl.textContent = e.closed.length + " сделок · открытых: " + e.positions.length;
-        if(itemEl) itemEl.classList.toggle("leader", t === leader);
-        updateEye(t, pf, e.closed.length);
     });
-    var info = $("leader-info");
-    if(info){
-        if(leader) info.innerHTML = "Лидер по деньгам: <b style='color:var(--gold)'>" + EYE_NAMES[leader] + "</b> · заработал " + (eyePnL(leader) >= 0 ? "+" : "") + fmt(eyePnL(leader), 0) + " ₽";
-        else info.textContent = "Лидера определит деньги на счетах. Нужно минимум 5 закрытых сделок у одного глаза.";
+    var ll = $("lbl-leader");
+    if(ll){
+        ll.textContent = leader ? "👑 " + EYE_NAMES[leader].toUpperCase() : "ЛИДЕР";
+        ll.style.borderColor = leader ? "rgba(255,215,0,0.85)" : "rgba(255,215,0,0.3)";
     }
+    var hsGold = $("hs-gold"), hsBronze = $("hs-bronze"), hsSilver = $("hs-silver");
+    if(hsGold) hsGold.classList.toggle("pulse", leader === "gold");
+    if(hsBronze) hsBronze.classList.toggle("pulse", leader === "bronze");
+    if(hsSilver) hsSilver.classList.toggle("pulse", leader === "silver");
 }
 
-function renderNow(res){
+function renderScoreboard(){ renderTreeLabels(); }
+function renderNow(){
     var el = $("now-summary"); if(!el) return;
     var open = 0;
     ["gold","silver","bronze"].forEach(function(t){ open += store.eyes[t].positions.length; });
     var pulse = window._lastPulse;
-    var base =
-        '<div class="tile"><div class="k">Фаза</div><div class="v" style="font-size:12px">' + marketPhase().label + '</div></div>' +
-        '<div class="tile"><div class="k">Позиций</div><div class="v">' + open + '</div></div>';
-    var pulseHtml = "";
+    var html = '<div class="tile"><div class="k">Фаза</div><div class="v" style="font-size:9px">' + marketPhase().label + '</div></div>' +
+               '<div class="tile"><div class="k">Позиций</div><div class="v">' + open + '</div></div>';
     if(pulse){
-        pulseHtml =
-        '<div class="tile"><div class="k">Дыхание</div><div class="v ' + (pulse.breath.st === "hot" ? "red" : "") + '" style="font-size:12px">' + pulse.breath.label + '</div></div>' +
-        '<div class="tile"><div class="k">Течение</div><div class="v ' + (pulse.mood.st === "up" ? "green" : pulse.mood.st === "down" ? "red" : "") + '" style="font-size:12px">' + pulse.mood.label + '</div></div>' +
-        '<div class="tile"><div class="k">Толпа</div><div class="v" style="font-size:12px">' + pulse.crowd.label + '</div></div>' +
-        '<div class="tile"><div class="k">Часы тела</div><div class="v" style="font-size:12px">' + pulse.bodyClock.label + '</div></div>';
+        html += '<div class="tile"><div class="k">Дыхание</div><div class="v ' + (pulse.breath.st === "hot" ? "red" : "") + '" style="font-size:9px">' + pulse.breath.label + '</div></div>' +
+                '<div class="tile"><div class="k">Течение</div><div class="v ' + (pulse.mood.st === "up" ? "green" : pulse.mood.st === "down" ? "red" : "") + '" style="font-size:9px">' + pulse.mood.label + '</div></div>';
     }
-    var extra = "";
-    if(res){
-        extra =
-        '<div class="tile"><div class="k">Бумаг в игре</div><div class="v">' + res.total + '</div></div>' +
-        '<div class="tile"><div class="k">Новых сделок</div><div class="v">' + res.newOpens + '</div></div>';
-        if(res.failed.length) extra += '<div class="tile" style="grid-column:1/-1"><div class="k">Не прошли тест</div><div class="v" style="font-size:12px">' + res.failed.join(", ") + '</div></div>';
-    }
-    el.innerHTML = base + pulseHtml + extra;
+    el.innerHTML = html;
 }
-
-// Карточка позиции: одна на вкладку «Позиции» и на досье глаза
-function buildRune(p, idx){
-    var quotes = window._lastQuotes || {};
-    var curPrice = quotes[p.t] && quotes[p.t].p > 0 ? quotes[p.t].p : p.entry;
-    var chg = quotes[p.t] && quotes[p.t].ch ? quotes[p.t].ch : 0;
-    var chClass = chg > 0 ? "up" : (chg < 0 ? "down" : "");
-    var pnlNow = p.dir * p.shares * (curPrice - p.entry);
-    var eyeLabel = EYE_NAMES[p.eye] + (isBorrowedType(p.type) ? " · заимств." : "");
-    var daysHeld = p.daysHeld || 0;
-    var card = document.createElement("div");
-    card.className = "rune " + p.eye;
-    card.style.animationDelay = (idx * 50) + "ms";
-    card.innerHTML =
-        (p.dir > 0
-            ? '<div class="direction-badge long"><span class="arr">↑</span>LONG</div>'
-            : '<div class="direction-badge short"><span class="arr">↓</span>SHORT</div>') +
-        '<div class="rune-top">' +
-            '<div class="rune-name"><div class="rune-tick">' + p.t + '</div><div class="rune-org">' + tickerName(p.t) + ' · ' + eyeLabel + '</div></div>' +
-        '</div>' +
-        '<div class="rune-live"><span class="live-arrow ' + chClass + '" data-ticker="' + cssEscape(p.t) + '">' + (chg > 0 ? "↑" : chg < 0 ? "↓" : "→") + '</span><span class="live-price ' + chClass + '" data-ticker="' + cssEscape(p.t) + '">' + fmt(curPrice) + '</span></div>' +
-        '<div class="pnl-line"><span class="k">P&L сейчас</span><span class="v ' + (pnlNow >= 0 ? "pos" : "neg") + '">' + (pnlNow >= 0 ? "+" : "") + fmt(pnlNow, 0) + ' ₽</span></div>' +
-        '<div class="progress-live">' +
-            '<div class="pl-labels"><span>до стопа ' + fmt(Math.abs((curPrice - p.stop) / curPrice * 100), 2) + '%</span><span>до тейка ' + fmt(Math.abs((p.take - curPrice) / curPrice * 100), 2) + '%</span></div>' +
-            '<div class="pl-track"><div class="pl-fill" data-key="' + cssEscape(p.key) + '" style="width:' + Math.round(clamp((curPrice - p.stop) / ((p.take - p.stop) || 1), 0, 1) * 100) + '%"></div></div>' +
-        '</div>' +
-        '<div class="chart-container"><canvas data-chart="' + cssEscape(p.key) + '" style="width:100%; height:180px; display:block;"></canvas></div>' +
-        '<div class="ritual-seal"><span class="icon">👁</span><span class="text">' + p.reason + '</span></div>' +
-        '<div class="rune-grid">' +
-            '<div><div class="rune-k">вход</div><div class="rune-v gold">' + fmt(p.entry) + '</div></div>' +
-            '<div><div class="rune-k">стоп</div><div class="rune-v down">' + fmt(p.stop) + '</div></div>' +
-            '<div><div class="rune-k">тейк</div><div class="rune-v green">' + fmt(p.take) + '</div></div>' +
-            '<div><div class="rune-k">объём</div><div class="rune-v">' + fmt(p.shares * p.entry, 0) + ' ₽</div></div>' +
-            '<div><div class="rune-k">штук</div><div class="rune-v">' + p.shares + '</div></div>' +
-            '<div><div class="rune-k">дней</div><div class="rune-v">' + daysHeld + '/' + HOLD_MAX + '</div></div>' +
-        '</div>' +
-        '<div class="rune-foot">' +
-            '<div class="conf-block"><div class="conf-k">уверенность ' + Math.round(p.strength * 100) + '%</div><div class="track">' + Array(10).fill(0).map(function(_, i){ return '<span class="conf-seg' + (i < Math.round(p.strength * 10) ? " on" : "") + '"></span>'; }).join("") + '</div></div>' +
-            '<span class="swipe-hint">← сдай позицию</span>' +
-        '</div>';
-    var cv = card.querySelector("canvas");
-    if(cv){
-        var arr = cacheGet(p.t) || p.history;
-        if(arr) drawMarker(cv, arr, p, quotes);
-    }
-    function manualClose(){
-        var q = window._lastQuotes && window._lastQuotes[p.t] && window._lastQuotes[p.t].p > 0 ? window._lastQuotes[p.t].p : p.entry;
-        closePosition(p.eye, p, q, "manual", today());
-        renderTraces(); renderScoreboard(); renderCourt(); renderJournal();
-    }
-    var sx = 0, dx = 0, dragging = false;
-    card.addEventListener("touchstart", function(e){ sx = e.touches[0].clientX; dx = 0; dragging = true; card.style.transition = "none"; }, { passive: true });
-    card.addEventListener("touchmove", function(e){ if(!dragging) return; dx = e.touches[0].clientX - sx; if(dx < 0) card.style.transform = "translateX(" + Math.max(dx, -120) + "px)"; }, { passive: true });
-    card.addEventListener("touchend", function(){
-        dragging = false;
-        if(dx < -70){
-            card.style.transform = ""; card.classList.add("leaving");
-            setTimeout(manualClose, 250);
-        } else { card.style.transition = "transform 0.25s"; card.style.transform = "translateX(0)"; }
-    });
-    card.querySelector(".swipe-hint").addEventListener("click", manualClose);
-    return card;
-}
-
 function renderTraces(){
     var container = $("paths-container"); if(!container) return;
     var all = [];
-    ["gold","silver","bronze"].forEach(function(en){
-        store.eyes[en].positions.forEach(function(p){ all.push(p); });
-    });
+    ["gold","silver","bronze"].forEach(function(en){ store.eyes[en].positions.forEach(function(p){ all.push(p); }); });
     var badge = $("paths-badge");
     if(badge){ badge.textContent = all.length; badge.classList.toggle("hidden", all.length === 0); }
     if(!all.length){
-        container.innerHTML = '<div class="glass empty-hall"><div class="mark">👁</div>Позиций нет.<br>Разбудите Оракула — глаза начнут торговать.</div>';
+        container.innerHTML = '<div class="glass empty-hall"><div class="mark">👁</div>Позиций нет.<br>Тапни по Солнцу или нажми СКАН.</div>';
         return;
     }
     container.innerHTML = "";
-    all.forEach(function(p, idx){ container.appendChild(buildRune(p, idx)); });
+    var quotes = window._lastQuotes || {};
+    all.forEach(function(p, idx){
+        var curPrice = quotes[p.t] && quotes[p.t].p > 0 ? quotes[p.t].p : p.entry;
+        var chg = quotes[p.t] && quotes[p.t].ch ? quotes[p.t].ch : 0;
+        var chClass = chg > 0 ? "up" : (chg < 0 ? "down" : "");
+        var pnlNow = p.dir * p.shares * (curPrice - p.entry);
+        var eyeLabel = EYE_NAMES[p.eye] + (isBorrowedType(p.type) ? " · заимств." : "");
+        var card = document.createElement("div");
+        card.className = "rune " + p.eye;
+        card.style.animationDelay = (idx * 40) + "ms";
+        card.innerHTML =
+            (p.dir > 0 ? '<div class="direction-badge long">↑ LONG</div>' : '<div class="direction-badge short">↓ SHORT</div>') +
+            '<div class="rune-top"><div class="rune-tick">' + p.t + '</div><div class="rune-org">' + tickerName(p.t) + ' · ' + eyeLabel + '</div></div>' +
+            '<div class="rune-live"><span class="live-arrow ' + chClass + '" data-ticker="' + cssEscape(p.t) + '">' + (chg > 0 ? "↑" : chg < 0 ? "↓" : "→") + '</span><span class="live-price ' + chClass + '" data-ticker="' + cssEscape(p.t) + '">' + fmt(curPrice) + '</span></div>' +
+            '<div class="pnl-line"><span>P&L сейчас</span><span class="v ' + (pnlNow >= 0 ? "pos" : "neg") + '">' + (pnlNow >= 0 ? "+" : "") + fmt(pnlNow, 0) + ' ₽</span></div>' +
+            '<div class="chart-container"><canvas style="width:100%;height:150px;display:block;"></canvas></div>' +
+            '<div class="ritual-seal">👁 ' + p.reason + '</div>' +
+            '<div class="rune-grid">' +
+                '<div><div class="rune-k">вход</div><div class="rune-v gold">' + fmt(p.entry) + '</div></div>' +
+                '<div><div class="rune-k">стоп</div><div class="rune-v down">' + fmt(p.stop) + '</div></div>' +
+                '<div><div class="rune-k">тейк</div><div class="rune-v green">' + fmt(p.take) + '</div></div>' +
+                '<div><div class="rune-k">объём</div><div class="rune-v">' + fmt(p.shares * p.entry, 0) + ' ₽</div></div>' +
+                '<div><div class="rune-k">штук</div><div class="rune-v">' + p.shares + '</div></div>' +
+                '<div><div class="rune-k">дней</div><div class="rune-v">' + (p.daysHeld || 0) + '/' + HOLD_MAX + '</div></div>' +
+            '</div>' +
+            '<div class="rune-foot"><span>уверенность ' + Math.round(p.strength * 100) + '%</span><span class="swipe-hint">← сдай позицию</span></div>';
+        var cv = card.querySelector("canvas");
+        if(cv){ var arr = cacheGet(p.t) || p.history; if(arr) drawMarker(cv, arr, p, quotes); }
+        var hint = card.querySelector(".swipe-hint");
+        if(hint) hint.addEventListener("click", function(){
+            var q = window._lastQuotes && window._lastQuotes[p.t] && window._lastQuotes[p.t].p > 0 ? window._lastQuotes[p.t].p : p.entry;
+            closePosition(p.eye, p, q, "manual", today());
+            renderTraces(); renderScoreboard(); renderCourt(); renderJournal();
+        });
+        container.appendChild(card);
+    });
 }
-
 function renderCourt(){
     var grid = $("court-grid"), svg = $("equity-svg"), hist = $("trade-history"), tour = $("tourney");
     if(!grid) return;
-
     var allClosed = [];
-    ["gold","silver","bronze"].forEach(function(en){
-        store.eyes[en].closed.forEach(function(r){ allClosed.push(r); });
-    });
+    ["gold","silver","bronze"].forEach(function(en){ store.eyes[en].closed.forEach(function(r){ allClosed.push(r); }); });
     var wins = allClosed.filter(function(r){ return r.pnl > 0; }).length;
     var totalPnl = allClosed.reduce(function(a, r){ return a + r.pnl; }, 0);
-    var avg = allClosed.length ? totalPnl / allClosed.length : 0;
-    var best = allClosed.length ? Math.max.apply(null, allClosed.map(function(r){ return r.pnl; })) : 0;
-    var worst = allClosed.length ? Math.min.apply(null, allClosed.map(function(r){ return r.pnl; })) : 0;
     grid.innerHTML =
         '<div class="court-tile"><div class="k">Всего сделок</div><div class="v">' + allClosed.length + '</div></div>' +
         '<div class="court-tile"><div class="k">Winrate</div><div class="v ' + (allClosed.length && wins >= allClosed.length / 2 ? "green" : "red") + '">' + (allClosed.length ? Math.round(wins / allClosed.length * 100) : 0) + '%</div></div>' +
         '<div class="court-tile"><div class="k">Сумма ₽</div><div class="v ' + (totalPnl >= 0 ? "green" : "red") + '">' + (totalPnl >= 0 ? "+" : "") + fmt(totalPnl, 0) + '</div></div>' +
-        '<div class="court-tile"><div class="k">Средняя ₽</div><div class="v ' + (avg >= 0 ? "green" : "red") + '">' + (avg >= 0 ? "+" : "") + fmt(avg, 0) + '</div></div>' +
-        '<div class="court-tile"><div class="k">Лучшая ₽</div><div class="v green">' + fmt(best, 0) + '</div></div>' +
-        '<div class="court-tile"><div class="k">Худшая ₽</div><div class="v red">' + fmt(worst, 0) + '</div></div>';
-
+        '<div class="court-tile"><div class="k">Средняя ₽</div><div class="v ' + (totalPnl >= 0 ? "green" : "red") + '">' + (allClosed.length ? fmt(totalPnl / allClosed.length, 0) : 0) + '</div></div>';
     if(tour){
         var leader = getLeader();
         var rows = ["gold","silver","bronze"].map(function(en){
@@ -1513,49 +1082,39 @@ function renderCourt(){
             return '<div class="t-row"><span class="nm' + (r.en === leader ? " crown" : "") + '">' + EYE_NAMES[r.en] + '</span><span class="cash ' + (r.pnl >= 0 ? "pos" : "neg") + '">' + fmt(r.eq, 0) + ' ₽ · ' + (r.pnl >= 0 ? "+" : "") + fmt(r.pnl, 0) + '</span></div>';
         }).join("");
     }
-
     if(svg){
         var leaderName = getLeader() || "gold";
         var eye = store.eyes[leaderName];
-        var eqPts = [];
-        var eq = START_CASH;
-        eye.closed.slice().sort(function(a, b){ return (a.when || "") < (b.when || "") ? -1 : 1; }).forEach(function(r){
-            eq += r.pnl; eqPts.push(eq);
-        });
-        if(!eqPts.length){
-            svg.innerHTML = '<text x="200" y="42" text-anchor="middle" fill="#6a7590" font-size="10" font-family="monospace">нет закрытых сделок</text>';
-        } else {
+        var eqPts = [], eq = START_CASH;
+        eye.closed.slice().sort(function(a, b){ return (a.when || "") < (b.when || "") ? -1 : 1; }).forEach(function(r){ eq += r.pnl; eqPts.push(eq); });
+        if(!eqPts.length){ svg.innerHTML = '<text x="200" y="34" text-anchor="middle" fill="#8a9a90" font-size="9" font-family="monospace">нет закрытых сделок</text>'; }
+        else{
             var minV = Math.min.apply(null, eqPts.concat([START_CASH])), maxV = Math.max.apply(null, eqPts.concat([START_CASH]));
-            var spanV = (maxV - minV) || 1;
-            var W = 400, H = 80, pad = 4;
+            var spanV = (maxV - minV) || 1, W = 400, H = 60, pad = 4;
             var d = eqPts.map(function(v, i){
                 var x = pad + i * (W - pad * 2) / Math.max(1, eqPts.length - 1);
                 var y = H - pad - ((v - minV) / spanV) * (H - pad * 2);
-                return (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2);
+                return (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
             }).join(" ");
             var col = eqPts[eqPts.length - 1] >= START_CASH ? "#00ff88" : "#ff3366";
             svg.innerHTML = '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="1.6"/>';
         }
     }
-
     if(hist){
-        if(!allClosed.length){ hist.innerHTML = '<div style="padding:20px; text-align:center; color:var(--dim); font-size:11px;">Пока пусто.</div>'; return; }
-        var rows2 = allClosed.slice().sort(function(a, b){ return (b.when || "") < (a.when || "") ? -1 : 1; }).slice(0, 20);
+        if(!allClosed.length){ hist.innerHTML = '<div style="padding:10px;text-align:center;color:var(--dim);font-size:10px;">Пока пусто.</div>'; return; }
+        var rows2 = allClosed.slice().sort(function(a, b){ return (b.when || "") < (a.when || "") ? -1 : 1; }).slice(0, 15);
         hist.innerHTML = rows2.map(function(r){
-            return '<div class="trade-row"><span class="t">' + EYE_NAMES[r.eye] + " · " + r.t + '</span><span class="d">' + candleDateOnly(r.candle) + ' · ' + (r.kind === "take" ? "тейк" : r.kind === "stop" ? "стоп" : r.kind === "expiry" ? "срок" : "сдача") + '</span><span class="pct ' + (r.pnl >= 0 ? "pos" : "neg") + '">' + (r.pnl >= 0 ? "+" : "") + fmt(r.pnl, 0) + ' ₽</span></div>';
+            return '<div class="trade-row"><span>' + EYE_NAMES[r.eye] + " · " + r.t + '</span><span>' + candleDateOnly(r.candle) + ' · ' + r.kind + '</span><span class="pct ' + (r.pnl >= 0 ? "pos" : "neg") + '">' + (r.pnl >= 0 ? "+" : "") + fmt(r.pnl, 0) + ' ₽</span></div>';
         }).join("");
     }
 }
-
 function renderJournal(){
     var box = $("log-box"); if(!box) return;
     if(!store.journal.length){ box.innerHTML = '<div>Журнал пуст.</div>'; return; }
     box.innerHTML = store.journal.map(function(j){
         return '<div style="color:' + (j.kind === "err" ? "var(--red)" : j.kind === "warn" ? "var(--gold)" : "var(--dim)") + '">[' + j.when + "] " + String(j.msg).replace(/</g, "&lt;") + '</div>';
     }).join("");
-    box.scrollTop = 0;
 }
-
 function updateLivePricesUI(quotes){
     Object.keys(quotes).forEach(function(t){
         var q = quotes[t]; if(!q || !(q.p > 0)) return;
@@ -1570,111 +1129,11 @@ function updateLivePricesUI(quotes){
             el.className = "live-arrow " + (q.ch > 0 ? "up" : q.ch < 0 ? "down" : "");
         });
     });
-    ["gold","silver","bronze"].forEach(function(en){
-        store.eyes[en].positions.forEach(function(p){
-            var q = quotes[p.t]; if(!q || !(q.p > 0)) return;
-            var el = document.querySelector('.pl-fill[data-key="' + cssEscape(p.key) + '"]');
-            if(el) el.style.width = Math.round(clamp((q.p - p.stop) / ((p.take - p.stop) || 1), 0, 1) * 100) + "%";
-        });
-    });
     renderScoreboard();
 }
 
 // ==========================================
-// ОКО: личное досье глаза по тапу
-// ==========================================
-function eyeTile(k, v, cls){
-    return '<div class="court-tile"><div class="k">' + k + '</div><div class="v ' + (cls || "") + '">' + v + '</div></div>';
-}
-function renderEye(eyeName){
-    var eye = store.eyes[eyeName];
-    if(!eye) return;
-    var modal = $("eye-modal"); if(!modal) return;
-
-    var portrait = $("eye-portrait");
-    if(portrait){ portrait.className = "eye " + eyeName; portrait.innerHTML = '<div class="glint"></div>'; }
-
-    $("eye-modal-name").textContent = EYE_NAMES[eyeName];
-    $("eye-modal-nature").textContent = EYE_NATURES[eyeName] || "";
-    var crown = $("eye-modal-crown");
-    crown.textContent = getLeader() === eyeName ? "👑 Лидер гонки" : "";
-
-    var eq = equityOf(eye, window._lastQuotes || {});
-    var pnl = eq - START_CASH;
-    var pf = eyeProfitFactor(eyeName);
-    var closed = eye.closed;
-    var wins = closed.filter(function(r){ return r.pnl > 0; }).length;
-    var best = closed.length ? Math.max.apply(null, closed.map(function(r){ return r.pnl; })) : 0;
-    var worst = closed.length ? Math.min.apply(null, closed.map(function(r){ return r.pnl; })) : 0;
-
-    $("eye-stats").innerHTML =
-        eyeTile("Счёт", fmt(eq, 0) + " ₽", pnl >= 0 ? "green" : "red") +
-        eyeTile("ПФ", closed.length ? fmt(pf, 2) : "—") +
-        eyeTile("Winrate", closed.length ? Math.round(wins / closed.length * 100) + "%" : "—") +
-        eyeTile("Сделок", closed.length) +
-        eyeTile("Лучшая", (best > 0 ? "+" : "") + fmt(best, 0) + " ₽", best > 0 ? "green" : "") +
-        eyeTile("Худшая", fmt(worst, 0) + " ₽", worst < 0 ? "red" : "");
-
-    var usedBorrow = eye.positions.some(function(p){ return isBorrowedType(p.type); }) ||
-                     closed.some(function(r){ return isBorrowedType(r.type); });
-    var bl = $("eye-borrow-line");
-    if(bl){
-        bl.classList.toggle("hidden", !usedBorrow);
-        if(usedBorrow) bl.textContent = "сегодня пользовался чужим чутьём лидера — ставка уменьшена вдвое";
-    }
-
-    var pc = $("eye-positions");
-    if(!eye.positions.length){
-        pc.innerHTML = '<div class="empty-hall" style="padding:24px 10px;">Рук нет — глаз ждёт свою сферу.</div>';
-    } else {
-        pc.innerHTML = "";
-        eye.positions.forEach(function(p, i){ pc.appendChild(buildRune(p, i)); });
-    }
-
-    var hist = $("eye-history");
-    if(!closed.length){
-        hist.innerHTML = '<div style="padding:16px 4px; color:var(--dim); font-size:11px;">Закрытых сделок пока нет.</div>';
-    } else {
-        var rows = closed.slice().sort(function(a, b){ return (b.when || "") < (a.when || "") ? -1 : 1; }).slice(0, 30);
-        hist.innerHTML = rows.map(function(r){
-            return '<div class="trade-row"><span class="t">' + r.t + '</span><span class="d">' + candleDateOnly(r.candle) + ' · ' + (r.kind === "take" ? "тейк" : r.kind === "stop" ? "стоп" : r.kind === "expiry" ? "срок" : r.kind === "manual" ? "сдача" : "сгорело") + '</span><span class="pct ' + (r.pnl >= 0 ? "pos" : "neg") + '">' + (r.pnl >= 0 ? "+" : "") + fmt(r.pnl, 0) + ' ₽</span></div>';
-        }).join("");
-    }
-}
-function openEyeModal(eyeName){
-    var modal = $("eye-modal"); if(!modal) return;
-    window.__eyeModalOpen = eyeName;
-    renderEye(eyeName);
-    modal.classList.add("show");
-    var portrait = $("eye-portrait");
-    if(portrait){
-        portrait.classList.add("notice");
-        setTimeout(function(){ portrait.classList.remove("notice"); }, 700);
-    }
-}
-function closeEyeModal(){
-    var modal = $("eye-modal"); if(!modal) return;
-    modal.classList.remove("show");
-    window.__eyeModalOpen = null;
-}
-function bindEyeModal(){
-    var modal = $("eye-modal"); if(!modal) return;
-    modal.addEventListener("click", function(e){ if(e.target === modal) closeEyeModal(); });
-    var card = $("eye-modal-card");
-    if(card) card.addEventListener("click", function(e){ e.stopPropagation(); });
-    var btn = $("eye-close");
-    if(btn) btn.addEventListener("click", closeEyeModal);
-    document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeEyeModal(); });
-    document.querySelectorAll(".score-item").forEach(function(item){
-        item.addEventListener("click", function(){
-            var name = item.getAttribute("data-eye");
-            if(name) openEyeModal(name);
-        });
-    });
-}
-
-// ==========================================
-// СБОРКА: небо, кнопки, старт
+// ЧАСТЬ 5 · СБОРКА
 // ==========================================
 function initSky(){
     var cv = $("nebula"); if(!cv) return;
@@ -1682,12 +1141,7 @@ function initSky(){
     function resize(){
         cv.width = window.innerWidth; cv.height = window.innerHeight;
         stars = [];
-        for(var i = 0; i < 150; i++) stars.push({
-            x: Math.random() * cv.width, y: Math.random() * cv.height,
-            r: Math.random() * 1.5 + 0.2,
-            a: Math.random() * Math.PI,
-            sp: 0.005 + Math.random() * 0.02
-        });
+        for(var i = 0; i < 120; i++) stars.push({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 1.4 + 0.2, a: Math.random() * Math.PI, sp: 0.005 + Math.random() * 0.02 });
     }
     resize(); window.addEventListener("resize", resize);
     (function draw(){
@@ -1702,64 +1156,45 @@ function initSky(){
         requestAnimationFrame(draw);
     })();
 }
-
-function refreshAll(){
-    renderScoreboard(); renderNow(null); renderTraces(); renderCourt(); renderJournal();
-}
+function refreshAll(){ renderScoreboard(); renderNow(); renderTraces(); renderCourt(); renderJournal(); }
 
 async function startScan(){
     if(window._running) return;
     window._running = true;
-    var btn = $("btn-awaken"); if(!btn){ window._running = false; return; }
-    btn.disabled = true; btn.classList.add("awaken-loading");
-    var lbl = btn.querySelector(".lbl"); if(lbl) lbl.textContent = "ПРИЗЫВАЮ…";
-    var pc = $("paths-container");
-    if(pc) pc.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+    var btn = $("btn-awaken"); if(btn){ btn.disabled = true; btn.textContent = "…"; }
+    var pc = $("paths-container"); if(pc) pc.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
     try{
         ensureCapital();
         var res = await scanVisions(function(m){ return say(m); });
         refreshAll();
         say(res.finalLine, "hot");
-        if(res.newOpens > 0){
-            ORACLE_SOUND.up();
-            var tab = document.querySelector('.tab[data-tab="paths"]');
-            if(tab) tab.click();
-        }
+        if(res.newOpens > 0){ ORACLE_SOUND.up(); switchTab("paths"); }
     }catch(e){
         say("ошибка: " + (e && e.message ? e.message : e), "bad");
         journal("Оракул споткнулся: " + (e && e.message ? e.message : e), "err");
         refreshAll();
     }finally{
         window._running = false;
-        btn.disabled = false; btn.classList.remove("awaken-loading");
-        if(lbl) lbl.textContent = "ПРОБУДИТЬ ОРАКУЛА";
+        if(btn){ btn.disabled = false; btn.textContent = "👁 СКАН"; }
     }
 }
-
 async function silentCatchUp(){
     if(!store.lastCandle) return;
-    var hasWork = ["gold","silver","bronze"].some(function(t){
-        return store.eyes[t].positions.length > 0;
-    });
+    var hasWork = ["gold","silver","bronze"].some(function(t){ return store.eyes[t].positions.length > 0; });
     var elapsed = store.lastCandle ? (Date.now() - new Date(store.lastCandle.replace(" ","T") + ":00").getTime()) : 0;
     if(!hasWork && elapsed < 20 * 60000) return;
     if(window._running) return;
     window._running = true;
     try{
-        say("Оракул просыпается и доигрывает пропущенное…", "hot");
+        say("Оракул просыпается…", "hot");
         var res = await scanVisions(function(m){ return say(m); });
         refreshAll();
         say(res.finalLine, "hot");
-    }catch(e){
-        say("тихая докрутка не удалась: " + (e && e.message ? e.message : e), "bad");
-        refreshAll();
-    }finally{
-        window._running = false;
-    }
+    }catch(e){ say("тихая докрутка: " + (e && e.message ? e.message : e), "bad"); refreshAll(); }
+    finally{ window._running = false; }
 }
-
 function bindMemory(){
-    var bb = $("btn-backup"), bw = $("btn-wipe"), bd = $("btn-diag");
+    var bb = $("btn-backup"), bw = $("btn-wipe");
     if(bb) bb.addEventListener("click", function(){
         try{
             var blob = new Blob([JSON.stringify(store, null, 1)], { type: "application/json" });
@@ -1767,31 +1202,22 @@ function bindMemory(){
             a.href = URL.createObjectURL(blob);
             a.download = "oracle_soul_" + today() + ".json";
             document.body.appendChild(a); a.click(); a.remove();
-            journal("копия души записана на диск", "ok");
+            journal("копия души записана", "ok");
         }catch(e){ log("копия не удалась: " + (e.message || e), "err"); }
     });
     if(bw) bw.addEventListener("click", function(){
-        if(!confirm("Обнулить турнир? Счета вернутся к стартовому капиталу, летопись сотрётся.")) return;
+        if(!confirm("Обнулить турнир? Счета вернутся к стартовому капиталу.")) return;
         if(!confirm("Точно? Дороги назад не будет.")) return;
         resetRace();
         cacheAll = {};
         try{ localStorage.removeItem(CACHE_KEY); }catch(e){}
         window._lastPulse = null;
         refreshAll();
-        log("турнир обнулён. Все три глаза стартуют заново", "warn");
-        say("турнир обнулён. Стартовый капитал на счетах.", "hot");
+        say("турнир обнулён.", "hot");
         ORACLE_SOUND.up();
     });
-    if(bd) bd.addEventListener("click", function(){
-        say("щупаю дороги к бирже…", "hot");
-        runRoadDiagnostics().then(function(alive){
-            say(alive ? "дороги проверены: живых " + alive + " из " + ROADS.length + " — итог в Памяти." : "все дороги мертвы. Проверьте интернет.", alive ? "hot" : "bad");
-            renderJournal();
-        });
-    });
     var input = document.createElement("input");
-    input.type = "file"; input.accept = ".json,application/json";
-    input.style.display = "none";
+    input.type = "file"; input.accept = ".json,application/json"; input.style.display = "none";
     document.body.appendChild(input);
     input.addEventListener("change", function(){
         var f = input.files && input.files[0]; if(!f) return;
@@ -1802,11 +1228,8 @@ function bindMemory(){
                 if(!soul || !soul.eyes || !soul.eyes.gold) throw new Error("это не душа Оракула");
                 store = Object.assign(freshStore(), soul);
                 START_CASH = store.eyes.gold.cash || START_CASH;
-                save();
-                refreshAll();
-                journal("душа вдохнута из копии · Оракул воскрешён", "warn");
+                save(); refreshAll();
                 say("Оракул воскрешён из копии души", "hot");
-                ORACLE_SOUND.up();
             }catch(e){ say("воскрешение не удалось: " + (e.message || e), "bad"); }
         };
         reader.readAsText(f);
@@ -1815,81 +1238,61 @@ function bindMemory(){
     var rb = $("btn-resurrect");
     if(rb) rb.addEventListener("click", function(){ input.click(); });
 }
-
-function moveTabInd(btn){
-    var ind = $("tab-ind"); if(!ind) return;
-    ind.style.left = btn.offsetLeft + "px";
-    ind.style.width = btn.offsetWidth + "px";
+function switchTab(name){
+    document.querySelectorAll(".tab").forEach(function(b){ b.classList.remove("active"); });
+    var btn = document.querySelector('.tab[data-tab="' + name + '"]');
+    if(btn){
+        btn.classList.add("active");
+        var ind = $("tab-ind"); if(ind){ ind.style.left = btn.offsetLeft + "px"; ind.style.width = btn.offsetWidth + "px"; }
+    }
+    document.querySelectorAll(".chamber > .pane").forEach(function(p){ p.classList.add("hidden"); });
+    var el = $("tab-" + name); if(el) el.classList.remove("hidden");
+    if(name === "court") renderCourt();
+    if(name === "memory") renderJournal();
 }
 function bindTabs(){
     var tabs = document.querySelectorAll(".tab");
     tabs.forEach(function(btn){
-        btn.addEventListener("click", function(){
-            tabs.forEach(function(b){ b.classList.remove("active"); });
-            document.querySelectorAll(".chamber > div").forEach(function(c){ c.classList.add("hidden"); });
-            btn.classList.add("active");
-            var el = $("tab-" + btn.getAttribute("data-tab")); if(el) el.classList.remove("hidden");
-            moveTabInd(btn);
-            if(btn.getAttribute("data-tab") === "court") renderCourt();
-            if(btn.getAttribute("data-tab") === "memory") renderJournal();
-        });
+        btn.addEventListener("click", function(){ switchTab(btn.getAttribute("data-tab")); });
     });
     var first = document.querySelector(".tab.active");
-    if(first) setTimeout(function(){ moveTabInd(first); }, 60);
+    if(first) setTimeout(function(){
+        var ind = $("tab-ind"); if(ind){ ind.style.left = first.offsetLeft + "px"; ind.style.width = first.offsetWidth + "px"; }
+    }, 60);
     window.addEventListener("resize", function(){
-        var act = document.querySelector(".tab.active"); if(act) moveTabInd(act);
+        var act = document.querySelector(".tab.active");
+        if(act){ var ind = $("tab-ind"); if(ind){ ind.style.left = act.offsetLeft + "px"; ind.style.width = act.offsetWidth + "px"; } }
     });
 }
 
 document.addEventListener("DOMContentLoaded", function(){
-    initSky();
-    updatePhase();
-    setInterval(updatePhase, 60000);
+    initSky(); updatePhase(); setInterval(updatePhase, 60000);
     setInterval(renderScoreboard, 15000);
-
     try{
         var d = localStorage.getItem("o_dep"), rk = localStorage.getItem("o_risk");
         if(d && $("dep")) $("dep").value = d;
         if(rk && $("risk")) $("risk").value = rk;
     }catch(e){}
-    if($("dep")) $("dep").addEventListener("input", function(){
-        try{ localStorage.setItem("o_dep", $("dep").value); }catch(e){}
-        ensureCapital();
-    });
-    if($("risk")) $("risk").addEventListener("input", function(){
-        try{ localStorage.setItem("o_risk", $("risk").value); }catch(e){}
-    });
+    if($("dep")) $("dep").addEventListener("input", function(){ try{ localStorage.setItem("o_dep", $("dep").value); }catch(e){} ensureCapital(); });
+    if($("risk")) $("risk").addEventListener("input", function(){ try{ localStorage.setItem("o_risk", $("risk").value); }catch(e){} });
 
-    bindTabs(); bindMemory(); bindEyeModal();
+    bindTabs(); bindMemory();
 
-    if($("btn-awaken")) $("btn-awaken").addEventListener("click", function(e){
-        var r = document.createElement("span"); r.className = "ripple";
-        var rect = e.currentTarget.getBoundingClientRect();
-        var x = (e.clientX || (rect.left + rect.width / 2)) - rect.left;
-        var y = (e.clientY || (rect.top + rect.height / 2)) - rect.top;
-        r.style.left = x + "px"; r.style.top = y + "px";
-        e.currentTarget.appendChild(r);
-        setTimeout(function(){ r.remove(); }, 600);
-        startScan();
-    });
+    // Клики по интерактивной гравюре
+    if($("hs-sun")) $("hs-sun").addEventListener("click", startScan);
+    if($("hs-leader")) $("hs-leader").addEventListener("click", function(){ switchTab("court"); });
+    if($("hs-gold")) $("hs-gold").addEventListener("click", function(){ switchTab("paths"); });
+    if($("hs-bronze")) $("hs-bronze").addEventListener("click", function(){ switchTab("paths"); });
+    if($("hs-silver")) $("hs-silver").addEventListener("click", function(){ switchTab("paths"); });
+    if($("hs-court")) $("hs-court").addEventListener("click", function(){ switchTab("court"); });
+    if($("btn-awaken")) $("btn-awaken").addEventListener("click", startScan);
 
     cachePrune();
     refreshAll();
-
-    journal("Оракул пробуждён · " + marketPhase().label.toLowerCase() + " · счёт каждого глаза: " + fmt(store.eyes.gold.cash, 0) + " ₽");
-    say("Сферы готовы. Нажми — и глаза покажут, где скрыта ловушка.", "hot");
+    say("Древо готово. Тапни по Солнцу — и глаза начнут торговать.", "hot");
 
     silentCatchUp();
     startLiveUpdates();
-
-    // автодиагностика при первом входе за сутки — чтобы слепота не застала врасплох
-    try{
-        var lastDiag = localStorage.getItem("oracle22_lastDiag");
-        if(lastDiag !== today()){
-            localStorage.setItem("oracle22_lastDiag", today());
-            runRoadDiagnostics().then(function(){ renderJournal(); });
-        }
-    }catch(e){}
 });
 </script>
 </body>
