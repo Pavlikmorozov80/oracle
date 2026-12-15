@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ОРАКУЛ · ПРИШЕЛЕЦ 25.0</title>
+<title>ОРАКУЛ · ПРИШЕЛЕЦ 25.1</title>
 <style>
   :root {
     --bg: #050d12;
@@ -44,7 +44,7 @@
   .pill.live { color: var(--green); border-color: rgba(53,224,161,.45); box-shadow: 0 0 10px rgba(53,224,161,.15); }
   .pill.short { color: var(--red); border-color: rgba(255,82,112,.45); box-shadow: 0 0 10px rgba(255,82,112,.15); }
 
-  /* ── СЦЕНА С ПРИШЕЛЬЦЕМ (адаптивная, на весь экран) ── */
+  /* СЦЕНА С ПРИШЕЛЬЦЕМ */
   .scene {
     position: relative; flex: none;
     margin: 6px 8px 0; border-radius: 14px;
@@ -214,7 +214,7 @@
 <div class="crown">
   <div>
     <div class="brand">ОРАКУЛ</div>
-    <div class="brand small">Пришелец · MOEX · 25.0</div>
+    <div class="brand small">Пришелец · MOEX · 25.1</div>
   </div>
   <div style="display:flex;gap:6px;align-items:center">
     <div class="pill" id="phase">…</div>
@@ -282,14 +282,10 @@
 <script>
 "use strict";
 
-// ═══════════════════════════════════════════
-// КОНФИГ
-// ═══════════════════════════════════════════
 const CFG = {
   tickMs: 1500,
   fee: 0.0005,
-  interval: 10,
-  proxy: "https://hidden-mud-1f4b.mordvinoff80.workers.dev/?url="
+  interval: 10
 };
 
 const TICKERS = [
@@ -300,35 +296,18 @@ const TICKERS = [
   ["MOEX","Мосбиржа"],["VTBR","ВТБ"]
 ].map(p => ({t: p[0], name: p[1]}));
 
-const KEY = "oracle_alien_v25";
+const KEY = "oracle_alien_v251";
 
-// ═══════════════════════════════════════════
-// ПАМЯТЬ
-// ═══════════════════════════════════════════
 function freshStore() {
-  return {
-    capital: 100000,
-    riskPct: 2,
-    auto: true,
-    positions: [],
-    closed: [],
-    wins: 0,
-    losses: 0,
-    journal: [],
-    lastScan: null
-  };
+  return { capital: 100000, riskPct: 2, auto: true, positions: [], closed: [], wins: 0, losses: 0, journal: [], lastScan: null };
 }
 let store = freshStore();
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
   if (s && Array.isArray(s.positions)) store = Object.assign(freshStore(), s);
 } catch (e) {}
-
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
-// ═══════════════════════════════════════════
-// РЫНОК
-// ═══════════════════════════════════════════
 const M = {};
 TICKERS.forEach(x => {
   M[x.t] = { t: x.t, name: x.name, price: 20 + Math.random() * 3000, candles: [], mom: 0 };
@@ -343,9 +322,6 @@ function seedCandles(t) {
 }
 TICKERS.forEach(x => seedCandles(x.t));
 
-// ═══════════════════════════════════════════
-// ЗВУК (запускается по первому жесту)
-// ═══════════════════════════════════════════
 const SND = {
   ctx: null, unlocked: false,
   unlock() {
@@ -369,9 +345,6 @@ const SND = {
 };
 document.addEventListener("pointerdown", () => SND.unlock(), { once: true });
 
-// ═══════════════════════════════════════════
-// УТИЛИТЫ
-// ═══════════════════════════════════════════
 function toast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg; t.classList.add("show");
@@ -394,9 +367,6 @@ function renderLog() {
   }).join("");
 }
 
-// ═══════════════════════════════════════════
-// СИГНАЛЫ
-// ═══════════════════════════════════════════
 function renderSignals() {
   const el = document.getElementById("sig-list");
   const list = Object.keys(M).map(t => M[t]).sort((a, b) => Math.abs(b.mom) - Math.abs(a.mom)).slice(0, 8);
@@ -408,9 +378,6 @@ function renderSignals() {
   }).join("");
 }
 
-// ═══════════════════════════════════════════
-// ПОЗИЦИИ (с учётом памяти и честного ведения)
-// ═══════════════════════════════════════════
 function renderPositions() {
   const el = document.getElementById("pos-list");
   const badge = document.getElementById("pos-badge");
@@ -430,9 +397,6 @@ function renderPositions() {
   }).join("");
 }
 
-// ═══════════════════════════════════════════
-// ТОРГОВЛЯ (сохранение в память, ведение до победного/слива)
-// ═══════════════════════════════════════════
 function buy(t) {
   const m = M[t];
   const size = (store.capital * (store.riskPct / 100)) / m.price;
@@ -465,7 +429,6 @@ function closePos(i) {
   if (pnl >= 0) SND.up(); else SND.down();
 }
 
-// Автоматическое ведение старых позиций (стоп/тейк)
 function managePositions() {
   for (let i = store.positions.length - 1; i >= 0; i--) {
     const p = store.positions[i];
@@ -482,9 +445,6 @@ function managePositions() {
   }
 }
 
-// ═══════════════════════════════════════════
-// РЫНОЧНЫЙ ТИК
-// ═══════════════════════════════════════════
 function marketTick() {
   const eyeSpot = document.getElementById("eye-spot");
   const eyeStatus = document.getElementById("eye-status");
@@ -540,16 +500,13 @@ function marketTick() {
   setTimeout(marketTick, CFG.tickMs);
 }
 
-// ═══════════════════════════════════════════
-// СКАН MOEX (через прокси, с фоллбэком на симуляцию)
-// ═══════════════════════════════════════════
 async function scanMOEX() {
   toast("Сканирую MOEX…");
   document.getElementById("scene").classList.add("scanning");
   try {
     const ids = TICKERS.map(x => x.t).join(",");
     const url = `https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=marketdata&securities=${ids}`;
-    const resp = await fetch(CFG.proxy + encodeURIComponent(url));
+    const resp = await fetch(url);
     const raw = await resp.json();
     if (raw && raw.marketdata && raw.marketdata.columns) {
       const cols = raw.marketdata.columns;
@@ -565,7 +522,7 @@ async function scanMOEX() {
       life("Скан MOEX: котировки обновлены", "ok");
       toast("Котировки обновлены");
     } else {
-      toast("Прокси не ответил — работаю на симуляции");
+      toast("Биржа молчит — работаю на симуляции");
     }
   } catch (e) {
     toast("Сеть недоступна — симуляция");
@@ -575,9 +532,6 @@ async function scanMOEX() {
   renderSignals();
 }
 
-// ═══════════════════════════════════════════
-// ВКЛАДКИ
-// ═══════════════════════════════════════════
 document.querySelectorAll(".tab").forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll(".pane").forEach(p => p.classList.add("hidden"));
@@ -589,9 +543,6 @@ document.querySelectorAll(".tab").forEach(btn => {
   };
 });
 
-// ═══════════════════════════════════════════
-// СТОЛ
-// ═══════════════════════════════════════════
 function renderCourt() {
   const el = document.getElementById("court-grid");
   const totalPnl = store.closed.reduce((a, r) => a + (r.pnl || 0), 0);
@@ -603,9 +554,6 @@ function renderCourt() {
   `;
 }
 
-// ═══════════════════════════════════════════
-// ПАМЯТЬ
-// ═══════════════════════════════════════════
 document.getElementById("btn-wipe").onclick = () => {
   if (!confirm("Обнулить турнир? Счета вернутся к 100 000 ₽.")) return;
   if (!confirm("Точно? Дороги назад не будет.")) return;
@@ -629,18 +577,12 @@ document.getElementById("risk").onchange = (e) => {
   store.riskPct = v; save(); toast("Риск обновлён");
 };
 
-// ═══════════════════════════════════════════
-// ХОТСПОТЫ
-// ═══════════════════════════════════════════
 document.getElementById("eye-spot").onclick = scanMOEX;
 document.getElementById("hs-head").onclick = () => document.querySelector('.tab[data-tab="court"]').click();
 document.getElementById("hs-hand-l").onclick = () => document.querySelector('.tab[data-tab="pos"]').click();
 document.getElementById("hs-hand-r").onclick = () => document.querySelector('.tab[data-tab="mem"]').click();
 document.getElementById("btn-scan").onclick = scanMOEX;
 
-// ═══════════════════════════════════════════
-// СТАРТ
-// ═══════════════════════════════════════════
 life("Оракул-Пришелец запущен · капитал " + fmt(store.capital, 0) + " ₽", "ok");
 renderSignals(); renderPositions(); renderLog(); renderCourt();
 setTimeout(marketTick, 800);
