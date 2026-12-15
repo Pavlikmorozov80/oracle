@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ОРАКУЛ · ПРИШЕЛЕЦ 27.0</title>
+<title>ОРАКУЛ · ПРИШЕЛЕЦ 27.1</title>
 <style>
   :root {
     --bg: #050d12; --panel: rgba(8, 18, 24, .96);
@@ -27,6 +27,7 @@
   .pill { font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .5px; padding: 4px 8px; border-radius: 10px; background: rgba(4,14,19,.85); border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
   .pill.live { color: var(--green); border-color: rgba(53,224,161,.45); box-shadow: 0 0 10px rgba(53,224,161,.15); }
   .pill.short { color: var(--red); border-color: rgba(255,82,112,.45); box-shadow: 0 0 10px rgba(255,82,112,.15); }
+
   .scene { position: relative; flex: none; margin: 6px 8px 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(232,181,77,.18); height: clamp(180px, 42vh, 380px); background: #061218; }
   .scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; opacity: .95; z-index: 1; transition: filter .8s; }
   .scene.scanning .scene-img { filter: brightness(.5) saturate(.6); }
@@ -45,17 +46,20 @@
   .scene-hud { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 8px 10px; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-end; }
   .eye-status { font-family: var(--mono); font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: rgba(4,14,19,.8); border: 1px solid var(--line); color: var(--gold); }
   .scan-hint { font-family: var(--mono); font-size: 7px; color: var(--dim); letter-spacing: 1px; opacity: .8; }
+
   .hero { padding: 6px 14px 4px; text-align: center; font-family: var(--mono); flex: none; }
   .hero .big { font-size: 14px; font-weight: 800; transition: color .4s; }
   .hero .big.long { color: var(--green); text-shadow: 0 0 12px rgba(53,224,161,.4); }
   .hero .big.short { color: var(--red); text-shadow: 0 0 12px rgba(255,82,112,.4); }
   .hero .big.wait { color: var(--dim); }
   .hero .sub { font-size: 9px; color: var(--dim); margin-top: 3px; }
+
   .chamber { flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 8px; padding: 0 8px 6px; scrollbar-width: none; }
   .chamber::-webkit-scrollbar { display: none; }
   .ptitle { display: flex; align-items: center; gap: 8px; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 800; padding: 6px 2px 0; }
   .ptitle::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
   .panel { background: linear-gradient(170deg, var(--panel), rgba(4,10,14,.98)); border: 1px solid rgba(120,180,190,.12); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.7); }
+
   .sig-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.05); }
   .sig-row:last-child { border-bottom: none; }
   .sig-t { font-family: var(--mono); font-weight: 800; font-size: 12px; }
@@ -67,6 +71,7 @@
   .sig-btn { font-family: var(--mono); font-size: 8px; font-weight: 800; letter-spacing: 1px; padding: 5px 8px; border-radius: 8px; cursor: pointer; text-transform: uppercase; }
   .sig-btn.buy { background: rgba(53,224,161,.12); color: var(--green); border: 1px solid rgba(53,224,161,.45); }
   .sig-btn.sell { background: rgba(255,82,112,.12); color: var(--red); border: 1px solid rgba(255,82,112,.45); }
+
   .pos { padding: 10px 12px; border-radius: 12px; background: linear-gradient(170deg, var(--panel), rgba(4,10,14,.98)); border: 1px solid rgba(120,180,190,.12); }
   .pos .ph { display: flex; justify-content: space-between; align-items: center; }
   .pos .pt { font-family: var(--mono); font-weight: 800; font-size: 13px; }
@@ -76,12 +81,14 @@
   .pos .pnl.dn { color: var(--red); }
   .pos .pmeta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 8px; color: var(--dim); }
   .pos .btn { width: 100%; margin-top: 8px; }
+
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
   .ctile { background: rgba(0,0,0,.4); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
   .ctile .k { font-size: 7px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
   .ctile .v { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--gold); margin-top: 2px; }
   .ctile .v.green { color: var(--green); }
   .ctile .v.red { color: var(--red); }
+
   .eye-card { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 10px; }
   .eye-card:last-child { border-bottom: none; }
   .eye-card .nm { font-weight: 800; }
@@ -91,6 +98,7 @@
   .eye-card .eq { font-weight: 700; }
   .eye-card .eq.pos { color: var(--green); }
   .eye-card .eq.neg { color: var(--red); }
+
   .switch { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
   .switch .lbl { font-size: 11px; font-weight: 600; }
   .sw { width: 40px; height: 22px; border-radius: 12px; background: rgba(255,255,255,.1); position: relative; cursor: pointer; transition: background .3s; }
@@ -100,6 +108,7 @@
   .dial { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
   .dial label { display: block; font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
   .dial input { width: 100%; background: rgba(0,0,0,.7); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--gold-hi); font-family: var(--mono); font-size: 14px; outline: none; }
+
   .tabbar { display: flex; gap: 4px; background: var(--panel); border: 1px solid rgba(120,180,190,.12); border-radius: 14px; padding: 4px; flex: none; margin: 6px 8px 4px; }
   .tab { flex: 1; padding: 9px 0; background: transparent; border: none; color: var(--dim); font-size: 8px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 10px; transition: all .25s; position: relative; }
   .tab.active { color: #04121a; background: var(--gold); }
@@ -119,7 +128,7 @@
 <div class="crown">
   <div>
     <div class="brand">ОРАКУЛ</div>
-    <div class="brand small">Пришелец · MOEX · 27.0</div>
+    <div class="brand small">Пришелец · MOEX · 27.1</div>
   </div>
   <div style="display:flex;gap:6px;align-items:center">
     <div class="pill" id="phase">…</div>
@@ -192,16 +201,17 @@
 "use strict";
 
 // ═══════════════════════════════════════════
-// КОНФИГ И УСТАВ
+// КОНФИГ
 // ═══════════════════════════════════════════
 const CFG = {
   fee: 0.0005, slip: 0.0005,
   atrN: 14, atrStop: 2.5, atrTake: 5.0,
   holdMax: 5, maxPos: 4,
-  interval: 10, // 10-минутные свечи
+  interval: 10,
   startCash: 100000,
   riskDefault: 2, stakeCap: 0.20, minStake: 500,
-  borrowPower: 0.5
+  timeout: 8000,
+  proxy: "https://hidden-mud-1f4b.mordvinoff80.workers.dev/?url="
 };
 const EYE_NAMES = { gold: "Золотая", silver: "Серебряная", bronze: "Бронзовая" };
 
@@ -214,7 +224,7 @@ const TICKERS = [
 ].map(p => ({ t: p[0], name: p[1], b: "TQBR" }));
 const TICKER_BY = {}; TICKERS.forEach(x => TICKER_BY[x.t] = x);
 
-const KEY = "oracle_alien_v27";
+const KEY = "oracle_alien_v271";
 
 // ═══════════════════════════════════════════
 // ПАМЯТЬ
@@ -227,8 +237,7 @@ function freshStore() {
     auto: true,
     eyes: { gold: freshEye(), silver: freshEye(), bronze: freshEye() },
     journal: [],
-    lastCandle: null,
-    seenLeader: null
+    lastCandle: null
   };
 }
 let store = freshStore();
@@ -255,12 +264,11 @@ document.addEventListener("pointerdown", () => SND.unlock(), { once: true });
 // УТИЛИТЫ
 // ═══════════════════════════════════════════
 function $(id) { return document.getElementById(id); }
-function fmt(x, n) {
-  if (x == null || !isFinite(x)) return "—";
-  return Number(x).toLocaleString("ru-RU", { minimumFractionDigits: n === undefined ? 2 : n, maximumFractionDigits: n === undefined ? 2 : n });
-}
+function fmt(x, n) { if (x == null || !isFinite(x)) return "—"; return Number(x).toLocaleString("ru-RU", { minimumFractionDigits: n === undefined ? 2 : n, maximumFractionDigits: n === undefined ? 2 : n }); }
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); }
+function setStatus(txt) { const el = $("eye-status"); if (el) el.textContent = txt; }
+function setHero(big, cls, sub) { const b = $("hero-big"), s = $("hero-sub"); if (b) { b.textContent = big; b.className = "big " + cls; } if (s) s.textContent = sub; }
 function life(msg, kind) {
   store.journal.unshift({ when: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" }), msg, kind: kind || "life" });
   if (store.journal.length > 150) store.journal.pop();
@@ -286,15 +294,43 @@ function trueRange(c, j) { if (j <= 0) return c[0].h - c[0].l; return Math.max(c
 function atrAt(c, i, n) { if (i < 0) return 0; const k = Math.min(n, i + 1); if (k < 1) return 0; let s = 0; for (let j = i - k + 1; j <= i; j++) s += trueRange(c, j); return s / k; }
 
 // ═══════════════════════════════════════════
-// РЫНОК: только реальные свечи, никаких симуляций для торговли
+// СЕТЬ С ТАЙМАУТОМ И ФОЛЛБЭКОМ
 // ═══════════════════════════════════════════
-const CANDLES = {}; // t -> [ {d,o,h,l,c,v} ]
-const QUOTES = {};  // t -> {p, ch}
+async function fetchJson(url) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), CFG.timeout);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  } catch (e) {
+    clearTimeout(timer);
+    throw e;
+  }
+}
+async function fetchSmart(url) {
+  try {
+    return await fetchJson(url);
+  } catch (e) {
+    // фоллбэк через прокси
+    try {
+      return await fetchJson(CFG.proxy + encodeURIComponent(url));
+    } catch (e2) {
+      throw new Error("Сеть недоступна");
+    }
+  }
+}
+
+// ═══════════════════════════════════════════
+// РЫНОК
+// ═══════════════════════════════════════════
+const CANDLES = {};
+const QUOTES = {};
 
 async function fetchCandles(t) {
   const url = `https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/${t}/candles.json?iss.meta=off&interval=${CFG.interval}&limit=500`;
-  const r = await fetch(url);
-  const raw = await r.json();
+  const raw = await fetchSmart(url);
   if (!raw || !raw.candles || !raw.candles.data) return [];
   const cols = raw.candles.columns;
   const iO = cols.indexOf("open"), iC = cols.indexOf("close"), iH = cols.indexOf("high"), iL = cols.indexOf("low"), iV = cols.indexOf("volume"), iD = cols.indexOf("begin");
@@ -312,8 +348,7 @@ async function fetchQuotes(list) {
   if (!list.length) return;
   const ids = list.map(x => x.t).join(",");
   const url = `https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=marketdata&securities=${ids}`;
-  const r = await fetch(url);
-  const raw = await r.json();
+  const raw = await fetchSmart(url);
   if (!raw || !raw.marketdata || !raw.marketdata.columns) return;
   const cols = raw.marketdata.columns;
   const iS = cols.indexOf("SECID"), iP = cols.indexOf("LASTTOPRICE"), iL = cols.indexOf("LAST"), iC = cols.indexOf("LASTCHANGEPRC");
@@ -325,7 +360,7 @@ async function fetchQuotes(list) {
 }
 
 // ═══════════════════════════════════════════
-// СИГНАЛЫ ПО СВЕЧАМ (три характера)
+// СИГНАЛЫ
 // ═══════════════════════════════════════════
 function goldSignal(c, i) {
   if (i < 10) return null;
@@ -373,7 +408,7 @@ function findSignals(c, i) {
 }
 
 // ═══════════════════════════════════════════
-// ЛИДЕР И СЧЕТА
+// ЛИДЕР, СЧЕТА
 // ═══════════════════════════════════════════
 function eyePnL(t) { return store.eyes[t].closed.reduce((a, p) => a + (p.pnl || 0), 0); }
 function getLeader() {
@@ -396,22 +431,18 @@ function equityOf(eye) {
 }
 
 // ═══════════════════════════════════════════
-// ОТКРЫТИЕ / ЗАКРЫТИЕ ПОЗИЦИЙ
+// СДЕЛКИ
 // ═══════════════════════════════════════════
 function openPosition(eyeName, sig, t, entry, stamp) {
   const eye = store.eyes[eyeName];
   if (eye.positions.length >= CFG.maxPos) return null;
   if (eye.positions.some(p => p.t === t)) return null;
-  const a = atrAt(CANDLES[t] || [], (CANDLES[t] || []).length - 1, CFG.atrN) / entry;
+  const arr = CANDLES[t] || [];
+  const a = atrAt(arr, arr.length - 1, CFG.atrN) / entry;
   if (!(a > 0)) return null;
   let stop, take;
-  if (sig.dir > 0) {
-    stop = entry * (1 - CFG.atrStop * a);
-    take = entry * (1 + CFG.atrTake * a);
-  } else {
-    stop = entry * (1 + CFG.atrStop * a);
-    take = entry * (1 - CFG.atrTake * a);
-  }
+  if (sig.dir > 0) { stop = entry * (1 - CFG.atrStop * a); take = entry * (1 + CFG.atrTake * a); }
+  else { stop = entry * (1 + CFG.atrStop * a); take = entry * (1 - CFG.atrTake * a); }
   const riskPct = Math.abs(entry - stop) / entry;
   if (riskPct < 0.003) return null;
   const eq = equityOf(eye);
@@ -459,38 +490,47 @@ function candleFate(p, c) {
 }
 
 // ═══════════════════════════════════════════
-// РЕКОНСТРУКЦИЯ СНА И ТОРГОВЛЯ ПО СВЕЧАМ
+// РЕКОНСТРУКЦИЯ
 // ═══════════════════════════════════════════
 let _busy = false;
 async function reconstruct() {
   if (_busy) return;
   _busy = true;
   const scene = $("scene"); scene.classList.add("scanning");
+  setStatus("загружаю свечи…");
   const nowStamp = moscowStamp();
   try {
-    // Загружаем свечи по всем тикерам
-    for (const x of TICKERS) {
-      try {
-        const c = await fetchCandles(x.t);
-        if (c.length) CANDLES[x.t] = c;
-      } catch (e) {}
+    // параллельная загрузка свечей (по 4)
+    const queue = TICKERS.slice();
+    let loaded = 0;
+    async function worker() {
+      while (queue.length) {
+        const x = queue.shift();
+        try {
+          const c = await fetchCandles(x.t);
+          if (c.length) CANDLES[x.t] = c;
+          loaded++;
+          setHero("Загружаю свечи…", "wait", `${loaded} / ${TICKERS.length} бумаг`);
+        } catch (e) { loaded++; }
+      }
     }
-    // Живые котировки
+    await Promise.all([worker(), worker(), worker(), worker()]);
+
+    // котировки
+    setStatus("загружаю котировки…");
     await fetchQuotes(TICKERS);
 
-    // Определяем стартовую точку реконструкции
+    // старт реконструкции
     let fromStamp = store.lastCandle;
     if (!fromStamp) {
-      // Первый запуск — берём последние 3 дня (примерно 300 свечей по 10 мин)
       const all = [];
       Object.keys(CANDLES).forEach(t => CANDLES[t].forEach(c => all.push(c.d)));
       all.sort();
       if (all.length > 300) fromStamp = all[all.length - 300];
       else if (all.length) fromStamp = all[0];
-      if (!fromStamp) { fromStamp = nowStamp; }
+      if (!fromStamp) fromStamp = nowStamp;
     }
 
-    // Собираем уникальные метки времени всех свечей после fromStamp
     const stampSet = {};
     Object.keys(CANDLES).forEach(t => {
       CANDLES[t].forEach(c => {
@@ -498,51 +538,47 @@ async function reconstruct() {
       });
     });
     const stamps = Object.keys(stampSet).sort();
-    if (!stamps.length) {
-      store.lastCandle = nowStamp;
-      save();
-      life("Свечи актуальны — пропущенного нет", "ok");
-      return;
-    }
 
     let opened = 0, closed = 0;
-    for (const ts of stamps) {
-      // 1) Судьба старых позиций на этой свече
-      ["gold", "silver", "bronze"].forEach(en => {
-        const eye = store.eyes[en];
-        eye.positions.slice().forEach(p => {
-          const arr = CANDLES[p.t];
-          if (!arr) return;
-          const c = arr.find(x => x.d === ts);
-          if (!c) return;
-          const dOnly = c.d.slice(0, 10);
-          if (p.lastSeenDate && dOnly > p.lastSeenDate) p.daysHeld = (p.daysHeld || 0) + 1;
-          p.lastSeenDate = dOnly;
-          const fate = candleFate(p, c);
-          if (fate) { closePosition(en, p, fate.price, fate.kind, c.d); closed++; }
-          else if ((p.daysHeld || 0) >= CFG.holdMax) { closePosition(en, p, c.c, "expiry", c.d); closed++; }
-        });
-      });
-
-      // 2) Новые сигналы на этой свече (если авто включено)
-      if (store.auto) {
-        Object.keys(CANDLES).forEach(t => {
-          const arr = CANDLES[t];
-          const idx = arr.findIndex(c => c.d === ts);
-          if (idx < 10) return;
-          const sigs = findSignals(arr, idx);
-          sigs.forEach(sig => {
-            const en = sig.type;
-            if (store.eyes[en].positions.some(p => p.t === t)) return;
-            const p = openPosition(en, sig, t, arr[idx].c, ts);
-            if (p) opened++;
+    if (stamps.length) {
+      setStatus("доигрываю " + stamps.length + " свечей…");
+      for (const ts of stamps) {
+        ["gold", "silver", "bronze"].forEach(en => {
+          const eye = store.eyes[en];
+          eye.positions.slice().forEach(p => {
+            const arr = CANDLES[p.t];
+            if (!arr) return;
+            const c = arr.find(x => x.d === ts);
+            if (!c) return;
+            const dOnly = c.d.slice(0, 10);
+            if (p.lastSeenDate && dOnly > p.lastSeenDate) p.daysHeld = (p.daysHeld || 0) + 1;
+            p.lastSeenDate = dOnly;
+            const fate = candleFate(p, c);
+            if (fate) { closePosition(en, p, fate.price, fate.kind, c.d); closed++; }
+            else if ((p.daysHeld || 0) >= CFG.holdMax) { closePosition(en, p, c.c, "expiry", c.d); closed++; }
           });
         });
+        if (store.auto) {
+          Object.keys(CANDLES).forEach(t => {
+            const arr = CANDLES[t];
+            const idx = arr.findIndex(c => c.d === ts);
+            if (idx < 10) return;
+            const sigs = findSignals(arr, idx);
+            sigs.forEach(sig => {
+              const en = sig.type;
+              if (store.eyes[en].positions.some(p => p.t === t)) return;
+              const p = openPosition(en, sig, t, arr[idx].c, ts);
+              if (p) opened++;
+            });
+          });
+        }
       }
     }
 
     store.lastCandle = nowStamp;
     save();
+    setStatus("слежу за рынком");
+    setHero("Слежу за рынком", "wait", "Ищу сильное движение.");
     if (opened || closed) {
       life(`Реконструкция: свечей ${stamps.length}, открыто ${opened}, закрыто ${closed}`, "ok");
       toast(`Доиграно: +${opened} / -${closed}`);
@@ -550,6 +586,8 @@ async function reconstruct() {
       life(`Реконструкция: свечей ${stamps.length}, новых сделок нет`, "life");
     }
   } catch (e) {
+    setStatus("сеть недоступна");
+    setHero("Сеть недоступна", "wait", e.message || "попробуйте позже");
     life("Реконструкция не удалась: " + e.message, "err");
     toast("Сеть недоступна — попробуйте позже");
   } finally {
@@ -560,7 +598,7 @@ async function reconstruct() {
 }
 
 // ═══════════════════════════════════════════
-// LIVE-ТИК: обновление котировок и проверка стоп/тейк
+// LIVE-ТИК
 // ═══════════════════════════════════════════
 async function liveTick() {
   try {
@@ -569,7 +607,6 @@ async function liveTick() {
     const tmap = {}; allPos.forEach(p => tmap[p.t] = true);
     const list = Object.keys(tmap).map(t => ({ t }));
     if (list.length) await fetchQuotes(list);
-
     ["gold", "silver", "bronze"].forEach(en => {
       store.eyes[en].positions.slice().forEach(p => {
         const q = QUOTES[p.t];
@@ -607,7 +644,6 @@ function renderEyes() {
 }
 function renderSignals() {
   const el = $("sig-list"); if (!el) return;
-  // Показываем бумаги с живыми котировками, сортируем по изменению
   const rows = Object.keys(QUOTES).map(t => {
     const q = QUOTES[t];
     return { t, name: TICKER_BY[t] ? TICKER_BY[t].name : t, p: q.p, ch: q.ch || 0 };
@@ -626,7 +662,7 @@ function renderPositions() {
   ["gold", "silver", "bronze"].forEach(en => store.eyes[en].positions.forEach(p => all.push({ ...p, eye: en })));
   if (!all.length) { el.innerHTML = '<div class="panel empty">Нет открытых позиций</div>'; badge.classList.add("hidden"); return; }
   badge.classList.remove("hidden"); badge.textContent = all.length;
-  el.innerHTML = all.map((p, i) => {
+  el.innerHTML = all.map(p => {
     const q = QUOTES[p.t];
     const now = q && q.p > 0 ? q.p : p.entry;
     const pnl = p.dir * p.shares * (now - p.entry);
@@ -651,13 +687,7 @@ function renderCourt() {
     return `<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06);"><span>${EYE_NAMES[r.eye]} · ${r.t}</span><span style="color:${cls}">${r.pnl >= 0 ? "+" : ""}${fmt(r.pnl, 0)} ₽</span></div>`;
   }).join("");
 }
-function renderAll() {
-  renderEyes();
-  renderSignals();
-  renderPositions();
-  renderCourt();
-  renderLog();
-}
+function renderAll() { renderEyes(); renderSignals(); renderPositions(); renderCourt(); renderLog(); }
 
 // ═══════════════════════════════════════════
 // РУЧНАЯ ТОРГОВЛЯ
@@ -733,10 +763,11 @@ $("hs-hand-r").onclick = () => document.querySelector('.tab[data-tab="mem"]').cl
 // ═══════════════════════════════════════════
 // СТАРТ
 // ═══════════════════════════════════════════
-life("Оракул-Пришелец 27.0 запущен", "ok");
+life("Оракул-Пришелец 27.1 запущен", "ok");
 renderAll();
 setTimeout(reconstruct, 1200);
 setInterval(liveTick, 5000);
+setInterval(reconstruct, 10 * 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) reconstruct(); });
 </script>
 </body>
