@@ -242,9 +242,10 @@ body { display: flex; flex-direction: column; }
 .hs::after{ content:""; position:absolute; inset:-4%; border-radius:50%; border:1.5px solid rgba(255,215,0,0.18); }
 .hs.lit::after, .hs.glow::after{ border-color:rgba(255,215,0,0.6); animation:hsPulse 2.4s ease-in-out infinite; }
 @keyframes hsPulse{ 0%,100%{ box-shadow:0 0 6px rgba(255,215,0,0.2);} 50%{ box-shadow:0 0 22px rgba(255,215,0,0.65);} }
+/* Биржевой канон: лонг — зелёный (правая колонна), шорт — красный (левая) */
 .pill{ position:absolute; cursor:pointer; mix-blend-mode:screen; border-radius:40px; transition:opacity .8s; z-index:2; }
-.long-pill{ left:2%; top:22%; width:24%; height:70%; background:radial-gradient(ellipse at 50% 40%, rgba(255,60,40,0.55), rgba(120,10,0,0) 70%); }
-.short-pill{ right:2%; top:22%; width:24%; height:70%; background:radial-gradient(ellipse at 50% 40%, rgba(0,255,140,0.4), rgba(0,80,30,0) 70%); }
+.long-pill{ right:2%; top:22%; width:24%; height:70%; background:radial-gradient(ellipse at 50% 40%, rgba(0,255,140,0.4), rgba(0,80,30,0) 70%); }
+.short-pill{ left:2%; top:22%; width:24%; height:70%; background:radial-gradient(ellipse at 50% 40%, rgba(255,60,40,0.55), rgba(120,10,0,0) 70%); }
 .sun-halo{ position:absolute; left:47%; top:49%; width:44%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; mix-blend-mode:screen; background:radial-gradient(circle, rgba(255,230,120,0.35), rgba(255,215,0,0) 62%); animation:sunBreath 4s ease-in-out infinite; z-index:1; }
 .sun-halo.hot{ background:radial-gradient(circle, rgba(255,120,60,0.5), rgba(255,60,40,0) 62%); animation-duration:1.2s; }
 @keyframes sunBreath{ 0%,100%{ opacity:0.75;} 50%{ opacity:1;} }
@@ -338,7 +339,7 @@ body { display: flex; flex-direction: column; }
                 <div class="hs small" id="hs-mr1" style="left:86%; top:29%;"></div>
                 <div class="hs small" id="hs-mr2" style="left:87%; top:68%;"></div>
                 <div class="scene-rune" id="rune-awaken"><span class="lbl">ОБНОВИТЬ ВЗГЛЯД</span></div>
-                <div class="scene-hint">солнце — пульс (держать — Серебряная) · ангел — Золотая · орёл — Бронзовая · красная колонна — лонги · зелёная — шорты · шестигранник — Стол · руна — обновить взгляд</div>
+                <div class="scene-hint">солнце — пульс (держать — Серебряная) · ангел — Золотая · орёл — Бронзовая · зелёная колонна — лонги · красная — шорты · шестигранник — Стол · руна — обновить взгляд</div>
             </div>
             <div id="scene-modal"><div class="scene-modal-card"><div id="scene-modal-body"></div><button class="scene-close" id="scene-close">СВЕРНУТЬ</button></div></div>
 
@@ -1042,6 +1043,7 @@ function fetchCandles(t){
         cachePut(t, uniq); return uniq.slice();
     });
 }
+
 function fetchQuotes(list){
     if(!list || !list.length) return Promise.resolve({});
     var chunks = [];
@@ -1067,6 +1069,7 @@ function fetchQuotes(list){
         return q;
     });
 }
+
 // ==========================================
 // ДОКРУТКА ВРЕМЕНИ: тихая реконструкция прошлого
 // ==========================================
@@ -1279,6 +1282,16 @@ function startLiveUpdates(){
     if(_liveTimer) clearInterval(_liveTimer);
     _liveTimer = setInterval(liveTick, 5000);
 }
+
+// ПИК СЧЁТА: держим рекорд каждого глаза живым (правка из аудита)
+function touchPeak(){
+    ["gold","silver","bronze"].forEach(function(t){
+        var e = store.eyes[t];
+        var eq = equityOf(e, window._lastQuotes || {});
+        if(eq > e.peak) e.peak = eq;
+    });
+}
+
 // ==========================================
 // ИНТЕРФЕЙС: графики, рендеры, стол
 // ==========================================
@@ -1659,6 +1672,13 @@ function updateLivePricesUI(quotes){
     });
     renderScoreboard();
 }
+function refreshAll(){
+    touchPeak();
+    renderScoreboard(); renderNow(); renderTraces(); renderCourt(); renderJournal();
+    updatePhase();
+    if(window.__eyeModalOpen && typeof renderEye === "function") renderEye(window.__eyeModalOpen);
+}
+
 // ==========================================
 // ОКО: личное досье глаза по тапу
 // ==========================================
@@ -1779,10 +1799,6 @@ function initSky(){
         ctx.globalAlpha = 1;
         requestAnimationFrame(draw);
     })();
-}
-
-function refreshAll(){
-    renderScoreboard(); renderNow(null); renderTraces(); renderCourt(); renderJournal();
 }
 
 async function startScan(){
@@ -1930,6 +1946,7 @@ function bindTabs(){
 
 // ==========================================
 // СЦЕНА ДРЕВА: живая карта Оракула
+// Биржевой канон: лонг — зелёный (правая колонна), шорт — красный (левая)
 // ==========================================
 var SCENE_LAST_CLOSED = -1;
 function sceneEl(id){ return document.getElementById(id); }
@@ -1946,10 +1963,10 @@ function sceneClosedCount(){
     return n;
 }
 var SCENE_MEDALS = [
-    { id: "hs-ml1", eye: "gold",   dir: 1 },
-    { id: "hs-ml2", eye: "silver", dir: 1 },
-    { id: "hs-mr1", eye: "gold",   dir: -1 },
-    { id: "hs-mr2", eye: "silver", dir: -1 }
+    { id: "hs-ml1", eye: "gold",   dir: -1 },
+    { id: "hs-ml2", eye: "silver", dir: -1 },
+    { id: "hs-mr1", eye: "gold",   dir: 1 },
+    { id: "hs-mr2", eye: "silver", dir: 1 }
 ];
 function sceneLights(){
     var lp = sceneEl("long-pill"), sp = sceneEl("short-pill");
@@ -2018,7 +2035,7 @@ function sceneDirectionPanel(dir){
     ["gold","silver","bronze"].forEach(function(en){
         store.eyes[en].positions.forEach(function(p){ if(p.dir === dir) all.push(p); });
     });
-    var title = '<div class="sm-title">' + (dir > 0 ? "🔴 ЛОНГИ" : "🟢 ШОРТЫ") + " · " + all.length + '</div>';
+    var title = '<div class="sm-title">' + (dir > 0 ? "🟢 ЛОНГИ" : "🔴 ШОРТЫ") + " · " + all.length + '</div>';
     if(!all.length){
         sceneOpenModal(title + '<div class="empty-hall" style="padding:24px 10px;">Открытых позиций в эту сторону нет.</div>');
         return;
@@ -2036,7 +2053,6 @@ function bindScene(){
     }
     tap("hs-angel", function(){ openEyeModal("gold"); });
     tap("hs-eagle", function(){ openEyeModal("bronze"); });
-    tap("hs-sun", scenePulsePanel);
     tap("hs-hex", function(){
         var t = document.querySelector('.tab[data-tab="court"]');
         if(t) t.click();
@@ -2047,12 +2063,20 @@ function bindScene(){
     if(sp) sp.addEventListener("click", function(){ sceneDirectionPanel(-1); });
     var rune = sceneEl("rune-awaken");
     if(rune) rune.addEventListener("click", function(){ startScan(); });
+    // Солнце: тап — пульс, удержание (0,6 с) — досье Серебряной. Двойного срабатывания нет.
     var sun = sceneEl("hs-sun");
     if(sun){
-        var timer = null;
-        var hold = function(){ timer = setTimeout(function(){ timer = null; openEyeModal("silver"); }, 600); };
+        var timer = null, held = false;
+        sun.addEventListener("click", function(e){
+            e.stopPropagation();
+            if(held){ held = false; return; }
+            scenePulsePanel();
+        });
+        sun.addEventListener("touchstart", function(){
+            held = false;
+            timer = setTimeout(function(){ timer = null; held = true; openEyeModal("silver"); }, 600);
+        }, { passive: true });
         var release = function(){ if(timer){ clearTimeout(timer); timer = null; } };
-        sun.addEventListener("touchstart", hold, { passive: true });
         sun.addEventListener("touchend", release);
         sun.addEventListener("touchmove", release, { passive: true });
     }
@@ -2121,4 +2145,3 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 </body>
 </html>
-
