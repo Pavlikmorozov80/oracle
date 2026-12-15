@@ -229,6 +229,39 @@ body { display: flex; flex-direction: column; }
 .eye-section-note { padding: 2px 4px 10px; font-size: 10px; color: var(--dim); font-family: var(--font-mono); }
 .eye-borrow-line { margin: 12px 4px 4px; padding: 10px 14px; background: rgba(181, 92, 255, 0.06); border: 1px dashed rgba(181, 92, 255, 0.4); border-radius: 10px; font-size: 11px; color: var(--purple); font-family: var(--font-mono); }
 
+/* ===== СЦЕНА ДРЕВА ===== */
+[id^="score-"]{ display:none; }
+#leader-info{ display:none; }
+#btn-awaken{ display:none; }
+.scene-wrap{ position:relative; border-radius:18px; overflow:hidden; border:1px solid rgba(255,215,0,0.25); box-shadow:0 0 26px rgba(255,215,0,0.12), inset 0 0 40px rgba(0,0,0,0.45); margin-bottom:14px; }
+.scene-img{ display:block; width:100%; }
+.scene-top{ position:absolute; top:2.5%; left:0; right:0; display:flex; justify-content:center; gap:8px; pointer-events:none; }
+.scene-hint{ position:absolute; bottom:2%; left:4%; right:4%; text-align:center; font-size:9px; color:rgba(255,240,200,0.8); text-shadow:0 1px 3px #000; pointer-events:none; }
+.hs{ position:absolute; width:14%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; cursor:pointer; z-index:5; }
+.hs.small{ width:11%; }
+.hs::after{ content:""; position:absolute; inset:-4%; border-radius:50%; border:1.5px solid rgba(255,215,0,0.18); }
+.hs.lit::after, .hs.glow::after{ border-color:rgba(255,215,0,0.6); animation:hsPulse 2.4s ease-in-out infinite; }
+@keyframes hsPulse{ 0%,100%{ box-shadow:0 0 6px rgba(255,215,0,0.2);} 50%{ box-shadow:0 0 22px rgba(255,215,0,0.65);} }
+.pill{ position:absolute; cursor:pointer; mix-blend-mode:screen; border-radius:40px; transition:opacity .8s; z-index:2; }
+.long-pill{ left:2%; top:22%; width:24%; height:70%; background:radial-gradient(ellipse at 50% 40%, rgba(255,60,40,0.55), rgba(120,10,0,0) 70%); }
+.short-pill{ right:2%; top:22%; width:24%; height:70%; background:radial-gradient(ellipse at 50% 40%, rgba(0,255,140,0.4), rgba(0,80,30,0) 70%); }
+.sun-halo{ position:absolute; left:47%; top:49%; width:44%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; mix-blend-mode:screen; background:radial-gradient(circle, rgba(255,230,120,0.35), rgba(255,215,0,0) 62%); animation:sunBreath 4s ease-in-out infinite; z-index:1; }
+.sun-halo.hot{ background:radial-gradient(circle, rgba(255,120,60,0.5), rgba(255,60,40,0) 62%); animation-duration:1.2s; }
+@keyframes sunBreath{ 0%,100%{ opacity:0.75;} 50%{ opacity:1;} }
+.road{ position:absolute; height:2px; opacity:0; pointer-events:none; background:linear-gradient(90deg, rgba(255,215,0,0.9), rgba(255,255,200,0.4)); box-shadow:0 0 10px rgba(255,215,0,0.7); transform-origin:left center; z-index:1; }
+.road-l{ left:13.5%; top:28.8%; width:48%; transform:rotate(45deg); }
+.road-r{ left:47%; top:49%; width:52%; transform:rotate(-41deg); }
+.road.flash{ animation:roadFlash 1.2s ease-out; }
+@keyframes roadFlash{ 0%{ opacity:0;} 25%{ opacity:1;} 100%{ opacity:0;} }
+.scene-rune{ position:absolute; left:50%; bottom:7%; transform:translateX(-50%); padding:12px 22px; border-radius:14px; background:linear-gradient(180deg, rgba(255,215,0,0.16), rgba(255,150,0,0.08)); border:1px solid rgba(255,215,0,0.55); color:var(--gold); font-size:13px; font-weight:700; letter-spacing:2px; cursor:pointer; box-shadow:0 0 18px rgba(255,215,0,0.3); z-index:6; white-space:nowrap; }
+.scene-rune:active{ transform:translateX(-50%) scale(0.96); }
+#scene-modal{ position:fixed; inset:0; z-index:70; display:none; align-items:center; justify-content:center; background:rgba(2,2,10,0.8); padding:14px; }
+#scene-modal.show{ display:flex; }
+.scene-modal-card{ background:var(--panel); border:1px solid rgba(255,215,0,0.35); border-radius:16px; padding:14px; width:100%; max-width:420px; max-height:82vh; overflow-y:auto; box-shadow:0 0 30px rgba(255,215,0,0.2); }
+.sm-title{ font-size:13px; letter-spacing:2px; color:var(--gold); margin-bottom:10px; }
+.scene-close{ margin-top:10px; width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,215,0,0.4); background:rgba(255,215,0,0.08); color:var(--gold); font-size:12px; letter-spacing:1px; }
+#scene-positions{ font-size:10px; color:var(--dim); }
+
 /* мобильная вёрстка: узкие экраны */
 @media (max-width: 480px){
   .hall { padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px)); gap: 10px; }
@@ -284,6 +317,31 @@ body { display: flex; flex-direction: column; }
 
     <div class="chamber">
         <div id="tab-now" class="pane">
+            <!-- ===== СЦЕНА ДРЕВА ОРАКУЛА ===== -->
+            <div class="scene-wrap">
+                <img src="tree.jpg" class="scene-img" alt="Древо Оракула">
+                <div class="scene-top">
+                    <span class="phase-pill" id="scene-phase">…</span>
+                    <span id="scene-positions">0 позиц. в игре</span>
+                </div>
+                <div class="pill long-pill" id="long-pill"></div>
+                <div class="pill short-pill" id="short-pill"></div>
+                <div class="sun-halo" id="sun-halo"></div>
+                <div class="road road-l" id="road-l"></div>
+                <div class="road road-r" id="road-r"></div>
+                <div class="hs" id="hs-angel" style="left:47%; top:13.8%;"></div>
+                <div class="hs" id="hs-sun" style="left:47%; top:49.2%;"></div>
+                <div class="hs" id="hs-hex" style="left:49.5%; top:79%;"></div>
+                <div class="hs" id="hs-eagle" style="left:48%; top:91%;"></div>
+                <div class="hs small" id="hs-ml1" style="left:13.5%; top:28.8%;"></div>
+                <div class="hs small" id="hs-ml2" style="left:12.5%; top:67.5%;"></div>
+                <div class="hs small" id="hs-mr1" style="left:86%; top:29%;"></div>
+                <div class="hs small" id="hs-mr2" style="left:87%; top:68%;"></div>
+                <div class="scene-rune" id="rune-awaken"><span class="lbl">ПРОБУДИТЬ ОРАКУЛА</span></div>
+                <div class="scene-hint">солнце — пульс (держать — Серебряная) · ангел — Золотая · орёл — Бронзовая · красная колонна — лонги · зелёная — шорты · шестигранник — Стол</div>
+            </div>
+            <div id="scene-modal"><div class="scene-modal-card"><div id="scene-modal-body"></div><button class="scene-close" id="scene-close">СВЕРНУТЬ</button></div></div>
+
             <div class="glass deck">
                 <div class="dials">
                     <div class="dial">
@@ -755,6 +813,7 @@ function moscowNow(){
         return { wd: new Date(parts.year + "-" + parts.month + "-" + parts.day + "T12:00:00Z").getUTCDay(), min: h * 60 + parseInt(parts.minute, 10) };
     }catch(e){ return { wd: ref.getDay(), min: ref.getHours() * 60 + ref.getMinutes() }; }
 }
+
 function marketPhase(){
     var m = moscowNow();
     if(m.wd === 0 || m.wd === 6) return { phase: "closed", label: "БИРЖА СПИТ" };
@@ -987,7 +1046,6 @@ function fetchQuotes(list){
         return q;
     });
 }
-
 // ==========================================
 // ДОКРУТКА ВРЕМЕНИ: тихая реконструкция прошлого
 // ==========================================
@@ -1579,7 +1637,6 @@ function updateLivePricesUI(quotes){
     });
     renderScoreboard();
 }
-
 // ==========================================
 // ОКО: личное досье глаза по тапу
 // ==========================================
@@ -1684,8 +1741,7 @@ function initSky(){
         stars = [];
         for(var i = 0; i < 150; i++) stars.push({
             x: Math.random() * cv.width, y: Math.random() * cv.height,
-            r: Math.random() * 1.5 + 0.2,
-            a: Math.random() * Math.PI,
+            r: Math.random() * 1.5 + 0.2, a: Math.random() * Math.PI,
             sp: 0.005 + Math.random() * 0.02
         });
     }
@@ -1841,8 +1897,147 @@ function bindTabs(){
     });
 }
 
+// ==========================================
+// СЦЕНА ДРЕВА: живая карта Оракула
+// ==========================================
+var SCENE_LAST_CLOSED = -1;
+function sceneEl(id){ return document.getElementById(id); }
+function scenePosCount(dir){
+    var n = 0;
+    ["gold","silver","bronze"].forEach(function(en){
+        store.eyes[en].positions.forEach(function(p){ if(p.dir === dir) n++; });
+    });
+    return n;
+}
+function sceneClosedCount(){
+    var n = 0;
+    ["gold","silver","bronze"].forEach(function(en){ n += store.eyes[en].closed.length; });
+    return n;
+}
+var SCENE_MEDALS = [
+    { id: "hs-ml1", eye: "gold",   dir: 1 },
+    { id: "hs-ml2", eye: "silver", dir: 1 },
+    { id: "hs-mr1", eye: "gold",   dir: -1 },
+    { id: "hs-mr2", eye: "silver", dir: -1 }
+];
+function sceneLights(){
+    var lp = sceneEl("long-pill"), sp = sceneEl("short-pill");
+    if(lp) lp.style.opacity = String(0.22 + Math.min(scenePosCount(1), 4) * 0.17);
+    if(sp) sp.style.opacity = String(0.22 + Math.min(scenePosCount(-1), 4) * 0.17);
+    var halo = sceneEl("sun-halo");
+    if(halo){
+        var pulse = window._lastPulse;
+        halo.classList.toggle("hot", !!(pulse && pulse.breath && pulse.breath.st === "hot"));
+    }
+    SCENE_MEDALS.forEach(function(m){
+        var el = sceneEl(m.id); if(!el) return;
+        el.classList.toggle("lit", store.eyes[m.eye].positions.some(function(p){ return p.dir === m.dir; }));
+    });
+    var angel = sceneEl("hs-angel");
+    if(angel) angel.classList.toggle("glow", !!getLeader());
+    var total = sceneClosedCount();
+    if(SCENE_LAST_CLOSED >= 0 && total > SCENE_LAST_CLOSED){
+        ["road-l","road-r"].forEach(function(id){
+            var el = sceneEl(id); if(!el) return;
+            el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+        });
+    }
+    SCENE_LAST_CLOSED = total;
+}
+function sceneStatus(){
+    var el = sceneEl("scene-phase");
+    if(el){ el.textContent = marketPhase().label; el.className = "phase-pill " + marketPhase().phase; }
+    var pe = sceneEl("scene-positions");
+    if(pe) pe.textContent = (scenePosCount(1) + scenePosCount(-1)) + " позиц. в игре";
+}
+function sceneOpenModal(html){
+    var m = sceneEl("scene-modal"), b = sceneEl("scene-modal-body");
+    if(!m || !b) return;
+    b.innerHTML = html;
+    m.classList.add("show");
+}
+function sceneCloseModal(){ var m = sceneEl("scene-modal"); if(m) m.classList.remove("show"); }
+function scenePulsePanel(){
+    var pulse = window._lastPulse;
+    var tiles = '<div class="court-tile"><div class="k">Фаза</div><div class="v" style="font-size:12px">' + marketPhase().label + '</div></div>';
+    if(pulse){
+        tiles +=
+        '<div class="court-tile"><div class="k">Дыхание</div><div class="v ' + (pulse.breath.st === "hot" ? "red" : "") + '" style="font-size:12px">' + pulse.breath.label + '</div></div>' +
+        '<div class="court-tile"><div class="k">Течение</div><div class="v ' + (pulse.mood.st === "up" ? "green" : pulse.mood.st === "down" ? "red" : "") + '" style="font-size:12px">' + pulse.mood.label + '</div></div>' +
+        '<div class="court-tile"><div class="k">Толпа</div><div class="v" style="font-size:12px">' + pulse.crowd.label + '</div></div>' +
+        '<div class="court-tile"><div class="k">Часы тела</div><div class="v" style="font-size:12px">' + pulse.bodyClock.label + '</div></div>';
+    } else {
+        tiles += '<div class="court-tile" style="grid-column:1/-1"><div class="k">Пульс</div><div class="v" style="font-size:12px">ещё не замерен — пробудите Оракула</div></div>';
+    }
+    tiles += '<div class="court-tile"><div class="k">Лонги</div><div class="v green">' + scenePosCount(1) + '</div></div>' +
+             '<div class="court-tile"><div class="k">Шорты</div><div class="v red">' + scenePosCount(-1) + '</div></div>';
+    sceneOpenModal('<div class="sm-title">☀ ПУЛЬС РЫНКА</div><div class="court-grid">' + tiles + '</div>');
+}
+function sceneMedal(m){
+    var list = store.eyes[m.eye].positions.filter(function(p){ return p.dir === m.dir; });
+    if(!list.length){ openEyeModal(m.eye); return; }
+    var host = document.createElement("div");
+    list.forEach(function(p, i){ host.appendChild(buildRune(p, i)); });
+    sceneOpenModal('<div class="sm-title">' + EYE_NAMES[m.eye] + " · " + (m.dir > 0 ? "ЛОНГИ" : "ШОРТЫ") + '</div>');
+    var b = sceneEl("scene-modal-body");
+    if(b) b.appendChild(host);
+}
+function sceneDirectionPanel(dir){
+    var all = [];
+    ["gold","silver","bronze"].forEach(function(en){
+        store.eyes[en].positions.forEach(function(p){ if(p.dir === dir) all.push(p); });
+    });
+    var title = '<div class="sm-title">' + (dir > 0 ? "🔴 ЛОНГИ" : "🟢 ШОРТЫ") + " · " + all.length + '</div>';
+    if(!all.length){
+        sceneOpenModal(title + '<div class="empty-hall" style="padding:24px 10px;">Открытых позиций в эту сторону нет.</div>');
+        return;
+    }
+    var host = document.createElement("div");
+    all.forEach(function(p, i){ host.appendChild(buildRune(p, i)); });
+    sceneOpenModal(title);
+    var b = sceneEl("scene-modal-body");
+    if(b) b.appendChild(host);
+}
+function bindScene(){
+    function tap(id, fn){
+        var el = sceneEl(id);
+        if(el) el.addEventListener("click", function(e){ e.stopPropagation(); fn(); });
+    }
+    tap("hs-angel", function(){ openEyeModal("gold"); });
+    tap("hs-eagle", function(){ openEyeModal("bronze"); });
+    tap("hs-sun", scenePulsePanel);
+    tap("hs-hex", function(){
+        var t = document.querySelector('.tab[data-tab="court"]');
+        if(t) t.click();
+    });
+    SCENE_MEDALS.forEach(function(m){ tap(m.id, function(){ sceneMedal(m); }); });
+    var lp = sceneEl("long-pill"), sp = sceneEl("short-pill");
+    if(lp) lp.addEventListener("click", function(){ sceneDirectionPanel(1); });
+    if(sp) sp.addEventListener("click", function(){ sceneDirectionPanel(-1); });
+    var rune = sceneEl("rune-awaken");
+    if(rune) rune.addEventListener("click", function(){ startScan(); });
+    var sun = sceneEl("hs-sun");
+    if(sun){
+        var timer = null;
+        var hold = function(){ timer = setTimeout(function(){ timer = null; openEyeModal("silver"); }, 600); };
+        var release = function(){ if(timer){ clearTimeout(timer); timer = null; } };
+        sun.addEventListener("touchstart", hold, { passive: true });
+        sun.addEventListener("touchend", release);
+        sun.addEventListener("touchmove", release, { passive: true });
+    }
+    var modal = sceneEl("scene-modal");
+    if(modal) modal.addEventListener("click", function(e){ if(e.target === modal) sceneCloseModal(); });
+    var cb = sceneEl("scene-close");
+    if(cb) cb.addEventListener("click", sceneCloseModal);
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape") sceneCloseModal(); });
+    setInterval(function(){ sceneLights(); sceneStatus(); }, 5000);
+    sceneLights(); sceneStatus();
+}
+function initScene(){ if(sceneEl("hs-sun")) bindScene(); }
+
 document.addEventListener("DOMContentLoaded", function(){
     initSky();
+    initScene();
     updatePhase();
     setInterval(updatePhase, 60000);
     setInterval(renderScoreboard, 15000);
@@ -1882,7 +2077,6 @@ document.addEventListener("DOMContentLoaded", function(){
     silentCatchUp();
     startLiveUpdates();
 
-    // автодиагностика при первом входе за сутки — чтобы слепота не застала врасплох
     try{
         var lastDiag = localStorage.getItem("oracle22_lastDiag");
         if(lastDiag !== today()){
@@ -1894,3 +2088,4 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 </body>
 </html>
+
