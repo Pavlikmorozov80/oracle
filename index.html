@@ -3,19 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ОРАКУЛ · ПРИШЕЛЕЦ 25.1</title>
+<title>ОРАКУЛ · ПРИШЕЛЕЦ 26.1</title>
 <style>
   :root {
-    --bg: #050d12;
-    --panel: rgba(8, 18, 24, .96);
-    --line: rgba(232, 181, 77, .22);
-    --gold: #e8b54d;
-    --gold-hi: #ffdf9e;
-    --green: #35e0a1;
-    --red: #ff5270;
-    --text: #e9f2f1;
-    --dim: #7d959b;
-    --faint: #4a5f66;
+    --bg: #050d12; --panel: rgba(8, 18, 24, .96);
+    --line: rgba(232, 181, 77, .22); --gold: #e8b54d; --gold-hi: #ffdf9e;
+    --green: #35e0a1; --red: #ff5270; --text: #e9f2f1;
+    --dim: #7d959b; --faint: #4a5f66;
     --mono: 'SF Mono', 'Cascadia Code', Consolas, monospace;
     --safe-b: env(safe-area-inset-bottom, 0px);
   }
@@ -25,78 +19,32 @@
     background: var(--bg); color: var(--text);
     font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
     display: flex; flex-direction: column;
-    padding-bottom: var(--safe-b);
-    height: 100dvh;
+    padding-bottom: var(--safe-b); height: 100dvh;
   }
-
-  .crown {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 8px 12px; flex: none;
-    border-bottom: 1px solid rgba(232,181,77,.1);
-  }
+  .crown { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; flex: none; border-bottom: 1px solid rgba(232,181,77,.1); }
   .brand { font-size: 16px; font-weight: 900; letter-spacing: 4px; color: var(--gold-hi); text-shadow: 0 0 14px rgba(232,181,77,.45); }
   .brand small { display: block; font-size: 7px; letter-spacing: 2px; color: var(--faint); font-weight: 700; margin-top: 2px; text-transform: uppercase; }
-  .pill {
-    font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .5px;
-    padding: 4px 8px; border-radius: 10px; background: rgba(4,14,19,.85);
-    border: 1px solid var(--line); color: var(--dim); white-space: nowrap;
-  }
+  .pill { font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .5px; padding: 4px 8px; border-radius: 10px; background: rgba(4,14,19,.85); border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
   .pill.live { color: var(--green); border-color: rgba(53,224,161,.45); box-shadow: 0 0 10px rgba(53,224,161,.15); }
   .pill.short { color: var(--red); border-color: rgba(255,82,112,.45); box-shadow: 0 0 10px rgba(255,82,112,.15); }
 
-  /* СЦЕНА С ПРИШЕЛЬЦЕМ */
-  .scene {
-    position: relative; flex: none;
-    margin: 6px 8px 0; border-radius: 14px;
-    overflow: hidden; border: 1px solid rgba(232,181,77,.18);
-    height: clamp(190px, 46vh, 420px);
-    background: #061218;
-  }
-  .scene-img {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: center 22%;
-    opacity: .95; z-index: 1;
-    transition: filter .8s;
-  }
+  .scene { position: relative; flex: none; margin: 6px 8px 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(232,181,77,.18); height: clamp(190px, 46vh, 420px); background: #061218; }
+  .scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; opacity: .95; z-index: 1; transition: filter .8s; }
   .scene.scanning .scene-img { filter: brightness(.5) saturate(.6); }
-  .scene-veil {
-    position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background: radial-gradient(circle at 50% 68%, transparent 32%, rgba(5,13,18,.75) 100%);
-  }
-
-  .eye-spot {
-    position: absolute; left: 50%; top: 68%;
-    width: 26%; aspect-ratio: 1/1;
-    transform: translate(-50%, -50%);
-    border-radius: 50%; cursor: pointer; z-index: 4;
-    border: 1px solid rgba(232,181,77,.35);
-    box-shadow: 0 0 20px rgba(232,181,77,.15);
-    transition: all .4s;
-  }
+  .scene-veil { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at 50% 68%, transparent 32%, rgba(5,13,18,.75) 100%); }
+  .eye-spot { position: absolute; left: 50%; top: 68%; width: 26%; aspect-ratio: 1/1; transform: translate(-50%, -50%); border-radius: 50%; cursor: pointer; z-index: 4; border: 1px solid rgba(232,181,77,.35); box-shadow: 0 0 20px rgba(232,181,77,.15); transition: all .4s; }
   .eye-spot:hover { border-color: var(--gold); box-shadow: 0 0 30px rgba(232,181,77,.45); }
   .eye-spot.pulse { animation: eyePulse 2s ease-in-out infinite; }
   .eye-spot.hot { border-color: var(--green); box-shadow: 0 0 35px rgba(53,224,161,.55); }
   .eye-spot.cold { border-color: var(--red); box-shadow: 0 0 35px rgba(255,82,112,.55); }
   @keyframes eyePulse { 50% { box-shadow: 0 0 40px rgba(232,181,77,.65); } }
-
   .hs { position: absolute; z-index: 4; cursor: pointer; border-radius: 50%; transition: all .3s; }
   .hs:hover { background: rgba(232,181,77,.1); box-shadow: 0 0 20px rgba(232,181,77,.35); }
   .hs-head { left: 30%; top: 5%; width: 40%; height: 25%; }
   .hs-hand-l { left: 8%; top: 62%; width: 20%; height: 18%; }
   .hs-hand-r { left: 72%; top: 62%; width: 20%; height: 18%; }
-
-  .scene-hud {
-    position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
-    padding: 8px 10px; pointer-events: none;
-    display: flex; justify-content: space-between; align-items: flex-end;
-  }
-  .eye-status {
-    font-family: var(--mono); font-size: 8px; letter-spacing: 1.5px;
-    text-transform: uppercase; font-weight: 700;
-    padding: 4px 10px; border-radius: 10px;
-    background: rgba(4,14,19,.8); border: 1px solid var(--line);
-    color: var(--gold);
-  }
+  .scene-hud { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 8px 10px; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-end; }
+  .eye-status { font-family: var(--mono); font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: rgba(4,14,19,.8); border: 1px solid var(--line); color: var(--gold); }
   .scan-hint { font-family: var(--mono); font-size: 7px; color: var(--dim); letter-spacing: 1px; opacity: .8; }
 
   .hero { padding: 8px 14px 6px; text-align: center; font-family: var(--mono); flex: none; }
@@ -106,29 +54,13 @@
   .hero .big.wait { color: var(--dim); }
   .hero .sub { font-size: 9px; color: var(--dim); margin-top: 3px; }
 
-  .chamber {
-    flex: 1; overflow-y: auto; overflow-x: hidden;
-    display: flex; flex-direction: column; gap: 8px;
-    padding: 0 8px 6px; scrollbar-width: none;
-  }
+  .chamber { flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 8px; padding: 0 8px 6px; scrollbar-width: none; }
   .chamber::-webkit-scrollbar { display: none; }
-  .ptitle {
-    display: flex; align-items: center; gap: 8px;
-    font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
-    color: var(--gold); font-weight: 800; padding: 6px 2px 0;
-  }
+  .ptitle { display: flex; align-items: center; gap: 8px; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 800; padding: 6px 2px 0; }
   .ptitle::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
-  .panel {
-    background: linear-gradient(170deg, var(--panel), rgba(4,10,14,.98));
-    border: 1px solid rgba(120,180,190,.12);
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.7);
-  }
+  .panel { background: linear-gradient(170deg, var(--panel), rgba(4,10,14,.98)); border: 1px solid rgba(120,180,190,.12); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.7); }
 
-  .sig-row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 9px 11px; border-bottom: 1px solid rgba(255,255,255,.05);
-  }
+  .sig-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 11px; border-bottom: 1px solid rgba(255,255,255,.05); }
   .sig-row:last-child { border-bottom: none; }
   .sig-t { font-family: var(--mono); font-weight: 800; font-size: 13px; }
   .sig-n { font-size: 9px; color: var(--dim); }
@@ -136,10 +68,7 @@
   .sig-mom { font-family: var(--mono); font-size: 9px; font-weight: 700; }
   .sig-mom.up { color: var(--green); }
   .sig-mom.dn { color: var(--red); }
-  .sig-btn {
-    font-family: var(--mono); font-size: 8px; font-weight: 800; letter-spacing: 1px;
-    padding: 6px 9px; border-radius: 8px; cursor: pointer; text-transform: uppercase;
-  }
+  .sig-btn { font-family: var(--mono); font-size: 8px; font-weight: 800; letter-spacing: 1px; padding: 6px 9px; border-radius: 8px; cursor: pointer; text-transform: uppercase; }
   .sig-btn.buy { background: rgba(53,224,161,.12); color: var(--green); border: 1px solid rgba(53,224,161,.45); }
   .sig-btn.sell { background: rgba(255,82,112,.12); color: var(--red); border: 1px solid rgba(255,82,112,.45); }
 
@@ -170,42 +99,17 @@
   .dial label { display: block; font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
   .dial input { width: 100%; background: rgba(0,0,0,.7); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--gold-hi); font-family: var(--mono); font-size: 14px; outline: none; }
 
-  .tabbar {
-    display: flex; gap: 4px; background: var(--panel);
-    border: 1px solid rgba(120,180,190,.12);
-    border-radius: 14px; padding: 4px; flex: none;
-    margin: 6px 8px 4px;
-  }
-  .tab {
-    flex: 1; padding: 9px 0; background: transparent; border: none;
-    color: var(--dim); font-size: 8px; font-weight: 800; letter-spacing: 1px;
-    text-transform: uppercase; cursor: pointer; border-radius: 10px;
-    transition: all .25s; position: relative;
-  }
+  .tabbar { display: flex; gap: 4px; background: var(--panel); border: 1px solid rgba(120,180,190,.12); border-radius: 14px; padding: 4px; flex: none; margin: 6px 8px 4px; }
+  .tab { flex: 1; padding: 9px 0; background: transparent; border: none; color: var(--dim); font-size: 8px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 10px; transition: all .25s; position: relative; }
   .tab.active { color: #04121a; background: var(--gold); }
-  .tab .badge {
-    position: absolute; top: 1px; right: 6px; min-width: 12px; height: 12px;
-    line-height: 12px; background: var(--red); color: #fff; font-size: 7px;
-    font-weight: 800; border-radius: 6px; padding: 0 2px;
-  }
+  .tab .badge { position: absolute; top: 1px; right: 6px; min-width: 12px; height: 12px; line-height: 12px; background: var(--red); color: #fff; font-size: 7px; font-weight: 800; border-radius: 6px; padding: 0 2px; }
   .tab .badge.hidden { display: none; }
   .foot { font-size: 7px; color: #3d5560; text-align: center; padding: 3px 0 4px; font-family: var(--mono); letter-spacing: .5px; flex: none; }
-  .btn {
-    border: none; border-radius: 10px; padding: 9px 12px;
-    font-size: 9px; font-weight: 700; cursor: pointer;
-    color: #04121a; background: var(--gold); font-family: var(--mono);
-  }
+  .btn { border: none; border-radius: 10px; padding: 9px 12px; font-size: 9px; font-weight: 700; cursor: pointer; color: #04121a; background: var(--gold); font-family: var(--mono); }
   .btn.ghost { background: rgba(255,255,255,.05); color: var(--text); border: 1px solid rgba(120,180,190,.12); }
   .hidden { display: none !important; }
   .empty { text-align: center; padding: 20px 12px; color: var(--dim); font-size: 11px; line-height: 1.8; }
-  .toast {
-    position: fixed; bottom: 78px; left: 50%;
-    transform: translateX(-50%) translateY(14px);
-    background: rgba(9,22,30,.96); border: 1px solid var(--gold);
-    color: var(--gold); padding: 7px 12px; border-radius: 10px;
-    font-family: var(--mono); font-size: 9px; z-index: 80;
-    opacity: 0; transition: all .35s; pointer-events: none;
-  }
+  .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(14px); background: rgba(9,22,30,.96); border: 1px solid var(--gold); color: var(--gold); padding: 7px 12px; border-radius: 10px; font-family: var(--mono); font-size: 9px; z-index: 80; opacity: 0; transition: all .35s; pointer-events: none; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
@@ -214,7 +118,7 @@
 <div class="crown">
   <div>
     <div class="brand">ОРАКУЛ</div>
-    <div class="brand small">Пришелец · MOEX · 25.1</div>
+    <div class="brand small">Пришелец · MOEX · 26.1</div>
   </div>
   <div style="display:flex;gap:6px;align-items:center">
     <div class="pill" id="phase">…</div>
@@ -282,12 +186,7 @@
 <script>
 "use strict";
 
-const CFG = {
-  tickMs: 1500,
-  fee: 0.0005,
-  interval: 10
-};
-
+const CFG = { tickMs: 1500, fee: 0.0005, interval: 10, holdMax: 5 };
 const TICKERS = [
   ["SBER","Сбербанк"],["GAZP","Газпром"],["LKOH","Лукойл"],["GMKN","Норникель"],
   ["TATN","Татнефть"],["ROSN","Роснефть"],["MTSS","МТС"],["CHMF","Северсталь"],
@@ -295,77 +194,38 @@ const TICKERS = [
   ["OZON","Озон"],["AFLT","Аэрофлот"],["PHOR","Фосагро"],["HYDR","РусГидро"],
   ["MOEX","Мосбиржа"],["VTBR","ВТБ"]
 ].map(p => ({t: p[0], name: p[1]}));
+const KEY = "oracle_alien_v26";
 
-const KEY = "oracle_alien_v251";
-
-function freshStore() {
-  return { capital: 100000, riskPct: 2, auto: true, positions: [], closed: [], wins: 0, losses: 0, journal: [], lastScan: null };
-}
+function freshStore() { return { capital: 100000, riskPct: 2, auto: true, positions: [], closed: [], wins: 0, losses: 0, journal: [], lastCandle: null }; }
 let store = freshStore();
-try {
-  const s = JSON.parse(localStorage.getItem(KEY));
-  if (s && Array.isArray(s.positions)) store = Object.assign(freshStore(), s);
-} catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.positions)) store = Object.assign(freshStore(), s); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
 const M = {};
-TICKERS.forEach(x => {
-  M[x.t] = { t: x.t, name: x.name, price: 20 + Math.random() * 3000, candles: [], mom: 0 };
-});
+TICKERS.forEach(x => { M[x.t] = { t: x.t, name: x.name, price: 20 + Math.random() * 3000, candles: [], mom: 0 }; });
 function seedCandles(t) {
   const m = M[t]; let p = m.price;
-  for (let i = 0; i < 26; i++) {
-    const o = p; const step = p * (Math.random() - .5) * .012; p = o + step;
-    m.candles.push({ o, h: Math.max(o, p) * (1 + Math.random() * .004), l: Math.min(o, p) * (1 - Math.random() * .004), c: p });
-  }
+  for (let i = 0; i < 26; i++) { const o = p; const step = p * (Math.random() - .5) * .012; p = o + step; m.candles.push({ o, h: Math.max(o, p) * (1 + Math.random() * .004), l: Math.min(o, p) * (1 - Math.random() * .004), c: p }); }
   m.price = p;
 }
 TICKERS.forEach(x => seedCandles(x.t));
 
 const SND = {
   ctx: null, unlocked: false,
-  unlock() {
-    if (this.unlocked) return;
-    try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.ctx.resume(); this.unlocked = true; } catch (e) {}
-  },
-  tone(f, d, v) {
-    try {
-      if (!this.unlocked) return;
-      const c = this.ctx, o = c.createOscillator(), g = c.createGain();
-      o.type = "sine"; o.frequency.value = f;
-      g.gain.setValueAtTime(v || .04, c.currentTime);
-      g.gain.exponentialRampToValueAtTime(.001, c.currentTime + d);
-      o.connect(g); g.connect(c.destination);
-      o.start(); o.stop(c.currentTime + d);
-    } catch (e) {}
-  },
+  unlock() { if (this.unlocked) return; try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.ctx.resume(); this.unlocked = true; } catch (e) {} },
+  tone(f, d, v) { try { if (!this.unlocked) return; const c = this.ctx, o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(v || .04, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + d); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d); } catch (e) {} },
   up() { this.tone(660, .25); this.tone(880, .3, .03); },
   down() { this.tone(220, .4); },
   ping() { this.tone(880, .1, .03); }
 };
 document.addEventListener("pointerdown", () => SND.unlock(), { once: true });
 
-function toast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg; t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2200);
-}
-function fmt(x, n) {
-  if (x == null || !isFinite(x)) return "—";
-  return Number(x).toLocaleString("ru-RU", { minimumFractionDigits: n === undefined ? 2 : n, maximumFractionDigits: n === undefined ? 2 : n });
-}
-function life(msg, kind) {
-  store.journal.unshift({ when: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" }), msg, kind: kind || "life" });
-  if (store.journal.length > 120) store.journal.pop();
-  save(); renderLog();
-}
-function renderLog() {
-  const el = document.getElementById("log-live");
-  el.innerHTML = store.journal.map(j => {
-    const col = j.kind === "err" ? "var(--red)" : j.kind === "ok" ? "var(--green)" : j.kind === "buy" ? "var(--gold)" : "var(--dim)";
-    return `<div style="color:${col};padding:2px 0;">[${j.when}] ${j.msg}</div>`;
-  }).join("");
-}
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); }
+function fmt(x, n) { if (x == null || !isFinite(x)) return "—"; return Number(x).toLocaleString("ru-RU", { minimumFractionDigits: n === undefined ? 2 : n, maximumFractionDigits: n === undefined ? 2 : n }); }
+function life(msg, kind) { store.journal.unshift({ when: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" }), msg, kind: kind || "life" }); if (store.journal.length > 150) store.journal.pop(); save(); renderLog(); }
+function renderLog() { const el = document.getElementById("log-live"); el.innerHTML = store.journal.map(j => { const col = j.kind === "err" ? "var(--red)" : j.kind === "ok" ? "var(--green)" : j.kind === "buy" ? "var(--gold)" : "var(--dim)"; return `<div style="color:${col};padding:2px 0;">[${j.when}] ${j.msg}</div>`; }).join(""); }
+function moscowStamp() { try { const dtf = new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Moscow", hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }); const p = {}; dtf.formatToParts(new Date()).forEach(x => { p[x.type] = x.value; }); let h = parseInt(p.hour, 10); if (h === 24) h = 0; return p.year + "-" + p.month + "-" + p.day + " " + String(h).padStart(2, "0") + ":" + p.minute; } catch (e) { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); } }
+function addMinutes(stamp, m) { const d = new Date(stamp.replace(" ", "T") + ":00"); d.setMinutes(d.getMinutes() + m); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
 
 function renderSignals() {
   const el = document.getElementById("sig-list");
@@ -381,15 +241,10 @@ function renderSignals() {
 function renderPositions() {
   const el = document.getElementById("pos-list");
   const badge = document.getElementById("pos-badge");
-  if (!store.positions.length) {
-    el.innerHTML = '<div class="panel empty">Нет открытых позиций</div>';
-    badge.classList.add("hidden"); return;
-  }
-  badge.classList.remove("hidden");
-  badge.textContent = store.positions.length;
+  if (!store.positions.length) { el.innerHTML = '<div class="panel empty">Нет открытых позиций</div>'; badge.classList.add("hidden"); return; }
+  badge.classList.remove("hidden"); badge.textContent = store.positions.length;
   el.innerHTML = store.positions.map((p, i) => {
-    const m = M[p.ticker];
-    const now = m ? m.price : p.priceNow;
+    const m = M[p.ticker]; const now = m ? m.price : p.priceNow;
     const pnl = (now - p.price) * p.qty;
     const pct = (pnl / (p.price * Math.abs(p.qty))) * 100;
     const dir = pct >= 0 ? "up" : "dn";
@@ -397,52 +252,118 @@ function renderPositions() {
   }).join("");
 }
 
-function buy(t) {
-  const m = M[t];
-  const size = (store.capital * (store.riskPct / 100)) / m.price;
+function buy(t, customPrice, customStamp) {
+  const m = M[t]; const price = customPrice || m.price;
+  const size = (store.capital * (store.riskPct / 100)) / price;
   if (size < 0.01) { toast("Недостаточно капитала"); return; }
-  store.positions.push({ ticker: t, name: m.name, price: m.price, priceNow: m.price, qty: size, ts: Date.now(), stop: m.price * (1 - 0.016), take: m.price * (1 + 0.032) });
-  store.capital -= (size * m.price) * (1 + CFG.fee);
-  life(`Купил ${t} по ${fmt(m.price)} ₽`, "buy");
+  store.positions.push({ ticker: t, name: m.name, price: price, priceNow: price, qty: size, ts: Date.now(), stop: price * (1 - 0.016), take: price * (1 + 0.032), candle: customStamp || moscowStamp() });
+  store.capital -= (size * price) * (1 + CFG.fee);
+  life(`Купил ${t} по ${fmt(price)} ₽${customStamp ? ' (свеча ' + customStamp + ')' : ''}`, "buy");
   save(); renderPositions(); renderSignals(); SND.up();
 }
-function sell(t) {
-  const m = M[t];
-  const size = (store.capital * (store.riskPct / 100)) / m.price;
+function sell(t, customPrice, customStamp) {
+  const m = M[t]; const price = customPrice || m.price;
+  const size = (store.capital * (store.riskPct / 100)) / price;
   if (size < 0.01) { toast("Недостаточно капитала"); return; }
-  store.positions.push({ ticker: t, name: m.name, price: m.price, priceNow: m.price, qty: -size, ts: Date.now(), stop: m.price * (1 + 0.016), take: m.price * (1 - 0.032) });
-  store.capital -= (size * m.price) * (1 + CFG.fee);
-  life(`Продал ${t} по ${fmt(m.price)} ₽`, "sell");
+  store.positions.push({ ticker: t, name: m.name, price: price, priceNow: price, qty: -size, ts: Date.now(), stop: price * (1 + 0.016), take: price * (1 - 0.032), candle: customStamp || moscowStamp() });
+  store.capital -= (size * price) * (1 + CFG.fee);
+  life(`Продал ${t} по ${fmt(price)} ₽${customStamp ? ' (свеча ' + customStamp + ')' : ''}`, "sell");
   save(); renderPositions(); renderSignals(); SND.down();
 }
-function closePos(i) {
-  const p = store.positions[i];
-  const m = M[p.ticker];
-  const now = m ? m.price : p.priceNow;
+function closePos(i, customPrice, customStamp, reason) {
+  const p = store.positions[i]; const m = M[p.ticker];
+  const now = customPrice || (m ? m.price : p.priceNow);
   const pnl = (now - p.price) * p.qty;
   store.capital += (p.qty * now) * (1 - CFG.fee);
   if (pnl >= 0) store.wins++; else store.losses++;
-  life(`Закрыл ${p.ticker}: ${fmt(pnl)} ₽`, pnl >= 0 ? "ok" : "err");
-  store.closed.unshift({ ...p, exit: now, pnl });
+  life(`Закрыл ${p.ticker}: ${fmt(pnl)} ₽${reason ? ' (' + reason + ')' : ''}`, pnl >= 0 ? "ok" : "err");
+  store.closed.unshift({ ...p, exit: now, pnl, reason: reason || "manual" });
   store.positions.splice(i, 1);
   save(); renderPositions(); renderSignals();
   if (pnl >= 0) SND.up(); else SND.down();
 }
 
+function candleFate(p, c) {
+  if (p.qty > 0) {
+    if (c.l <= p.stop) return { kind: "stop", price: p.stop };
+    if (c.h >= p.take) return { kind: "take", price: p.take };
+  } else {
+    if (c.h >= p.stop) return { kind: "stop", price: p.stop };
+    if (c.l <= p.take) return { kind: "take", price: p.take };
+  }
+  return null;
+}
+
 function managePositions() {
   for (let i = store.positions.length - 1; i >= 0; i--) {
-    const p = store.positions[i];
-    const m = M[p.ticker];
+    const p = store.positions[i]; const m = M[p.ticker];
     if (!m) continue;
     p.priceNow = m.price;
-    if (p.qty > 0) {
-      if (m.price <= p.stop) { closePos(i); continue; }
-      if (m.price >= p.take) { closePos(i); continue; }
-    } else {
-      if (m.price >= p.stop) { closePos(i); continue; }
-      if (m.price <= p.take) { closePos(i); continue; }
-    }
+    if (p.qty > 0) { if (m.price <= p.stop) { closePos(i, p.stop, null, "stop"); continue; } if (m.price >= p.take) { closePos(i, p.take, null, "take"); continue; } }
+    else { if (m.price >= p.stop) { closePos(i, p.stop, null, "stop"); continue; } if (m.price <= p.take) { closePos(i, p.take, null, "take"); continue; } }
   }
+}
+
+async function fetchCandles(t) {
+  const url = `https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/${t}/candles.json?iss.meta=off&interval=${CFG.interval}&limit=500`;
+  const resp = await fetch(url);
+  const raw = await resp.json();
+  if (!raw || !raw.candles || !raw.candles.data) return [];
+  const cols = raw.candles.columns;
+  const iO = cols.indexOf("open"), iC = cols.indexOf("close"), iH = cols.indexOf("high"), iL = cols.indexOf("low"), iD = cols.indexOf("begin");
+  const out = [];
+  raw.candles.data.forEach(row => {
+    const d = String(row[iD] || "").slice(0, 16);
+    const o = row[iO], c = row[iC], h = row[iH], l = row[iL];
+    if (!d || !(o > 0) || !(c > 0) || !(h > 0) || !(l > 0) || h < l) return;
+    out.push({ d, o, c, h, l });
+  });
+  return out;
+}
+
+async function processReconstruction() {
+  const nowStamp = moscowStamp();
+  const fromStamp = store.lastCandle;
+  if (!fromStamp) { store.lastCandle = nowStamp; save(); life("Первый запуск — запомнил время " + nowStamp, "ok"); return 0; }
+  const fromDate = new Date(fromStamp.replace(" ", "T") + ":00").getTime();
+  const nowDate = new Date(nowStamp.replace(" ", "T") + ":00").getTime();
+  if (nowDate - fromDate < CFG.interval * 60000) return 0;
+
+  toast("Доигрываю пропущенное время…");
+  let processed = 0;
+
+  for (const x of TICKERS) {
+    try {
+      const candles = await fetchCandles(x.t);
+      if (!candles.length) continue;
+      const missed = candles.filter(c => c.d > fromStamp && addMinutes(c.d, CFG.interval) <= nowStamp);
+      if (!missed.length) continue;
+      missed.sort((a, b) => a.d < b.d ? -1 : 1);
+
+      for (const c of missed) {
+        processed++;
+        for (let i = store.positions.length - 1; i >= 0; i--) {
+          const p = store.positions[i];
+          if (p.ticker !== x.t) continue;
+          const fate = candleFate(p, c);
+          if (fate) closePos(i, fate.price, c.d, fate.kind);
+        }
+        if (store.auto) {
+          const lastC = c.c; const prevC = missed[0].o;
+          const mom = (lastC - prevC) / prevC;
+          if (Math.abs(mom) > 0.005) {
+            const hasPos = store.positions.some(p => p.ticker === x.t);
+            if (!hasPos) { if (mom > 0) buy(x.t, lastC, c.d); else sell(x.t, lastC, c.d); }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  store.lastCandle = nowStamp;
+  save();
+  if (processed > 0) { life(`Реконструкция: обработано ${processed} пропущенных свечей`, "ok"); toast(`Доиграно ${processed} свечей`); }
+  return processed;
 }
 
 function marketTick() {
@@ -470,24 +391,11 @@ function marketTick() {
   if (Math.random() < 0.15) {
     eyeSpot.classList.add("pulse");
     eyeStatus.textContent = dir === "up" ? "вижу рост" : "вижу падение";
-    if (dir === "up") {
-      heroBig.textContent = "СИЛЬНЫЙ РОСТ"; heroBig.className = "big long";
-      heroSub.textContent = `Импульс по ${strongest.t}`;
-      phase.textContent = "LONG"; phase.className = "pill live";
-      eyeSpot.classList.remove("cold"); eyeSpot.classList.add("hot");
-    } else {
-      heroBig.textContent = "СИЛЬНОЕ ПАДЕНИЕ"; heroBig.className = "big short";
-      heroSub.textContent = `Давление по ${strongest.t}`;
-      phase.textContent = "SHORT"; phase.className = "pill short";
-      eyeSpot.classList.remove("hot"); eyeSpot.classList.add("cold");
-    }
+    if (dir === "up") { heroBig.textContent = "СИЛЬНЫЙ РОСТ"; heroBig.className = "big long"; heroSub.textContent = `Импульс по ${strongest.t}`; phase.textContent = "LONG"; phase.className = "pill live"; eyeSpot.classList.remove("cold"); eyeSpot.classList.add("hot"); }
+    else { heroBig.textContent = "СИЛЬНОЕ ПАДЕНИЕ"; heroBig.className = "big short"; heroSub.textContent = `Давление по ${strongest.t}`; phase.textContent = "SHORT"; phase.className = "pill short"; eyeSpot.classList.remove("hot"); eyeSpot.classList.add("cold"); }
     SND.ping();
   } else {
-    eyeStatus.textContent = "слежу за рынком";
-    heroBig.textContent = "Слежу за рынком"; heroBig.className = "big wait";
-    heroSub.textContent = "Ищу сильное движение.";
-    phase.textContent = "WATCH"; phase.className = "pill";
-    eyeSpot.classList.remove("hot", "cold");
+    eyeStatus.textContent = "слежу за рынком"; heroBig.textContent = "Слежу за рынком"; heroBig.className = "big wait"; heroSub.textContent = "Ищу сильное движение."; phase.textContent = "WATCH"; phase.className = "pill"; eyeSpot.classList.remove("hot", "cold");
   }
 
   if (store.auto && Math.abs(strongest.mom) > 0.005) {
@@ -495,41 +403,17 @@ function marketTick() {
     if (!hasPos) { if (strongest.mom > 0) buy(strongest.t); else sell(strongest.t); }
   }
 
-  renderSignals();
-  renderPositions();
+  renderSignals(); renderPositions();
   setTimeout(marketTick, CFG.tickMs);
 }
 
 async function scanMOEX() {
   toast("Сканирую MOEX…");
   document.getElementById("scene").classList.add("scanning");
-  try {
-    const ids = TICKERS.map(x => x.t).join(",");
-    const url = `https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=marketdata&securities=${ids}`;
-    const resp = await fetch(url);
-    const raw = await resp.json();
-    if (raw && raw.marketdata && raw.marketdata.columns) {
-      const cols = raw.marketdata.columns;
-      const iS = cols.indexOf("SECID"), iP = cols.indexOf("LASTTOPRICE"), iL = cols.indexOf("LAST"), iC = cols.indexOf("LASTCHANGEPRC");
-      raw.marketdata.data.forEach(r => {
-        const t = r[iS];
-        if (M[t]) {
-          const pr = (iP >= 0 && r[iP] != null) ? r[iP] : ((iL >= 0 && r[iL] != null) ? r[iL] : null);
-          if (pr > 0) M[t].price = pr;
-          if (iC >= 0 && r[iC] != null) M[t].mom = r[iC] / 100;
-        }
-      });
-      life("Скан MOEX: котировки обновлены", "ok");
-      toast("Котировки обновлены");
-    } else {
-      toast("Биржа молчит — работаю на симуляции");
-    }
-  } catch (e) {
-    toast("Сеть недоступна — симуляция");
-    life("Скан не удался: " + e.message, "err");
-  }
+  try { const processed = await processReconstruction(); if (processed === 0) toast("Всё актуально — пропущенного нет"); }
+  catch (e) { toast("Сеть недоступна — симуляция"); life("Скан не удался: " + e.message, "err"); }
   document.getElementById("scene").classList.remove("scanning");
-  renderSignals();
+  renderSignals(); renderPositions(); renderCourt();
 }
 
 document.querySelectorAll(".tab").forEach(btn => {
@@ -546,36 +430,13 @@ document.querySelectorAll(".tab").forEach(btn => {
 function renderCourt() {
   const el = document.getElementById("court-grid");
   const totalPnl = store.closed.reduce((a, r) => a + (r.pnl || 0), 0);
-  el.innerHTML = `
-    <div class="ctile"><div class="k">Сделок</div><div class="v">${store.closed.length}</div></div>
-    <div class="ctile"><div class="k">Winrate</div><div class="v ${store.wins >= store.losses ? 'green' : 'red'}">${store.closed.length ? Math.round(store.wins / store.closed.length * 100) : 0}%</div></div>
-    <div class="ctile"><div class="k">Сумма ₽</div><div class="v ${totalPnl >= 0 ? 'green' : 'red'}">${totalPnl >= 0 ? '+' : ''}${fmt(totalPnl, 0)}</div></div>
-    <div class="ctile"><div class="k">Капитал</div><div class="v">${fmt(store.capital, 0)}</div></div>
-  `;
+  el.innerHTML = `<div class="ctile"><div class="k">Сделок</div><div class="v">${store.closed.length}</div></div><div class="ctile"><div class="k">Winrate</div><div class="v ${store.wins >= store.losses ? 'green' : 'red'}">${store.closed.length ? Math.round(store.wins / store.closed.length * 100) : 0}%</div></div><div class="ctile"><div class="k">Сумма ₽</div><div class="v ${totalPnl >= 0 ? 'green' : 'red'}">${totalPnl >= 0 ? '+' : ''}${fmt(totalPnl, 0)}</div></div><div class="ctile"><div class="k">Капитал</div><div class="v">${fmt(store.capital, 0)}</div></div>`;
 }
 
-document.getElementById("btn-wipe").onclick = () => {
-  if (!confirm("Обнулить турнир? Счета вернутся к 100 000 ₽.")) return;
-  if (!confirm("Точно? Дороги назад не будет.")) return;
-  localStorage.removeItem(KEY);
-  location.reload();
-};
-document.getElementById("sw-auto").onclick = () => {
-  store.auto = !store.auto;
-  document.getElementById("sw-auto").classList.toggle("on", store.auto);
-  save();
-  toast(store.auto ? "Авто-торговля ВКЛ" : "Авто-торговля ВЫКЛ");
-};
-document.getElementById("cap").onchange = (e) => {
-  const v = parseFloat(e.target.value);
-  if (isNaN(v) || v <= 0) return;
-  store.capital = v; save(); toast("Капитал обновлён");
-};
-document.getElementById("risk").onchange = (e) => {
-  const v = parseFloat(e.target.value);
-  if (isNaN(v) || v <= 0 || v > 100) return;
-  store.riskPct = v; save(); toast("Риск обновлён");
-};
+document.getElementById("btn-wipe").onclick = () => { if (!confirm("Обнулить турнир? Счета вернутся к 100 000 ₽.")) return; if (!confirm("Точно? Дороги назад не будет.")) return; localStorage.removeItem(KEY); location.reload(); };
+document.getElementById("sw-auto").onclick = () => { store.auto = !store.auto; document.getElementById("sw-auto").classList.toggle("on", store.auto); save(); toast(store.auto ? "Авто-торговля ВКЛ" : "Авто-торговля ВЫКЛ"); };
+document.getElementById("cap").onchange = (e) => { const v = parseFloat(e.target.value); if (isNaN(v) || v <= 0) return; store.capital = v; save(); toast("Капитал обновлён"); };
+document.getElementById("risk").onchange = (e) => { const v = parseFloat(e.target.value); if (isNaN(v) || v <= 0 || v > 100) return; store.riskPct = v; save(); toast("Риск обновлён"); };
 
 document.getElementById("eye-spot").onclick = scanMOEX;
 document.getElementById("hs-head").onclick = () => document.querySelector('.tab[data-tab="court"]').click();
@@ -586,6 +447,10 @@ document.getElementById("btn-scan").onclick = scanMOEX;
 life("Оракул-Пришелец запущен · капитал " + fmt(store.capital, 0) + " ₽", "ok");
 renderSignals(); renderPositions(); renderLog(); renderCourt();
 setTimeout(marketTick, 800);
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) { processReconstruction().catch(() => {}); }
+});
 </script>
 </body>
 </html>
