@@ -337,8 +337,8 @@ body { display: flex; flex-direction: column; }
                 <div class="hs small" id="hs-ml2" style="left:12.5%; top:67.5%;"></div>
                 <div class="hs small" id="hs-mr1" style="left:86%; top:29%;"></div>
                 <div class="hs small" id="hs-mr2" style="left:87%; top:68%;"></div>
-                <div class="scene-rune" id="rune-awaken"><span class="lbl">ПРОБУДИТЬ ОРАКУЛА</span></div>
-                <div class="scene-hint">солнце — пульс (держать — Серебряная) · ангел — Золотая · орёл — Бронзовая · красная колонна — лонги · зелёная — шорты · шестигранник — Стол</div>
+                <div class="scene-rune" id="rune-awaken"><span class="lbl">ОБНОВИТЬ ВЗГЛЯД</span></div>
+                <div class="scene-hint">солнце — пульс (держать — Серебряная) · ангел — Золотая · орёл — Бронзовая · красная колонна — лонги · зелёная — шорты · шестигранник — Стол · руна — обновить взгляд</div>
             </div>
             <div id="scene-modal"><div class="scene-modal-card"><div id="scene-modal-body"></div><button class="scene-close" id="scene-close">СВЕРНУТЬ</button></div></div>
 
@@ -406,7 +406,7 @@ body { display: flex; flex-direction: column; }
             <div id="paths-container" style="display:flex; flex-direction:column; gap:14px;">
                 <div class="glass empty-hall">
                     <div class="mark">👁</div>
-                    Позиций нет.<br>Разбудите Оракула — глаза начнут торговать.
+                    Позиций нет.<br>Оракул проснётся сам — глаза начнут торговать.
                 </div>
             </div>
         </div>
@@ -470,9 +470,9 @@ body { display: flex; flex-direction: column; }
         <div id="eye-history" class="trade-history" style="padding:8px 4px 0;"></div>
     </div>
 </div>
+
 <script>
 "use strict";
-
 // ==========================================
 // ЯДРО: устав, память, счета глаз
 // ==========================================
@@ -813,7 +813,6 @@ function moscowNow(){
         return { wd: new Date(parts.year + "-" + parts.month + "-" + parts.day + "T12:00:00Z").getUTCDay(), min: h * 60 + parseInt(parts.minute, 10) };
     }catch(e){ return { wd: ref.getDay(), min: ref.getHours() * 60 + ref.getMinutes() }; }
 }
-
 function marketPhase(){
     var m = moscowNow();
     if(m.wd === 0 || m.wd === 6) return { phase: "closed", label: "БИРЖА СПИТ" };
@@ -883,6 +882,8 @@ var ORACLE_SOUND = {
 };
 // ==========================================
 // СЕТЬ MOEX: ЧЕТЫРЕ ЖИВЫЕ ДОРОГИ + ДИАГНОСТИКА
+// Мёртвая дорога после сбоя спит 10 минут и не долбится заново —
+// журнал не захлёбывается красными залпами (патч от «краснухи»).
 // ==========================================
 function moscowStamp(){
     try{
@@ -910,7 +911,6 @@ function fmtSpan(ms){
 }
 
 // ЧЕТЫРЕ ДОРОГИ К БИРЖЕ: 1 — прямо к MOEX, 2–4 — публичные посредники.
-// Мёртвый worker убран по итогам аудита: домен больше не существует.
 var ROAD_NAMES = ["прямая к MOEX", "allorigins", "corsproxy", "codetabs"];
 var ROADS = [
     function(url){ return url; },
@@ -935,6 +935,11 @@ function fetchJson(url, mode){
         x.send();
     });
 }
+
+var ROAD_STATE = {};               // имя дороги -> время последнего сбоя
+var ROAD_COOLDOWN = 10 * 60000;    // 10 минут не тревожим дорогу после сбоя
+var DIAG_LOCK = false;             // диагностика идёт — вторую не запускаем
+
 function fetchSmart(url){
     var errs = [];
     function attempt(k){
@@ -942,8 +947,14 @@ function fetchSmart(url){
             journal("биржа недосягаема со всех дорог: " + errs.join(" · "), "err");
             return Promise.reject(new Error("все дороги закрыты"));
         }
+        var nm = ROAD_NAMES[k - 1];
+        if(k > 1 && ROAD_STATE[nm] && (Date.now() - ROAD_STATE[nm]) < ROAD_COOLDOWN){
+            errs.push(nm + "—спит после сбоя");
+            return attempt(k + 1);
+        }
         return fetchJson(url, k).catch(function(e){
-            errs.push(ROAD_NAMES[k-1] + "—" + e.message);
+            ROAD_STATE[nm] = Date.now();
+            errs.push(nm + "—" + e.message);
             if(k === 1) journal("прямая дорога не прошла (" + e.message + "), иду через посредников", "warn");
             return attempt(k + 1);
         });
@@ -951,10 +962,16 @@ function fetchSmart(url){
     return attempt(1);
 }
 
-// ДИАГНОСТИКА: пробный запрос по каждой дороге, отчёт в летопись
+// ДИАГНОСТИКА: пробный запрос по каждой дороге, отчёт в летопись.
+// Заперта от повторов: пока идёт — кнопка гаснет и пишет «щупаю дороги…».
 var DIAG_TEST_URL = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBER.json?iss.meta=off&iss.only=marketdata";
 async function runRoadDiagnostics(){
+    if(DIAG_LOCK){ journal("диагностика уже идёт — дождитесь её окончания", "warn"); return; }
+    DIAG_LOCK = true;
+    var btn = $("btn-diag");
+    if(btn){ btn.disabled = true; btn.style.opacity = "0.5"; btn.textContent = "🧭 щупаю дороги…"; }
     journal("🧭 диагностика дорог к бирже запущена", "warn");
+    ROAD_STATE = {};
     var alive = 0;
     for(var k = 0; k < ROADS.length; k++){
         var t0 = Date.now(), ms, verdict;
@@ -963,13 +980,17 @@ async function runRoadDiagnostics(){
             ms = Date.now() - t0;
             verdict = "ЖИВА · " + ms + " мс";
             alive++;
+            ROAD_STATE[ROAD_NAMES[k]] = undefined;
         }catch(e){
             verdict = "не прошла · " + (e.message || "сбой");
+            ROAD_STATE[ROAD_NAMES[k]] = Date.now();
         }
         journal("дорога «" + ROAD_NAMES[k] + "»: " + verdict, verdict.indexOf("ЖИВА") === 0 ? "ok" : "err");
     }
     journal(alive ? "диагностика завершена: живых дорог " + alive + " из " + ROADS.length : "все дороги мертвы — проверьте интернет", alive ? "ok" : "err");
     if(alive) ORACLE_SOUND.up(); else ORACLE_SOUND.down();
+    DIAG_LOCK = false;
+    if(btn){ btn.disabled = false; btn.style.opacity = ""; btn.textContent = "🧭 Диагностика дорог к бирже"; }
     return alive;
 }
 
@@ -1274,7 +1295,8 @@ function log(msg, kind){
     div.textContent = "[" + now + "] " + msg;
     if(kind === "err") div.style.color = "var(--red)";
     else if(kind === "warn") div.style.color = "var(--gold)";
-    else div.style.color = "var(--green)";
+    else if(kind === "ok") div.style.color = "var(--green)";
+    else div.style.color = "var(--dim)";
     el.appendChild(div); el.scrollTop = el.scrollHeight;
 }
 function updatePhase(){
@@ -1533,7 +1555,7 @@ function renderTraces(){
     var badge = $("paths-badge");
     if(badge){ badge.textContent = all.length; badge.classList.toggle("hidden", all.length === 0); }
     if(!all.length){
-        container.innerHTML = '<div class="glass empty-hall"><div class="mark">👁</div>Позиций нет.<br>Разбудите Оракула — глаза начнут торговать.</div>';
+        container.innerHTML = '<div class="glass empty-hall"><div class="mark">👁</div>Позиций нет.<br>Оракул проснётся сам — глаза начнут торговать.</div>';
         return;
     }
     container.innerHTML = "";
@@ -1609,7 +1631,7 @@ function renderJournal(){
     var box = $("log-box"); if(!box) return;
     if(!store.journal.length){ box.innerHTML = '<div>Журнал пуст.</div>'; return; }
     box.innerHTML = store.journal.map(function(j){
-        return '<div style="color:' + (j.kind === "err" ? "var(--red)" : j.kind === "warn" ? "var(--gold)" : "var(--dim)") + '">[' + j.when + "] " + String(j.msg).replace(/</g, "&lt;") + '</div>';
+        return '<div style="color:' + (j.kind === "err" ? "var(--red)" : j.kind === "warn" ? "var(--gold)" : j.kind === "ok" ? "var(--green)" : "var(--dim)") + '">[' + j.when + "] " + String(j.msg).replace(/</g, "&lt;") + '</div>';
     }).join("");
     box.scrollTop = 0;
 }
@@ -1766,14 +1788,20 @@ function refreshAll(){
 async function startScan(){
     if(window._running) return;
     window._running = true;
-    var btn = $("btn-awaken"); if(!btn){ window._running = false; return; }
-    btn.disabled = true; btn.classList.add("awaken-loading");
-    var lbl = btn.querySelector(".lbl"); if(lbl) lbl.textContent = "ПРИЗЫВАЮ…";
+    var btn = $("btn-awaken");
+    if(btn){
+        btn.disabled = true; btn.classList.add("awaken-loading");
+        var lbl = btn.querySelector(".lbl"); if(lbl) lbl.textContent = "ПРИЗЫВАЮ…";
+    }
+    var runeLbl = null;
+    var rune = $("rune-awaken");
+    if(rune){ runeLbl = rune.querySelector(".lbl"); if(runeLbl) runeLbl.textContent = "СКАНИРУЮ…"; }
     var pc = $("paths-container");
-    if(pc) pc.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+    if(pc && window.__firstScanDone) pc.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
     try{
         ensureCapital();
         var res = await scanVisions(function(m){ return say(m); });
+        window.__firstScanDone = true;
         refreshAll();
         say(res.finalLine, "hot");
         if(res.newOpens > 0){
@@ -1787,8 +1815,11 @@ async function startScan(){
         refreshAll();
     }finally{
         window._running = false;
-        btn.disabled = false; btn.classList.remove("awaken-loading");
-        if(lbl) lbl.textContent = "ПРОБУДИТЬ ОРАКУЛА";
+        if(btn){
+            btn.disabled = false; btn.classList.remove("awaken-loading");
+            var lbl2 = btn.querySelector(".lbl"); if(lbl2) lbl2.textContent = "ПРОБУДИТЬ ОРАКУЛА";
+        }
+        if(runeLbl) runeLbl.textContent = "ОБНОВИТЬ ВЗГЛЯД";
     }
 }
 
@@ -1967,7 +1998,7 @@ function scenePulsePanel(){
         '<div class="court-tile"><div class="k">Толпа</div><div class="v" style="font-size:12px">' + pulse.crowd.label + '</div></div>' +
         '<div class="court-tile"><div class="k">Часы тела</div><div class="v" style="font-size:12px">' + pulse.bodyClock.label + '</div></div>';
     } else {
-        tiles += '<div class="court-tile" style="grid-column:1/-1"><div class="k">Пульс</div><div class="v" style="font-size:12px">ещё не замерен — пробудите Оракула</div></div>';
+        tiles += '<div class="court-tile" style="grid-column:1/-1"><div class="k">Пульс</div><div class="v" style="font-size:12px">ещё не замерен — Оракул проснётся сам</div></div>';
     }
     tiles += '<div class="court-tile"><div class="k">Лонги</div><div class="v green">' + scenePosCount(1) + '</div></div>' +
              '<div class="court-tile"><div class="k">Шорты</div><div class="v red">' + scenePosCount(-1) + '</div></div>';
@@ -2072,11 +2103,13 @@ document.addEventListener("DOMContentLoaded", function(){
     refreshAll();
 
     journal("Оракул пробуждён · " + marketPhase().label.toLowerCase() + " · счёт каждого глаза: " + fmt(store.eyes.gold.cash, 0) + " ₽");
-    say("Сферы готовы. Нажми — и глаза покажут, где скрыта ловушка.", "hot");
+    say("Сферы готовы. Оракул просыпается сам — глаза уже смотрят на биржу.", "hot");
 
-    silentCatchUp();
+    // АВТОПРОБУЖДЕНИЕ: Оракул сканирует сам при открытии страницы
+    setTimeout(function(){ startScan(); }, 600);
     startLiveUpdates();
 
+    // автодиагностика при первом входе за сутки — чтобы слепота не застала врасплох
     try{
         var lastDiag = localStorage.getItem("oracle22_lastDiag");
         if(lastDiag !== today()){
