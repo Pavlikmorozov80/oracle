@@ -3,114 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ОРАКУЛ · ПРИШЕЛЕЦ 27.2</title>
+<title>ОРАКУЛ · ПРИШЕЛЕЦ 32.0</title>
 <style>
-  :root {
-    --bg: #050d12; --panel: rgba(8, 18, 24, .96);
-    --line: rgba(232, 181, 77, .22); --gold: #e8b54d; --gold-hi: #ffdf9e;
-    --green: #35e0a1; --red: #ff5270; --text: #e9f2f1;
-    --dim: #7d959b; --faint: #4a5f66;
-    --mono: 'SF Mono', 'Cascadia Code', Consolas, monospace;
-    --safe-b: env(safe-area-inset-bottom, 0px);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; overflow: hidden; }
-  body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; padding-bottom: var(--safe-b); height: 100dvh; }
-  .crown { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; flex: none; border-bottom: 1px solid rgba(232,181,77,.1); }
-  .brand { font-size: 16px; font-weight: 900; letter-spacing: 4px; color: var(--gold-hi); text-shadow: 0 0 14px rgba(232,181,77,.45); }
-  .brand small { display: block; font-size: 7px; letter-spacing: 2px; color: var(--faint); font-weight: 700; margin-top: 2px; text-transform: uppercase; }
-  .pill { font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .5px; padding: 4px 8px; border-radius: 10px; background: rgba(4,14,19,.85); border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
-  .pill.open { color: var(--green); border-color: rgba(53,224,161,.45); }
-  .pill.evening { color: var(--gold); border-color: var(--line); }
-  .pill.closed { color: var(--red); border-color: rgba(255,82,112,.4); }
+:root{
+  --bg:#050d12; --panel:rgba(8,18,24,.96); --line:rgba(232,181,77,.22);
+  --gold:#e8b54d; --gold-hi:#ffdf9e; --green:#35e0a1; --red:#ff5270;
+  --text:#e9f2f1; --dim:#7d959b; --faint:#4a5f66;
+  --mono:'SF Mono','Cascadia Code',Consolas,monospace;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;padding-bottom:var(--safe-b);height:100dvh}
 
-  .scene { position: relative; flex: none; margin: 6px 8px 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(232,181,77,.18); height: clamp(180px, 42vh, 380px); background: #061218; }
-  .scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; opacity: .95; z-index: 1; transition: filter .8s; }
-  .scene.scanning .scene-img { filter: brightness(.5) saturate(.6); }
-  .scene-veil { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at 50% 68%, transparent 32%, rgba(5,13,18,.75) 100%); }
-  .eye-spot { position: absolute; left: 50%; top: 68%; width: 26%; aspect-ratio: 1/1; transform: translate(-50%, -50%); border-radius: 50%; cursor: pointer; z-index: 4; border: 1px solid rgba(232,181,77,.35); box-shadow: 0 0 20px rgba(232,181,77,.15); transition: all .4s; }
-  .eye-spot.pulse { animation: eyePulse 2s ease-in-out infinite; }
-  .eye-spot.hot { border-color: var(--green); box-shadow: 0 0 35px rgba(53,224,161,.55); }
-  .eye-spot.cold { border-color: var(--red); box-shadow: 0 0 35px rgba(255,82,112,.55); }
-  @keyframes eyePulse { 50% { box-shadow: 0 0 40px rgba(232,181,77,.65); } }
-  .hs { position: absolute; z-index: 4; cursor: pointer; border-radius: 50%; transition: all .3s; }
-  .hs:hover { background: rgba(232,181,77,.1); box-shadow: 0 0 20px rgba(232,181,77,.35); }
-  .hs-head { left: 30%; top: 5%; width: 40%; height: 25%; }
-  .hs-hand-l { left: 8%; top: 62%; width: 20%; height: 18%; }
-  .hs-hand-r { left: 72%; top: 62%; width: 20%; height: 18%; }
-  .scene-hud { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 8px 10px; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-end; }
-  .eye-status { font-family: var(--mono); font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: rgba(4,14,19,.8); border: 1px solid var(--line); color: var(--gold); }
-  .scan-hint { font-family: var(--mono); font-size: 7px; color: var(--dim); letter-spacing: 1px; opacity: .8; }
+.crown{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;flex:none;border-bottom:1px solid rgba(232,181,77,.1)}
+.brand{font-size:16px;font-weight:900;letter-spacing:4px;color:var(--gold-hi);text-shadow:0 0 14px rgba(232,181,77,.45)}
+.brand small{display:block;font-size:7px;letter-spacing:2px;color:var(--faint);font-weight:700;margin-top:2px;text-transform:uppercase}
+.pill{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.5px;padding:4px 8px;border-radius:10px;background:rgba(4,14,19,.85);border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.pill.open{color:var(--green);border-color:rgba(53,224,161,.45)}
+.pill.evening{color:var(--gold);border-color:var(--line)}
+.pill.closed{color:var(--red);border-color:rgba(255,82,112,.4)}
 
-  .hero { padding: 6px 14px 4px; text-align: center; font-family: var(--mono); flex: none; }
-  .hero .big { font-size: 14px; font-weight: 800; transition: color .4s; }
-  .hero .big.long { color: var(--green); text-shadow: 0 0 12px rgba(53,224,161,.4); }
-  .hero .big.short { color: var(--red); text-shadow: 0 0 12px rgba(255,82,112,.4); }
-  .hero .big.wait { color: var(--dim); }
-  .hero .sub { font-size: 9px; color: var(--dim); margin-top: 3px; }
+.scene{position:relative;flex:none;margin:6px 8px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(232,181,77,.18);height:clamp(180px,42vh,380px);background:#061218}
+.scene-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:.95;z-index:1;transition:filter .8s}
+.scene.scanning .scene-img{filter:brightness(.5) saturate(.6)}
+.scene-veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 68%,transparent 32%,rgba(5,13,18,.75) 100%)}
+.eye-spot{position:absolute;left:50%;top:68%;width:26%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer;z-index:4;border:1px solid rgba(232,181,77,.35);box-shadow:0 0 20px rgba(232,181,77,.15);transition:all .4s}
+.eye-spot.pulse{animation:eyePulse 2s ease-in-out infinite}
+.eye-spot.hot{border-color:var(--green);box-shadow:0 0 35px rgba(53,224,161,.55)}
+.eye-spot.cold{border-color:var(--red);box-shadow:0 0 35px rgba(255,82,112,.55)}
+@keyframes eyePulse{50%{box-shadow:0 0 40px rgba(232,181,77,.65)}}
+.hs{position:absolute;z-index:4;cursor:pointer;border-radius:50%;transition:all .3s}
+.hs:hover{background:rgba(232,181,77,.1);box-shadow:0 0 20px rgba(232,181,77,.35)}
+.hs-head{left:30%;top:5%;width:40%;height:25%}
+.hs-hand-l{left:8%;top:62%;width:20%;height:18%}
+.hs-hand-r{left:72%;top:62%;width:20%;height:18%}
+.scene-hud{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:8px 10px;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end}
+.eye-status{font-family:var(--mono);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:10px;background:rgba(4,14,19,.8);border:1px solid var(--line);color:var(--gold)}
+.scan-hint{font-family:var(--mono);font-size:7px;color:var(--dim);letter-spacing:1px;opacity:.8}
 
-  .chamber { flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 8px; padding: 0 8px 6px; scrollbar-width: none; }
-  .chamber::-webkit-scrollbar { display: none; }
-  .ptitle { display: flex; align-items: center; gap: 8px; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 800; padding: 6px 2px 0; }
-  .ptitle::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
-  .panel { background: linear-gradient(170deg, var(--panel), rgba(4,10,14,.98)); border: 1px solid rgba(120,180,190,.12); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.7); }
+.hero{padding:6px 14px 4px;text-align:center;font-family:var(--mono);flex:none}
+.hero .big{font-size:14px;font-weight:800;transition:color .4s}
+.hero .big.long{color:var(--green);text-shadow:0 0 12px rgba(53,224,161,.4)}
+.hero .big.short{color:var(--red);text-shadow:0 0 12px rgba(255,82,112,.4)}
+.hero .big.wait{color:var(--dim)}
+.hero .sub{font-size:9px;color:var(--dim);margin-top:3px}
 
-  .sig-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.05); }
-  .sig-row:last-child { border-bottom: none; }
-  .sig-t { font-family: var(--mono); font-weight: 800; font-size: 12px; }
-  .sig-n { font-size: 8px; color: var(--dim); }
-  .sig-p { font-family: var(--mono); color: var(--gold); font-weight: 700; font-size: 12px; }
-  .sig-mom { font-family: var(--mono); font-size: 8px; font-weight: 700; }
-  .sig-mom.up { color: var(--green); } .sig-mom.dn { color: var(--red); }
-  .sig-btn { font-family: var(--mono); font-size: 8px; font-weight: 800; letter-spacing: 1px; padding: 5px 8px; border-radius: 8px; cursor: pointer; text-transform: uppercase; }
-  .sig-btn.buy { background: rgba(53,224,161,.12); color: var(--green); border: 1px solid rgba(53,224,161,.45); }
-  .sig-btn.sell { background: rgba(255,82,112,.12); color: var(--red); border: 1px solid rgba(255,82,112,.45); }
+.chamber{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:8px;padding:0 8px 6px;scrollbar-width:none}
+.chamber::-webkit-scrollbar{display:none}
+.ptitle{display:flex;align-items:center;gap:8px;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:800;padding:6px 2px 0}
+.ptitle::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.panel{background:linear-gradient(170deg,var(--panel),rgba(4,10,14,.98));border:1px solid rgba(120,180,190,.12);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.7)}
 
-  .pos { padding: 10px 12px; border-radius: 12px; background: linear-gradient(170deg, var(--panel), rgba(4,10,14,.98)); border: 1px solid rgba(120,180,190,.12); border-left: 4px solid var(--gold); }
-  .pos.gold { border-left-color: var(--gold); } .pos.silver { border-left-color: #cfd8dc; } .pos.bronze { border-left-color: #cd7f32; }
-  .pos .ph { display: flex; justify-content: space-between; align-items: flex-start; }
-  .pos .pt { font-family: var(--mono); font-weight: 800; font-size: 13px; }
-  .pos .who { font-size: 8px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; }
-  .pos .pnl { font-family: var(--mono); font-size: 14px; font-weight: 800; margin: 4px 0; }
-  .pos .pnl.up { color: var(--green); } .pos .pnl.dn { color: var(--red); }
-  .pos .pmeta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 8px; color: var(--dim); }
-  .pos .btn { width: 100%; margin-top: 8px; }
+.pf-summary{padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.pf-total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:14px;font-weight:800}
+.pf-total .lbl{font-size:9px;color:var(--dim);letter-spacing:1px;font-weight:600}
+.pf-total .val{color:var(--gold)}
+.pf-total .val.pos{color:var(--green)}
+.pf-total .val.neg{color:var(--red)}
+.pf-eyes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px}
+.pf-eye{text-align:center;font-family:var(--mono);font-size:9px;padding:6px 2px;border-radius:8px;background:rgba(0,0,0,.4);border:1px solid var(--line)}
+.pf-eye .nm{font-size:7px;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:2px}
+.pf-eye .nm.gold{color:var(--gold)} .pf-eye .nm.silver{color:#cfd8dc} .pf-eye .nm.bronze{color:#cd7f32}
+.pf-eye .eq{font-weight:700;color:var(--text)}
 
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
-  .ctile { background: rgba(0,0,0,.4); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
-  .ctile .k { font-size: 7px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
-  .ctile .v { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--gold); margin-top: 2px; }
-  .ctile .v.green { color: var(--green); } .ctile .v.red { color: var(--red); }
+.sig-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.05)}
+.sig-row:last-child{border-bottom:none}
+.sig-t{font-family:var(--mono);font-weight:800;font-size:12px}
+.sig-n{font-size:8px;color:var(--dim)}
+.sig-p{font-family:var(--mono);color:var(--gold);font-weight:700;font-size:12px}
+.sig-mom{font-family:var(--mono);font-size:8px;font-weight:700}
+.sig-mom.up{color:var(--green)} .sig-mom.dn{color:var(--red)}
+.sig-btn{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1px;padding:5px 8px;border-radius:8px;cursor:pointer;text-transform:uppercase}
+.sig-btn.buy{background:rgba(53,224,161,.12);color:var(--green);border:1px solid rgba(53,224,161,.45)}
+.sig-btn.sell{background:rgba(255,82,112,.12);color:var(--red);border:1px solid rgba(255,82,112,.45)}
 
-  .eye-card { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 10px; }
-  .eye-card:last-child { border-bottom: none; }
-  .eye-card .nm { font-weight: 800; }
-  .eye-card .nm.gold { color: var(--gold); } .eye-card .nm.silver { color: #cfd8dc; } .eye-card .nm.bronze { color: #cd7f32; }
-  .eye-card .eq { font-weight: 700; }
-  .eye-card .eq.pos { color: var(--green); } .eye-card .eq.neg { color: var(--red); }
+.pos{padding:10px 12px;border-radius:12px;background:linear-gradient(170deg,var(--panel),rgba(4,10,14,.98));border:1px solid rgba(120,180,190,.12);border-left:4px solid var(--gold)}
+.pos.gold{border-left-color:var(--gold)} .pos.silver{border-left-color:#cfd8dc} .pos.bronze{border-left-color:#cd7f32}
+.pos .ph{display:flex;justify-content:space-between;align-items:flex-start}
+.pos .pt{font-family:var(--mono);font-weight:800;font-size:13px}
+.pos .who{font-size:8px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+.pos .pnl{font-family:var(--mono);font-size:14px;font-weight:800;margin:4px 0}
+.pos .pnl.up{color:var(--green)} .pos .pnl.dn{color:var(--red)}
+.pos .pmeta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;color:var(--dim)}
+.pos .btn-row{display:flex;gap:6px;margin-top:8px}
+.pos .btn-row .btn{flex:1}
 
-  .switch { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
-  .switch .lbl { font-size: 11px; font-weight: 600; }
-  .sw { width: 40px; height: 22px; border-radius: 12px; background: rgba(255,255,255,.1); position: relative; cursor: pointer; transition: background .3s; }
-  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--dim); transition: all .3s; }
-  .sw.on { background: rgba(53,224,161,.35); }
-  .sw.on::after { left: 21px; background: var(--green); box-shadow: 0 0 10px var(--green); }
-  .dial { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
-  .dial label { display: block; font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
-  .dial input { width: 100%; background: rgba(0,0,0,.7); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--gold-hi); font-family: var(--mono); font-size: 14px; outline: none; }
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.ctile{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:10px;padding:8px}
+.ctile .k{font-size:7px;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}
+.ctile .v{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--gold);margin-top:2px}
+.ctile .v.green{color:var(--green)} .ctile .v.red{color:var(--red)}
 
-  .tabbar { display: flex; gap: 4px; background: var(--panel); border: 1px solid rgba(120,180,190,.12); border-radius: 14px; padding: 4px; flex: none; margin: 6px 8px 4px; }
-  .tab { flex: 1; padding: 9px 0; background: transparent; border: none; color: var(--dim); font-size: 8px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 10px; transition: all .25s; position: relative; }
-  .tab.active { color: #04121a; background: var(--gold); }
-  .tab .badge { position: absolute; top: 1px; right: 6px; min-width: 12px; height: 12px; line-height: 12px; background: var(--red); color: #fff; font-size: 7px; font-weight: 800; border-radius: 6px; padding: 0 2px; }
-  .tab .badge.hidden { display: none; }
-  .foot { font-size: 7px; color: #3d5560; text-align: center; padding: 3px 0 4px; font-family: var(--mono); letter-spacing: .5px; flex: none; }
-  .btn { border: none; border-radius: 10px; padding: 9px 12px; font-size: 9px; font-weight: 700; cursor: pointer; color: #04121a; background: var(--gold); font-family: var(--mono); }
-  .btn.ghost { background: rgba(255,255,255,.05); color: var(--text); border: 1px solid rgba(120,180,190,.12); }
-  .hidden { display: none !important; }
-  .empty { text-align: center; padding: 18px 12px; color: var(--dim); font-size: 10px; line-height: 1.7; }
-  .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(14px); background: rgba(9,22,30,.96); border: 1px solid var(--gold); color: var(--gold); padding: 7px 12px; border-radius: 10px; font-family: var(--mono); font-size: 9px; z-index: 80; opacity: 0; transition: all .35s; pointer-events: none; }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.eye-card{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;cursor:pointer}
+.eye-card:last-child{border-bottom:none}
+.eye-card:hover{background:rgba(255,255,255,.03)}
+.eye-card .nm{font-weight:800}
+.eye-card .nm.gold{color:var(--gold)} .eye-card .nm.silver{color:#cfd8dc} .eye-card .nm.bronze{color:#cd7f32}
+.eye-card .eq{font-weight:700}
+.eye-card .eq.pos{color:var(--green)} .eye-card .eq.neg{color:var(--red)}
+.eye-card .pf{font-size:8px;color:var(--dim);margin-left:6px}
+
+.switch{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.switch .lbl{font-size:11px;font-weight:600}
+.sw{width:40px;height:22px;border-radius:12px;background:rgba(255,255,255,.1);position:relative;cursor:pointer;transition:background .3s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--dim);transition:all .3s}
+.sw.on{background:rgba(53,224,161,.35)}
+.sw.on::after{left:21px;background:var(--green);box-shadow:0 0 10px var(--green)}
+.dial{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.dial label{display:block;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.dial input{width:100%;background:rgba(0,0,0,.7);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--gold-hi);font-family:var(--mono);font-size:14px;outline:none}
+
+.tabbar{display:flex;gap:4px;background:var(--panel);border:1px solid rgba(120,180,190,.12);border-radius:14px;padding:4px;flex:none;margin:6px 8px 4px}
+.tab{flex:1;padding:9px 0;background:transparent;border:none;color:var(--dim);font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:10px;transition:all .25s;position:relative}
+.tab.active{color:#04121a;background:var(--gold)}
+.tab .badge{position:absolute;top:1px;right:6px;min-width:12px;height:12px;line-height:12px;background:var(--red);color:#fff;font-size:7px;font-weight:800;border-radius:6px;padding:0 2px}
+.tab .badge.hidden{display:none}
+.foot{font-size:7px;color:#3d5560;text-align:center;padding:3px 0 4px;font-family:var(--mono);letter-spacing:.5px;flex:none}
+.btn{border:none;border-radius:10px;padding:9px 12px;font-size:9px;font-weight:700;cursor:pointer;color:#04121a;background:var(--gold);font-family:var(--mono)}
+.btn.ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid rgba(120,180,190,.12)}
+.btn.danger{background:rgba(255,82,112,.15);color:var(--red);border:1px solid rgba(255,82,112,.45)}
+.hidden{display:none !important}
+.empty{text-align:center;padding:18px 12px;color:var(--dim);font-size:10px;line-height:1.7}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(14px);background:rgba(9,22,30,.96);border:1px solid var(--gold);color:var(--gold);padding:7px 12px;border-radius:10px;font-family:var(--mono);font-size:9px;z-index:80;opacity:0;transition:all .35s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.equity-svg{width:100%;height:70px;display:block;padding:0 10px 10px}
+.equity-svg text{font-family:var(--mono);font-size:8px;fill:var(--dim)}
 </style>
 </head>
 <body>
@@ -118,7 +136,7 @@
 <div class="crown">
   <div>
     <div class="brand">ОРАКУЛ</div>
-    <div class="brand small">Пришелец · MOEX · 27.2</div>
+    <div class="brand small">Пришелец · MOEX · 32.0</div>
   </div>
   <div style="display:flex;gap:6px;align-items:center">
     <div class="pill" id="phase">…</div>
@@ -154,16 +172,21 @@
     <div class="panel" id="log-live" style="padding:8px 10px;font-family:var(--mono);font-size:9px;max-height:110px;overflow-y:auto;"><div style="color:var(--dim)">Оракул просыпается.</div></div>
   </div>
   <div id="tab-pos" class="pane hidden">
-    <div class="ptitle">Сделки в руках оракула</div>
+    <div class="ptitle">Портфель Оракула</div>
+    <div class="panel pf-summary" id="pf-summary">
+      <div class="pf-total"><span class="lbl">Капитал</span><span class="val" id="pf-total">—</span></div>
+      <div class="pf-eyes" id="pf-eyes"></div>
+    </div>
+    <div class="ptitle">Открытые сделки</div>
     <div id="pos-list" style="display:flex;flex-direction:column;gap:8px;"><div class="panel empty">Пока ничего не куплено.</div></div>
   </div>
   <div id="tab-court" class="pane hidden">
     <div class="ptitle">Стол · итоги</div>
     <div class="panel"><div class="grid2" id="court-grid"></div></div>
-    <div class="ptitle">Пульс рынка</div>
-    <div class="panel"><div class="grid2" id="pulse-grid"></div></div>
+    <div class="ptitle">Кривая капитала</div>
+    <div class="panel"><svg class="equity-svg" id="equity-svg" viewBox="0 0 400 70" preserveAspectRatio="none"></svg></div>
     <div class="ptitle">Закрытые сделки</div>
-    <div class="panel" id="closed-list" style="padding:8px 10px;font-family:var(--mono);font-size:9px;max-height:140px;overflow-y:auto;"></div>
+    <div class="panel" id="closed-list" style="padding:8px 10px;font-family:var(--mono);font-size:9px;max-height:180px;overflow-y:auto;"></div>
   </div>
   <div id="tab-mem" class="pane hidden">
     <div class="ptitle">Автоматика</div>
@@ -176,7 +199,9 @@
     <div style="display:flex;gap:6px;padding:0 2px;flex-wrap:wrap;">
       <button class="btn ghost" id="btn-diag" style="flex:1;font-size:8px;color:var(--green);border-color:rgba(53,224,161,.35)">Дороги к бирже</button>
       <button class="btn ghost" id="btn-backup" style="flex:1;font-size:8px;">Копия души</button>
-      <button class="btn ghost" id="btn-wipe" style="flex:1;font-size:8px;color:var(--red);border-color:rgba(255,82,112,.35)">Обнулить</button>
+      <button class="btn danger" id="btn-close-all" style="flex:1;font-size:8px;">Закрыть всё</button>
+      <button class="btn danger" id="btn-reset-closed" style="flex:1;font-size:8px;">Сбросить сделки</button>
+      <button class="btn danger" id="btn-wipe" style="flex:1;font-size:8px;">Обнулить</button>
     </div>
   </div>
 </div>
@@ -188,19 +213,19 @@
   <button class="tab" data-tab="mem">Память</button>
 </div>
 <div class="foot">ОКО ПОДСКАЗЫВАЕТ — РЕШАЕШЬ ТЫ · ВИРТУАЛЬНЫЙ СЧЁТ</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-// ═══════════════════ КОНФИГ ═══════════════════
-var FEE_PCT = 0.0005, SLIP_PCT = 0.0005;
-var ATR_N = 14, ATR_STOP = 2.5, ATR_TAKE = 5.0;
-var HOLD_MAX = 5, MAX_POS = 4, RISK_DEFAULT = 2, STAKE_CAP = 0.20, MIN_STAKE = 500;
-var MIN_CANDLES = 80, INTERVAL = 10, START_CASH = 100000;
-var BORROW_POWER = 0.5;
+// ═══════════ КОНФИГ ═══════════
+var FEE = 0.001, SLIP = 0.0005, ATR_N = 14, HOLD_MAX = 5, MAX_POS = 4;
+var START_CASH = 100000, MIN_CANDLES = 80, INTERVAL = 10;
 var EYE_NAMES = { gold: "Золотая", silver: "Серебряная", bronze: "Бронзовая" };
-
+var EYE_CFG = {
+  gold:   { kind: "ema", stop: 2.0, take: 3.5, label: "EMA-пересечение" },
+  silver: { kind: "mom", stop: 2.5, take: 5.0, label: "импульс 3 свечи" },
+  bronze: { kind: "vol", stop: 1.5, take: 4.0, label: "всплеск объёма" }
+};
 var TICKERS = [
   ["SBER","Сбербанк"],["MOEX","Мосбиржа"],["GAZP","Газпром"],["LKOH","Лукойл"],
   ["TATN","Татнефть"],["ROSN","Роснефть"],["NVTK","Новатэк"],["GMKN","Норникель"],
@@ -208,18 +233,17 @@ var TICKERS = [
   ["PLZL","Полюс"],["YDEX","Яндекс"],["OZON","Озон"],["VKCO","ВКонтакте"],
   ["X5","X5 Group"],["MGNT","Магнит"],["AFLT","Аэрофлот"],["PHOR","Фосагро"],
   ["HYDR","РусГидро"],["MTSS","МТС"],["SMLT","Самолет"],["LSRG","ЛСР"]
-].map(function(p){ return { t: p[0], name: p[1], b: "TQBR" }; });
+].map(function(p){ return { t: p[0], name: p[1] }; });
 var TICKER_BY = {}; TICKERS.forEach(function(x){ TICKER_BY[x.t] = x; });
 function tickerName(t){ var x = TICKER_BY[t]; return x ? x.name : t; }
 
-var KEY = "oracle_alien_v272";
-var CACHE_KEY = "oracle272_cache_v1";
+var KEY = "oracle_alien_v32", CACHE_KEY = "oracle32_cache_v1";
 
-// ═══════════════════ ПАМЯТЬ ═══════════════════
+// ═══════════ ПАМЯТЬ ═══════════
 function freshEye(cash){ return { cash: cash || START_CASH, positions: [], closed: [], peak: cash || START_CASH }; }
 function freshStore(){
   return {
-    startCash: START_CASH, riskPct: RISK_DEFAULT, auto: true,
+    startCash: START_CASH, riskPct: 2, auto: true,
     eyes: { gold: freshEye(), silver: freshEye(), bronze: freshEye() },
     journal: [], lastCandle: null
   };
@@ -228,10 +252,32 @@ var store = freshStore();
 try {
   var s0 = JSON.parse(localStorage.getItem(KEY));
   if (s0 && s0.eyes && s0.eyes.gold) store = Object.assign(freshStore(), s0);
+  if (store.startCash) START_CASH = store.startCash;
 } catch(e){}
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+function save(){
+  try {
+    trimMemory();
+    localStorage.setItem(KEY, JSON.stringify(store));
+  } catch(e){
+    store.journal = store.journal.slice(0, 50);
+    Object.keys(store.eyes).forEach(function(en){
+      store.eyes[en].closed = store.eyes[en].closed.slice(-150);
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e2){}
+  }
+}
+function trimMemory(){
+  if (store.journal.length > 150) store.journal = store.journal.slice(0, 150);
+  Object.keys(store.eyes).forEach(function(en){
+    var e = store.eyes[en];
+    if (e.closed.length > 300) e.closed = e.closed.slice(-300);
+    e.positions.forEach(function(p){
+      if (p.history && p.history.length > 80) p.history = p.history.slice(-80);
+    });
+  });
+}
 
-// ═══════════════════ УТИЛИТЫ ═══════════════════
+// ═══════════ УТИЛИТЫ ═══════════
 function $(id){ return document.getElementById(id); }
 function fmt(x, n){ if (x == null || !isFinite(x)) return "—"; n = (n === undefined) ? 2 : n; return x.toLocaleString("ru-RU", { minimumFractionDigits: n, maximumFractionDigits: n }); }
 function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
@@ -243,14 +289,10 @@ function life(msg, kind){
   if (store.journal.length > 150) store.journal.pop();
   save(); renderLog();
 }
-var journal = life; // совместимость имён
 function today(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
-function isoDate(daysBack){ var d = new Date(Date.now() - daysBack * 86400000); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function isoDate(back){ var d = new Date(Date.now() - back * 86400000); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
 function daysAgo(d){ return Math.round((Date.now() - new Date(d + "T00:00:00").getTime()) / 86400000); }
 function candleDateOnly(d){ return String(d).slice(0, 10); }
-function trueRange(c, j){ if (j <= 0) return c[0].h - c[0].l; return Math.max(c[j].h - c[j].l, Math.abs(c[j].h - c[j-1].c), Math.abs(c[j].l - c[j-1].c)); }
-function atrAt(c, i, n){ if (i < 0) return 0; var k = Math.min(n, i + 1); if (k < 1) return 0; var s = 0; for (var j = i - k + 1; j <= i; j++) s += trueRange(c, j); return s / k; }
-function emaAt(c, i, n){ if (i < n) return null; var k = 2 / (n + 1), e = c[i - n].c; for (var j = i - n + 1; j <= i; j++) e = c[j].c * k + e * (1 - k); return e; }
 function moscowStamp(){
   try {
     var dtf = new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Moscow", hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
@@ -283,19 +325,21 @@ function marketPhase(){
   if (m.min >= 1140 && m.min <= 1430) return { phase: "evening", label: "ВЕЧЕРНЯЯ СЕССИЯ" };
   return { phase: "closed", label: "БИРЖА СПИТ" };
 }
+function trueRange(c, j){ if (j <= 0) return c[0].h - c[0].l; return Math.max(c[j].h - c[j].l, Math.abs(c[j].h - c[j-1].c), Math.abs(c[j].l - c[j-1].c)); }
+function atrAt(c, i, n){ if (i < 0) return 0; var k = Math.min(n, i + 1); if (k < 1) return 0; var s = 0; for (var j = i - k + 1; j <= i; j++) s += trueRange(c, j); return s / k; }
+function emaAt(c, i, n){ if (i < n) return null; var k = 2 / (n + 1), e = c[i - n].c; for (var j = i - n + 1; j <= i; j++) e = c[j].c * k + e * (1 - k); return e; }
 
-// ═══════════════════ ЗВУК ═══════════════════
+// ═══════════ ЗВУК ═══════════
 var SND = {
   ctx: null, unlocked: false,
   unlock(){ if (this.unlocked) return; try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.ctx.resume(); this.unlocked = true; } catch(e){} },
   tone(f, d, v){ try { if (!this.unlocked) return; var c = this.ctx, o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(v || .04, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + d); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d); } catch(e){} },
   up(){ this.tone(660, .25); this.tone(880, .3, .03); },
-  down(){ this.tone(220, .4); },
-  ping(){ this.tone(880, .1, .03); }
+  down(){ this.tone(220, .4); }
 };
 document.addEventListener("pointerdown", function(){ SND.unlock(); }, { once: true });
 
-// ═══════════════════ СЕТЬ: ЧЕТЫРЕ ДОРОГИ ═══════════════════
+// ═══════════ СЕТЬ: ЧЕТЫРЕ ДОРОГИ ═══════════
 var ROAD_NAMES = ["прямая к MOEX", "allorigins", "corsproxy", "codetabs"];
 var ROADS = [
   function(url){ return url; },
@@ -303,12 +347,12 @@ var ROADS = [
   function(url){ return "https://corsproxy.io/?" + encodeURIComponent(url); },
   function(url){ return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url); }
 ];
-function fetchJson(url, mode){
+function fetchJson(url, mode, timeout){
   return new Promise(function(res, rej){
     var make = ROADS[mode - 1];
     if (!make){ rej(new Error("нет дороги")); return; }
     var x = new XMLHttpRequest();
-    x.open("GET", make(url), true); x.timeout = 10000;
+    x.open("GET", make(url), true); x.timeout = timeout || 8000;
     x.onload = function(){
       var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && x.responseText);
       if (ok){ try { res(JSON.parse(x.responseText)); } catch(e){ rej(new Error("битый ответ")); } }
@@ -319,18 +363,16 @@ function fetchJson(url, mode){
     x.send();
   });
 }
-var ROAD_STATE = {};
-var ROAD_COOLDOWN = 10 * 60000;
-var DIAG_LOCK = false;
-function fetchSmart(url){
+var ROAD_STATE = {}, ROAD_COOLDOWN = 10 * 60000, DIAG_LOCK = false;
+function fetchSmart(url, timeout){
   var errs = [];
   function attempt(k){
-    if (k > ROADS.length){ return Promise.reject(new Error("все дороги закрыты")); }
+    if (k > ROADS.length) return Promise.reject(new Error("все дороги закрыты"));
     var nm = ROAD_NAMES[k - 1];
     if (k > 1 && ROAD_STATE[nm] && (Date.now() - ROAD_STATE[nm]) < ROAD_COOLDOWN){
       errs.push(nm + "—спит"); return attempt(k + 1);
     }
-    return fetchJson(url, k).catch(function(e){
+    return fetchJson(url, k, timeout).catch(function(e){
       ROAD_STATE[nm] = Date.now();
       errs.push(nm + "—" + e.message);
       return attempt(k + 1);
@@ -338,33 +380,33 @@ function fetchSmart(url){
   }
   return attempt(1);
 }
-var DIAG_TEST_URL = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBER.json?iss.meta=off&iss.only=marketdata";
 async function runRoadDiagnostics(){
-  if (DIAG_LOCK){ journal("диагностика уже идёт", "warn"); return; }
+  if (DIAG_LOCK){ life("диагностика уже идёт", "warn"); return; }
   DIAG_LOCK = true;
   var btn = $("btn-diag");
   if (btn){ btn.disabled = true; btn.style.opacity = ".5"; btn.textContent = "щупаю дороги…"; }
-  journal("диагностика дорог к бирже запущена", "warn");
+  life("диагностика дорог к бирже запущена", "warn");
   ROAD_STATE = {};
   var alive = 0;
+  var testUrl = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBER.json?iss.meta=off&iss.only=marketdata";
   for (var k = 0; k < ROADS.length; k++){
     var t0 = Date.now(), verdict;
     try {
-      await fetchJson(DIAG_TEST_URL, k + 1);
+      await fetchJson(testUrl, k + 1, 6000);
       verdict = "ЖИВА · " + (Date.now() - t0) + " мс";
       alive++;
       delete ROAD_STATE[ROAD_NAMES[k]];
     } catch(e){ verdict = "не прошла · " + (e.message || "сбой"); ROAD_STATE[ROAD_NAMES[k]] = Date.now(); }
-    journal("дорога «" + ROAD_NAMES[k] + "»: " + verdict, verdict.indexOf("ЖИВА") === 0 ? "ok" : "err");
+    life("дорога «" + ROAD_NAMES[k] + "»: " + verdict, verdict.indexOf("ЖИВА") === 0 ? "ok" : "err");
   }
-  journal(alive ? "живых дорог: " + alive + " из " + ROADS.length : "все дороги мертвы — проверь интернет", alive ? "ok" : "err");
+  life(alive ? "живых дорог: " + alive + " из " + ROADS.length : "все дороги мертвы — проверь интернет", alive ? "ok" : "err");
   if (alive) SND.up(); else SND.down();
   DIAG_LOCK = false;
   if (btn){ btn.disabled = false; btn.style.opacity = ""; btn.textContent = "Дороги к бирже"; }
   return alive;
 }
 
-// ═══════════════════ КЭШ СВЕЧЕЙ ═══════════════════
+// ═══════════ КЭШ СВЕЧЕЙ ═══════════
 var cacheAll = {};
 try { var cc0 = JSON.parse(localStorage.getItem(CACHE_KEY)); if (cc0) cacheAll = cc0; } catch(e){}
 function cachePut(t, candles){
@@ -387,16 +429,14 @@ function cachePrune(){
   try { localStorage.setItem(CACHE_KEY, JSON.stringify(cacheAll)); } catch(e){}
 }
 
-// ═══════════════════ ДАННЫЕ ═══════════════════
-var CANDLES = {};
-var QUOTES = {};
-
+// ═══════════ ДАННЫЕ ═══════════
+var CANDLES = {}, QUOTES = {};
 function fetchCandlesRange(t, from, pages){
   var out = [], start = 0;
-  var base = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/" + TICKER_BY[t].b + "/securities/" + t + "/candles.json?iss.meta=off&from=" + from + "&interval=" + INTERVAL + "&limit=500";
+  var base = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/" + t + "/candles.json?iss.meta=off&from=" + from + "&interval=" + INTERVAL + "&limit=500";
   function page(k){
     if (k >= (pages || 1)) return Promise.resolve();
-    return fetchSmart(base + "&start=" + start).then(function(raw){
+    return fetchSmart(base + "&start=" + start, 6000).then(function(raw){
       if (!raw || !raw.candles) throw new Error("биржа без свечей");
       if (!raw.candles.data || !raw.candles.data.length) return;
       var cols = raw.candles.columns;
@@ -423,17 +463,17 @@ function fetchCandles(t){
   var cached = cacheGet(t);
   if (cached){
     var lastD = cached[cached.length - 1].d;
-    return fetchCandlesRange(t, lastD.slice(0, 10), 1).then(function(fresh){
+    return fetchCandlesRange(t, lastD, 1).then(function(fresh){
       var add = fresh.filter(function(x){ return x.d > lastD; });
       if (add.length){ cached = cached.concat(add); cachePut(t, cached); }
       if (cached.length < MIN_CANDLES) throw new Error("мало свечей: " + t);
       return cached.slice();
     }).catch(function(){
-      if (daysAgo(lastD.slice(0, 10)) <= 3 && cached.length >= MIN_CANDLES) return cached.slice();
+      if (daysAgo(candleDateOnly(lastD)) <= 3 && cached.length >= MIN_CANDLES) return cached.slice();
       throw new Error("кэш устарел: " + t);
     });
   }
-  return fetchCandlesRange(t, isoDate(12), 2).then(function(uniq){
+  return fetchCandlesRange(t, isoDate(12), 4).then(function(uniq){
     if (uniq.length < MIN_CANDLES) throw new Error("мало свечей: " + t);
     cachePut(t, uniq); return uniq.slice();
   });
@@ -445,7 +485,7 @@ function fetchQuotes(list){
   function one(chunk){
     var ids = chunk.map(function(x){ return x.t; }).join(",");
     var url = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=marketdata&securities=" + ids;
-    return fetchSmart(url).then(function(raw){
+    return fetchSmart(url, 8000).then(function(raw){
       var q = {};
       if (!raw || !raw.marketdata || !raw.marketdata.columns) return q;
       var cols = raw.marketdata.columns;
@@ -464,69 +504,37 @@ function fetchQuotes(list){
   });
 }
 
-// ═══════════════════ СИГНАЛЫ ═══════════════════
-function goldSphere(c, i){
-  if (i < 10) return null;
-  var avgVol = 0; for (var j = i - 5; j < i; j++) avgVol += (c[j].v || 0); avgVol /= 5;
-  if (avgVol <= 0) return null;
-  var volRatio = (c[i].v || 0) / avgVol;
-  if (volRatio > 0.7) return null;
-  var range = c[i].h - c[i].l, body = Math.abs(c[i].c - c[i].o);
-  if (range <= 0 || body / range > 0.4) return null;
-  if (c[i].h > c[i-1].h && c[i].c < c[i-1].h) return { signal: -1, type: "gold", strength: clamp(1 - volRatio, 0.3, 1), reason: "Золотая: тень вверх, объём умер" };
-  if (c[i].l < c[i-1].l && c[i].c > c[i-1].l) return { signal: 1, type: "gold", strength: clamp(1 - volRatio, 0.3, 1), reason: "Золотая: тень вниз, объём умер" };
+// ═══════════ СИГНАЛЫ ═══════════
+function goldSignal(c, i){
+  if (i < 31) return null;
+  var f10 = emaAt(c, i, 10), s30 = emaAt(c, i, 30);
+  var f10p = emaAt(c, i - 1, 10), s30p = emaAt(c, i - 1, 30);
+  if (!f10 || !s30 || !f10p || !s30p) return null;
+  if (f10 > s30 && f10p <= s30p) return { dir: 1, type: "gold", strength: 0.7, reason: "Золотая: EMA10 пересекла EMA30 вверх" };
+  if (f10 < s30 && f10p >= s30p) return { dir: -1, type: "gold", strength: 0.7, reason: "Золотая: EMA10 пересекла EMA30 вниз" };
   return null;
 }
-function silverSphere(c, i){
-  if (i < 20) return null;
-  var atrNow = atrAt(c, i, ATR_N), atrPrev = atrAt(c, i - 5, ATR_N);
-  if (atrPrev <= 0) return null;
-  var atrFall = (atrPrev - atrNow) / atrPrev;
-  if (atrFall < 0.15) return null;
-  var highPrev = Math.max.apply(null, c.slice(i-10, i-5).map(function(x){ return x.h; }));
-  var highNow = Math.max.apply(null, c.slice(i-5, i+1).map(function(x){ return x.h; }));
-  var lowPrev = Math.min.apply(null, c.slice(i-10, i-5).map(function(x){ return x.l; }));
-  var lowNow = Math.min.apply(null, c.slice(i-5, i+1).map(function(x){ return x.l; }));
-  var green = c[i].c > c[i].o, red = c[i].c < c[i].o;
-  if (lowNow < lowPrev && green) return { signal: 1, type: "silver", strength: clamp(atrFall, 0.2, 1), reason: "Серебряная: днище, волна сжалась" };
-  if (highNow > highPrev && red) return { signal: -1, type: "silver", strength: clamp(atrFall, 0.2, 1), reason: "Серебряная: вершина, волна сжалась" };
+function silverSignal(c, i){
+  if (i < 4) return null;
+  var base = c[i - 3].c;
+  if (!(base > 0)) return null;
+  var mom = (c[i].c - base) / base;
+  if (mom > 0.015) return { dir: 1, type: "silver", strength: clamp(mom * 20, 0.3, 1), reason: "Серебряная: импульс +" + fmt(mom * 100, 1) + "% за 3 свечи" };
+  if (mom < -0.015) return { dir: -1, type: "silver", strength: clamp(-mom * 20, 0.3, 1), reason: "Серебряная: импульс " + fmt(mom * 100, 1) + "% за 3 свечи" };
   return null;
 }
-function bronzeSphere(c, i){
-  if (i < 10) return null;
+function bronzeSignal(c, i){
+  if (i < 11) return null;
   var avgVol = 0; for (var j = i - 10; j < i; j++) avgVol += (c[j].v || 0); avgVol /= 10;
   if (avgVol <= 0) return null;
   var volRatio = (c[i].v || 0) / avgVol;
   if (volRatio < 2.0) return null;
-  var range = c[i].h - c[i].l;
-  var avgRange = 0; for (var k = i - 10; k < i; k++) avgRange += (c[k].h - c[k].l); avgRange /= 10;
-  if (avgRange <= 0 || range / avgRange > 0.7) return null;
-  return { signal: c[i].c > c[i].o ? 1 : -1, type: "bronze", strength: clamp(volRatio / 3, 0.5, 1), reason: "Бронзовая: объём ×" + fmt(volRatio, 1) };
-}
-function isBorrowedType(t){ return String(t || "").indexOf("_borrowed") >= 0; }
-function baseType(t){ return String(t || "").replace("_borrowed", ""); }
-function eyePnL(t){ return store.eyes[t].closed.reduce(function(a, p){ return a + (p.pnl || 0); }, 0); }
-function getLeader(){
-  var best = null, bestPnl = 0;
-  ["gold","silver","bronze"].forEach(function(t){
-    if (store.eyes[t].closed.length < 5) return;
-    var pnl = eyePnL(t);
-    if (pnl > bestPnl){ bestPnl = pnl; best = t; }
-  });
-  return best;
+  return { dir: c[i].c > c[i].o ? 1 : -1, type: "bronze", strength: clamp(volRatio / 3, 0.5, 1), reason: "Бронзовая: объём ×" + fmt(volRatio, 1) };
 }
 function findSignals(c, i){
-  var leader = getLeader();
   var out = [];
-  var g = goldSphere(c, i), s = silverSphere(c, i), b = bronzeSphere(c, i);
+  var g = goldSignal(c, i), s = silverSignal(c, i), b = bronzeSignal(c, i);
   if (g) out.push(g); if (s) out.push(s); if (b) out.push(b);
-  if (!leader || !out.length) return out;
-  if (out.some(function(x){ return x.type === leader; })) return out;
-  var borrowed = out.filter(function(x){ return x.type !== leader; });
-  if (!borrowed.length) return out;
-  borrowed.sort(function(a, b){ return b.strength - a.strength; });
-  var best = borrowed[0];
-  out.push({ signal: best.signal, reason: best.reason + " · заимствовано лидером", type: best.type + "_borrowed", strength: best.strength * BORROW_POWER });
   return out;
 }
 function passTest(c){
@@ -535,13 +543,12 @@ function passTest(c){
   var avgVol = 0, n = Math.min(20, c.length);
   for (var j = i - n + 1; j <= i; j++) avgVol += (c[j].v || 0);
   avgVol /= n;
-  if (avgVol < 500) return false;
+  if (avgVol < 50) return false;
   var a = atrAt(c, i, ATR_N) / c[i].c;
-  if (!(a > 0.001 && a < 0.06)) return false;
-  return true;
+  return a > 0.0005 && a < 0.08 && c[i].c > 0 && c[i].o > 0;
 }
 
-// ═══════════════════ СЧЁТ И СДЕЛКИ ═══════════════════
+// ═══════════ СЧЁТ И СДЕЛКИ ═══════════
 function equityOf(eye, quotes){
   var eq = eye.cash;
   eye.positions.forEach(function(p){
@@ -551,48 +558,67 @@ function equityOf(eye, quotes){
   });
   return eq;
 }
-function openPosition(eyeName, sig, ticker, entry, stop, take, candleD){
+function eyePnL(t){ return store.eyes[t].closed.reduce(function(a, p){ return a + (p.pnl || 0); }, 0); }
+function eyeProfitFactor(t){
+  var arr = store.eyes[t].closed;
+  if (!arr.length) return null;
+  var gain = 0, pain = 0;
+  arr.forEach(function(p){ if (p.pnl > 0) gain += p.pnl; else pain += Math.abs(p.pnl); });
+  return pain > 0 ? gain / pain : (gain > 0 ? 9.99 : 0);
+}
+function getLeader(){
+  var best = null, bestPnl = 0;
+  ["gold","silver","bronze"].forEach(function(t){
+    if (store.eyes[t].closed.length < 5) return;
+    var pnl = eyePnL(t);
+    if (pnl > bestPnl){ bestPnl = pnl; best = t; }
+  });
+  return best;
+}
+function openPosition(eyeName, sig, ticker, entry, stop, take, candleD, history){
   var eye = store.eyes[eyeName];
   if (eye.positions.length >= MAX_POS) return null;
   if (eye.positions.some(function(p){ return p.t === ticker; })) return null;
   if (!(entry > 0) || !(stop > 0) || !(take > 0)) return null;
-  var riskPerShare = Math.abs(entry - stop);
-  var riskPct = riskPerShare / entry;
+  var riskPct = Math.abs(entry - stop) / entry;
   if (riskPct < 0.003) return null;
   var eq = equityOf(eye, QUOTES);
-  var riskSetting = clamp(parseFloat($("risk") && $("risk").value) || RISK_DEFAULT, 0.5, 5);
+  var riskSetting = clamp(store.riskPct || 2, 0.5, 5);
   var stake = Math.round(eq * riskSetting / 100 / riskPct);
-  stake = Math.min(stake, Math.round(eq * STAKE_CAP));
-  if (isBorrowedType(sig.type)) stake = Math.round(stake * BORROW_POWER);
-  if (stake < MIN_STAKE) return null;
+  stake = Math.min(stake, Math.round(eq * 0.25));
+  if (stake < 500) return null;
   var shares = Math.floor(stake / entry);
   if (shares < 1) return null;
   var cost = shares * entry;
-  var fee = cost * (FEE_PCT + SLIP_PCT);
+  var fee = cost * (FEE + SLIP);
   if (eye.cash < cost + fee) return null;
   eye.cash -= (cost + fee);
   var p = {
-    key: ticker + "|" + candleD + "|" + sig.signal + "|" + sig.type + "|" + eyeName,
-    t: ticker, dir: sig.signal, entry: entry, stop: stop, take: take,
+    key: ticker + "|" + candleD + "|" + sig.dir + "|" + sig.type + "|" + eyeName,
+    t: ticker, dir: sig.dir, entry: entry, stop: stop, take: take,
     shares: shares, openedFee: fee, type: sig.type, eye: eyeName,
     reason: sig.reason, strength: sig.strength, candle: candleD,
-    daysHeld: 0, lastSeenDate: candleDateOnly(candleD)
+    daysHeld: 0, lastSeenDate: candleDateOnly(candleD),
+    history: (history || []).slice(-60)
   };
   eye.positions.push(p);
-  life(EYE_NAMES[eyeName] + (isBorrowedType(sig.type) ? " (заимств.): " : ": ") + (sig.signal > 0 ? "лонг " : "шорт ") + ticker + " по " + fmt(entry) + " · " + shares + " шт", "ok");
+  life(EYE_NAMES[eyeName] + ": " + (sig.dir > 0 ? "лонг " : "шорт ") + ticker + " по " + fmt(entry) + " · " + shares + " шт", "ok");
   SND.up();
   return p;
 }
 function closePosition(eyeName, p, price, kind, candleD){
   var eye = store.eyes[eyeName];
   var proceeds = p.shares * price;
-  var fee = proceeds * (FEE_PCT + SLIP_PCT);
+  var fee = proceeds * (FEE + SLIP);
   var pnl = p.dir * p.shares * (price - p.entry) - p.openedFee - fee;
   eye.cash += proceeds - fee;
   eye.closed.push({ t: p.t, dir: p.dir, type: p.type, eye: eyeName, entry: p.entry, exit: price, pnl: pnl, kind: kind, candle: p.candle, closeCandle: candleD || today(), when: new Date().toISOString() });
   eye.positions = eye.positions.filter(function(x){ return x.key !== p.key; });
+  if (equityOf(eye, QUOTES) > eye.peak) eye.peak = equityOf(eye, QUOTES);
   life(EYE_NAMES[eyeName] + ": " + p.t + " → " + (kind === "take" ? "тейк" : kind === "stop" ? "стоп" : kind === "manual" ? "сдано" : "сгорело по времени") + " · " + (pnl >= 0 ? "+" : "") + fmt(pnl, 0) + " ₽", pnl >= 0 ? "ok" : "err");
   if (pnl >= 0) SND.up(); else SND.down();
+  save();
+  return pnl;
 }
 function candleFate(p, c){
   if (p.dir > 0){ if (c.l <= p.stop) return { kind: "stop", price: p.stop }; if (c.h >= p.take) return { kind: "take", price: p.take }; }
@@ -606,34 +632,9 @@ function liveFate(p, price){
   return null;
 }
 
-// ═══════════════════ ПУЛЬС ═══════════════════
-function readPulse(parsed){
-  var n = parsed.length;
-  if (!n) return null;
-  var atrs = [], up = 0, dn = 0, hot = 0;
-  parsed.forEach(function(x){
-    var i = x.c.length - 1, c = x.c;
-    atrs.push(atrAt(c, i, ATR_N) / c[i].c);
-    var ref = c[Math.max(0, i - 4)].c;
-    if (c[i].c > ref * 1.0005) up++; else if (c[i].c < ref * 0.9995) dn++;
-    var avgV = 0, m = Math.min(20, c.length);
-    for (var j = i - m + 1; j <= i; j++) avgV += (c[j].v || 0); avgV /= m;
-    if (avgV > 0 && (c[i].v || 0) >= avgV * 2) hot++;
-  });
-  atrs.sort(function(a, b){ return a - b; });
-  var med = atrs[Math.floor(atrs.length / 2)] || 0;
-  return {
-    breath: med < 0.002 ? "дремлет" : med < 0.006 ? "дышит ровно" : "лихорадит",
-    hotFlag: med >= 0.006,
-    tide: (up + dn) ? (up / (up + dn) > 0.6 ? "вверх" : up / (up + dn) < 0.4 ? "вниз" : "стоит") : "стоит",
-    crowd: hot / n > 0.25 ? "толпа волнуется" : hot / n > 0.08 ? "шумит" : "тихо",
-    up: up, dn: dn, papers: n
-  };
-}
-
-// ═══════════════════ РЕКОНСТРУКЦИЯ ═══════════════════
+// ═══════════ РЕКОНСТРУКЦИЯ СНА ═══════════
 function processReconstruction(tickersCandles, fromStamp, toStamp){
-  var events = { closes: [], opens: [], ticks: 0 };
+  var events = { closes: [], opens: [], ticks: 0, lastStamp: fromStamp };
   if (!fromStamp) return events;
   var stampSet = {};
   Object.keys(tickersCandles).forEach(function(t){
@@ -646,6 +647,7 @@ function processReconstruction(tickersCandles, fromStamp, toStamp){
   var eyesList = ["gold", "silver", "bronze"];
   stamps.forEach(function(ts){
     events.ticks++;
+    events.lastStamp = ts;
     eyesList.forEach(function(en){
       var eye = store.eyes[en];
       eye.positions.slice().forEach(function(p){
@@ -663,50 +665,38 @@ function processReconstruction(tickersCandles, fromStamp, toStamp){
         else if ((p.daysHeld || 0) >= HOLD_MAX){ events.closes.push(closePosition(en, p, c.c, "expiry", c.d)); }
       });
     });
-    Object.keys(tickersCandles).forEach(function(t){
-      var arr = tickersCandles[t];
-      var idx = -1;
-      for (var k = arr.length - 1; k >= 0; k--){ if (arr[k].d === ts){ idx = k; break; } }
-      if (idx < 10) return;
-      var sigs = findSignals(arr, idx);
-      sigs.forEach(function(sig){
-        var en = isBorrowedType(sig.type) ? getLeader() : baseType(sig.type);
-        if (!en) return;
-        var eye = store.eyes[en];
-        var dupKey = t + "|" + arr[idx].d + "|" + sig.signal + "|" + sig.type + "|" + en;
-        var already = eye.positions.some(function(p){ return p.key === dupKey; }) ||
-                      eye.closed.some(function(r){ return (r.t + "|" + r.candle + "|" + r.dir + "|" + r.type + "|" + r.eye) === dupKey; });
-        if (already) return;
-        var entry = arr[idx].c;
-        var a = atrAt(arr, idx, ATR_N) / entry;
-        if (!(a > 0)) return;
-        var stop, take;
-        if (sig.signal > 0){
-          stop = Math.min(arr[idx].l, entry * (1 - 0.02));
-          take = entry * (1 + ATR_TAKE * a);
-          if (stop >= entry) stop = entry * 0.97;
-        } else {
-          stop = Math.max(arr[idx].h, entry * (1 + 0.02));
-          take = entry * (1 - ATR_TAKE * a);
-          if (stop <= entry) stop = entry * 1.03;
-        }
-        var p = openPosition(en, sig, t, entry, stop, take, arr[idx].d);
-        if (p) events.opens.push(p);
+    if (store.auto){
+      Object.keys(tickersCandles).forEach(function(t){
+        var arr = tickersCandles[t];
+        var idx = -1;
+        for (var k = arr.length - 1; k >= 0; k--){ if (arr[k].d === ts){ idx = k; break; } }
+        if (idx < 10) return;
+        var sigs = findSignals(arr, idx);
+        sigs.forEach(function(sig){
+          var en = sig.type;
+          if (store.eyes[en].positions.some(function(p){ return p.t === t; })) return;
+          var entry = arr[idx].c;
+          var a = atrAt(arr, idx, ATR_N) / entry;
+          if (!(a > 0)) return;
+          var cfg = EYE_CFG[en];
+          var stop, take;
+          if (sig.dir > 0){ stop = entry * (1 - cfg.stop * a); take = entry * (1 + cfg.take * a); }
+          else { stop = entry * (1 + cfg.stop * a); take = entry * (1 - cfg.take * a); }
+          var p = openPosition(en, sig, t, entry, stop, take, arr[idx].d, arr.slice(0, idx + 1));
+          if (p) events.opens.push(p);
+        });
       });
-    });
+    }
   });
-  store.lastCandle = stamps[stamps.length - 1];
-  save();
   return events;
 }
 
-// ═══════════════════ ГЛАВНЫЙ СКАН ═══════════════════
+// ═══════════ ГЛАВНЫЙ СКАН ═══════════
 var _busy = false;
 async function runScan(silent){
   if (_busy) return;
   _busy = true;
-  var scene = $("scene");
-  scene.classList.add("scanning");
+  var scene = $("scene"); scene.classList.add("scanning");
   setStatus("загружаю свечи…");
   var nowStamp = moscowStamp();
   try {
@@ -743,59 +733,47 @@ async function runScan(silent){
       tickersCandles[x.t] = x.c.filter(function(c){ return addMinutes(c.d, INTERVAL) <= nowStamp; });
     });
     var events = processReconstruction(tickersCandles, fromStamp, nowStamp);
-
-    var pulse = readPulse(parsed);
-    window._lastPulse = pulse;
+    if (events.ticks > 0){
+      store.lastCandle = events.lastStamp;
+    } else {
+      store.lastCandle = nowStamp;
+    }
 
     var newOpens = 0;
     var ph = marketPhase();
-    if (!pulse.hotFlag){
+    if (store.auto && !(events && events.ticks > 500)){
       parsed.forEach(function(x){
         var arr = tickersCandles[x.t];
         if (!arr.length) return;
         var idx = arr.length - 1;
         var sigs = findSignals(arr, idx);
         sigs.forEach(function(sig){
-          var en = isBorrowedType(sig.type) ? getLeader() : baseType(sig.type);
-          if (!en) return;
-          var eye = store.eyes[en];
-          if (eye.positions.some(function(p){ return p.t === x.t; })) return;
+          var en = sig.type;
+          if (store.eyes[en].positions.some(function(p){ return p.t === x.t; })) return;
           var useLive = QUOTES[x.t] && QUOTES[x.t].p > 0 && (ph.phase === "open" || ph.phase === "evening");
           var entry = useLive ? QUOTES[x.t].p : arr[idx].c;
           var a = atrAt(arr, idx, ATR_N) / entry;
           if (!(a > 0)) return;
+          var cfg = EYE_CFG[en];
           var stop, take;
-          if (sig.signal > 0){
-            stop = Math.min(arr[idx].l, entry * (1 - 0.02));
-            take = entry * (1 + ATR_TAKE * a);
-            if (stop >= entry) stop = entry * 0.97;
-          } else {
-            stop = Math.max(arr[idx].h, entry * (1 + 0.02));
-            take = entry * (1 - ATR_TAKE * a);
-            if (stop <= entry) stop = entry * 1.03;
-          }
-          var dupKey = x.t + "|" + arr[idx].d + "|" + sig.signal + "|" + sig.type + "|" + en;
-          var already = eye.positions.some(function(p){ return p.key === dupKey; }) ||
-                        eye.closed.some(function(r){ return (r.t + "|" + r.candle + "|" + r.dir + "|" + r.type + "|" + r.eye) === dupKey; });
+          if (sig.dir > 0){ stop = entry * (1 - cfg.stop * a); take = entry * (1 + cfg.take * a); }
+          else { stop = entry * (1 + cfg.stop * a); take = entry * (1 - cfg.take * a); }
+          var dupKey = x.t + "|" + arr[idx].d + "|" + sig.dir + "|" + sig.type + "|" + en;
+          var already = store.eyes[en].positions.some(function(p){ return p.key === dupKey; }) ||
+                        store.eyes[en].closed.some(function(r){ return (r.t + "|" + r.candle + "|" + r.dir + "|" + r.type + "|" + r.eye) === dupKey; });
           if (already) return;
-          var p = openPosition(en, sig, x.t, entry, stop, take, arr[idx].d);
+          var p = openPosition(en, sig, x.t, entry, stop, take, arr[idx].d, arr.slice(-60));
           if (p) newOpens++;
         });
       });
-    } else {
-      journal("рынок лихорадит — новые входы закрыты по уставу", "warn");
     }
 
-    if (newOpens || events.closes.length){
-      life("скан: доиграно " + events.ticks + " свечей, закрыто " + events.closes.length + ", новых " + newOpens, "ok");
+    if (newOpens || (events && events.closes.length)){
+      life("скан: доиграно " + (events ? events.ticks : 0) + " свечей, закрыто " + (events ? events.closes.length : 0) + ", новых " + newOpens, "ok");
       if (!silent) toast("новых сделок: " + newOpens);
-    } else if (!silent) life("скан: доиграно " + events.ticks + " свечей, новых входов нет", "life");
+    } else if (!silent) life("скан: новых входов нет", "life");
 
-    setHero(
-      newOpens > 0 ? "Оракул вошёл в сделку" : "Слежу за рынком",
-      newOpens > 0 ? "long" : "wait",
-      pulse.breath + " · течение " + pulse.tide + " · " + pulse.crowd
-    );
+    setHero(newOpens > 0 ? "Оракул вошёл в сделку" : "Слежу за рынком", newOpens > 0 ? "long" : "wait", "бумаг в игре: " + parsed.length + (failed.length ? " · не прошли: " + failed.length : ""));
     setStatus("слежу за рынком");
     if (newOpens > 0) SND.up();
     save();
@@ -811,7 +789,7 @@ async function runScan(silent){
   }
 }
 
-// ═══════════════════ LIVE-ТИК ═══════════════════
+// ═══════════ LIVE-ТИК ═══════════
 var _liveTimer = null;
 async function liveTick(){
   if (marketPhase().phase === "closed") return;
@@ -827,16 +805,22 @@ async function liveTick(){
       store.eyes[en].positions.slice().forEach(function(p){
         var q = quotes[p.t];
         if (!q || !(q.p > 0)) return;
+        var dOnly = today();
+        if (p.lastSeenDate && dOnly > p.lastSeenDate){ p.daysHeld = (p.daysHeld || 0) + 1; }
+        p.lastSeenDate = dOnly;
         var fate = liveFate(p, q.p);
         if (fate){ closePosition(en, p, fate.price, fate.kind, moscowStamp().slice(0, 10)); changed = true; }
+        else if ((p.daysHeld || 0) >= HOLD_MAX){ closePosition(en, p, q.p, "expiry", moscowStamp().slice(0, 10)); changed = true; }
       });
     });
+    store.lastCandle = moscowStamp();
     touchPeak();
-    renderPositions(); renderEyes(); renderCourt();
     if (changed) renderAll();
+    else { renderEyes(); renderPositions(); renderCourt(); renderPortfolio(); }
+    save();
   } catch(e){}
 }
-function startLiveUpdates(){ if (_liveTimer) clearInterval(_liveTimer); _liveTimer = setInterval(liveTick, 5000); }
+function startLiveUpdates(){ if (_liveTimer) clearInterval(_liveTimer); _liveTimer = setInterval(liveTick, 10000); }
 function touchPeak(){
   ["gold","silver","bronze"].forEach(function(t){
     var e = store.eyes[t];
@@ -845,11 +829,11 @@ function touchPeak(){
   });
 }
 
-// ═══════════════════ РЕНДЕРЫ ═══════════════════
+// ═══════════ РЕНДЕРЫ ═══════════
 function renderLog(){
   var el = $("log-live");
   if (!store.journal.length){ el.innerHTML = '<div style="color:var(--dim)">Журнал пуст.</div>'; return; }
-  el.innerHTML = store.journal.map(function(j){
+  el.innerHTML = store.journal.slice(0, 12).map(function(j){
     var col = j.kind === "err" ? "var(--red)" : j.kind === "ok" ? "var(--green)" : j.kind === "warn" ? "var(--gold)" : "var(--dim)";
     return '<div style="color:' + col + ';padding:2px 0;">[' + j.when + "] " + String(j.msg).replace(/</g, "&lt;") + "</div>";
   }).join("");
@@ -861,27 +845,47 @@ function renderEyes(){
     var e = store.eyes[en];
     var eq = equityOf(e, QUOTES);
     var pnl = eq - store.startCash;
-    return '<div class="eye-card"><span class="nm ' + en + '">' + (leader === en ? "👑 " : "") + EYE_NAMES[en] + "</span>" +
-      '<span class="eq ' + (pnl >= 0 ? "pos" : "neg") + '">' + fmt(eq, 0) + " ₽ (" + (pnl >= 0 ? "+" : "") + fmt(pnl, 0) + ")</span></div>";
+    var pf = eyeProfitFactor(en);
+    var n = e.closed.length;
+    return '<div class="eye-card" data-eye="' + en + '"><span class="nm ' + en + '">' + (leader === en ? "👑 " : "") + EYE_NAMES[en] + '</span><span><span class="pf">' + (pf != null ? "ПФ " + fmt(pf, 2) + " · " + n + " сд." : "") + '</span><span class="eq ' + (pnl >= 0 ? "pos" : "neg") + '">' + fmt(eq, 0) + " ₽ (" + (pnl >= 0 ? "+" : "") + fmt(pnl, 0) + ")</span></span></div>";
   }).join("");
+  el.querySelectorAll("[data-eye]").forEach(function(card){
+    card.addEventListener("click", function(){ openEyeModal(card.getAttribute("data-eye")); });
+  });
+}
+function renderPortfolio(){
+  var el = $("pf-summary"); if (!el) return;
+  var total = 0, rows = [];
+  ["gold","silver","bronze"].forEach(function(en){
+    var eq = equityOf(store.eyes[en], QUOTES);
+    total += eq;
+    rows.push('<div class="pf-eye"><span class="nm ' + en + '">' + EYE_NAMES[en] + '</span><span class="eq">' + fmt(eq, 0) + " ₽</span></div>");
+  });
+  var pnl = total - store.startCash * 3;
+  $("pf-total").textContent = fmt(total, 0) + " ₽ (" + (pnl >= 0 ? "+" : "") + fmt(pnl, 0) + ")";
+  $("pf-total").className = "val " + (pnl >= 0 ? "pos" : "neg");
+  $("pf-eyes").innerHTML = rows.join("");
 }
 function renderSignals(){
   var el = $("sig-list");
-  var rows = Object.keys(QUOTES).map(function(t){
-    return { t: t, p: QUOTES[t].p, ch: QUOTES[t].ch || 0 };
-  }).sort(function(a, b){ return Math.abs(b.ch) - Math.abs(a.ch); }).slice(0, 8);
-  if (!rows.length){ el.innerHTML = '<div class="empty">Жду котировки…</div>'; return; }
+  var rows = Object.keys(CANDLES).map(function(t){
+    var arr = CANDLES[t];
+    if (arr.length < MIN_CANDLES) return null;
+    var sigs = findSignals(arr, arr.length - 1);
+    if (!sigs.length) return null;
+    return { t: t, sigs: sigs, price: arr[arr.length - 1].c };
+  }).filter(Boolean).slice(0, 8);
+  if (!rows.length){ el.innerHTML = '<div class="empty">Нет активных сигналов</div>'; return; }
   el.innerHTML = rows.map(function(r){
-    var dir = r.ch > 0;
-    var btn = dir
-      ? '<button class="sig-btn buy" data-t="' + r.t + '" data-dir="1">Лонг</button>'
-      : '<button class="sig-btn sell" data-t="' + r.t + '" data-dir="-1">Шорт</button>';
-    return '<div class="sig-row"><div><div class="sig-t">' + r.t + '</div><div class="sig-n">' + tickerName(r.t) + "</div></div>" +
-      '<div style="text-align:right"><div class="sig-p">' + fmt(r.p) + ' ₽</div><div class="sig-mom ' + (dir ? "up" : "dn") + '">' + (r.ch > 0 ? "+" : "") + fmt(r.ch, 2) + "%</div></div>" + btn + "</div>";
+    var sig = r.sigs[0];
+    var dir = sig.dir > 0;
+    return '<div class="sig-row"><div><div class="sig-t">' + r.t + '</div><div class="sig-n">' + tickerName(r.t) + " · " + EYE_NAMES[sig.type] + "</div></div>" +
+      '<div style="text-align:right"><div class="sig-p">' + fmt(r.price) + " ₽</div>" +
+      '<button class="sig-btn ' + (dir ? "buy" : "sell") + '" data-t="' + r.t + '" data-dir="' + sig.dir + '" data-type="' + sig.type + '">' + (dir ? "ЛОНГ" : "ШОРТ") + "</button></div></div>";
   }).join("");
   el.querySelectorAll("[data-t]").forEach(function(b){
     b.addEventListener("click", function(){
-      manualTrade(b.getAttribute("data-t"), parseInt(b.getAttribute("data-dir"), 10));
+      manualTrade(b.getAttribute("data-t"), parseInt(b.getAttribute("data-dir"), 10), b.getAttribute("data-type"));
     });
   });
 }
@@ -890,7 +894,7 @@ function renderPositions(){
   var badge = $("pos-badge");
   var all = [];
   ["gold","silver","bronze"].forEach(function(en){
-    store.eyes[en].positions.forEach(function(p){ all.push(Object.assign({}, p)); });
+    store.eyes[en].positions.forEach(function(p){ all.push(p); });
   });
   if (badge){ badge.textContent = all.length; badge.classList.toggle("hidden", !all.length); }
   if (!all.length){ el.innerHTML = '<div class="panel empty">Пока ничего не куплено.<br>Оракул проснётся сам — или тапни «Лонг/Шорт».</div>'; return; }
@@ -903,19 +907,41 @@ function renderPositions(){
     var d = document.createElement("div");
     d.className = "pos " + p.eye;
     d.innerHTML =
-      '<div class="ph"><div><div class="pt">' + p.t + '</div><div class="who">' + (p.dir > 0 ? "Длинная" : "Короткая") + " · " + EYE_NAMES[p.eye] + (isBorrowedType(p.type) ? " · заимств." : "") + "</div></div>" +
+      '<div class="ph"><div><div class="pt">' + p.t + '</div><div class="who">' + (p.dir > 0 ? "Длинная" : "Короткая") + " · " + EYE_NAMES[p.eye] + "</div></div>" +
       '<div class="pnl ' + (pnl >= 0 ? "up" : "dn") + '">' + (pnl >= 0 ? "+" : "") + fmt(pnl, 0) + " ₽ (" + (pct >= 0 ? "+" : "") + fmt(pct, 1) + "%)</div></div>" +
       '<div class="pmeta"><span>вход ' + fmt(p.entry) + "</span><span>сейчас " + fmt(now) + "</span><span>цель " + fmt(p.take) + " · стоп " + fmt(p.stop) + "</span></div>" +
-      '<div class="pmeta" style="margin-top:4px;"><span>обоснование: ' + p.reason + '</span><span>' + (p.daysHeld || 0) + "/" + HOLD_MAX + " дн</span></div>";
-    var b = document.createElement("button");
-    b.className = "btn ghost"; b.textContent = "Сдать позицию";
-    b.addEventListener("click", function(){
+      '<div class="pmeta" style="margin-top:4px;"><span>' + p.reason + '</span><span>' + (p.daysHeld || 0) + "/" + HOLD_MAX + " дн</span></div>";
+    var btnRow = document.createElement("div");
+    btnRow.className = "btn-row";
+    var bFull = document.createElement("button");
+    bFull.className = "btn danger"; bFull.textContent = "Сдать всё";
+    bFull.addEventListener("click", function(){
+      if (!confirm("Закрыть позицию " + p.t + " полностью?")) return;
       var q = QUOTES[p.t];
       var price = q && q.p > 0 ? q.p : p.entry;
       closePosition(p.eye, p, price, "manual", today());
       renderAll();
     });
-    d.appendChild(b);
+    var bHalf = document.createElement("button");
+    bHalf.className = "btn ghost"; bHalf.textContent = "Сдать 50%";
+    bHalf.addEventListener("click", function(){
+      if (!confirm("Закрыть половину позиции " + p.t + "?")) return;
+      var q = QUOTES[p.t];
+      var price = q && q.p > 0 ? q.p : p.entry;
+      var half = Math.floor(p.shares / 2);
+      if (half < 1){ toast("Слишком мало для половины"); return; }
+      var fee = half * price * (FEE + SLIP);
+      var pnl = p.dir * half * (price - p.entry) - fee;
+      store.eyes[p.eye].cash += half * price - fee;
+      store.eyes[p.eye].closed.push({ t: p.t, dir: p.dir, type: p.type, eye: p.eye, entry: p.entry, exit: price, pnl: pnl, kind: "partial", candle: p.candle, closeCandle: today(), when: new Date().toISOString() });
+      p.shares -= half;
+      if (p.shares < 1) store.eyes[p.eye].positions = store.eyes[p.eye].positions.filter(function(x){ return x.key !== p.key; });
+      life(EYE_NAMES[p.eye] + ": " + p.t + " → сдано 50% · " + (pnl >= 0 ? "+" : "") + fmt(pnl, 0) + " ₽", pnl >= 0 ? "ok" : "err");
+      save(); renderAll();
+    });
+    btnRow.appendChild(bFull);
+    btnRow.appendChild(bHalf);
+    d.appendChild(btnRow);
     el.appendChild(d);
   });
 }
@@ -933,23 +959,30 @@ function renderCourt(){
     '<div class="ctile"><div class="k">Winrate</div><div class="v ' + (allClosed.length && wins >= allClosed.length / 2 ? "green" : "red") + '">' + (allClosed.length ? Math.round(wins / allClosed.length * 100) : 0) + "%</div></div>" +
     '<div class="ctile"><div class="k">Сумма ₽</div><div class="v ' + (totalPnl >= 0 ? "green" : "red") + '">' + (totalPnl >= 0 ? "+" : "") + fmt(totalPnl, 0) + "</div></div>" +
     '<div class="ctile"><div class="k">Капитал</div><div class="v">' + fmt(eqSum, 0) + "</div></div>";
-  var pg = $("pulse-grid");
-  var pulse = window._lastPulse;
-  if (pulse){
-    pg.innerHTML =
-      '<div class="ctile"><div class="k">Дыхание</div><div class="v" style="font-size:12px">' + pulse.breath + "</div></div>" +
-      '<div class="ctile"><div class="k">Течение</div><div class="v ' + (pulse.tide === "вверх" ? "green" : pulse.tide === "вниз" ? "red" : "") + '" style="font-size:12px">' + pulse.tide + "</div></div>" +
-      '<div class="ctile"><div class="k">Толпа</div><div class="v" style="font-size:12px">' + pulse.crowd + "</div></div>" +
-      '<div class="ctile"><div class="k">Вверх/вниз</div><div class="v" style="font-size:12px">' + pulse.up + " / " + pulse.dn + "</div></div>";
-  } else {
-    pg.innerHTML = '<div class="ctile" style="grid-column:1/-1"><div class="k">Пульс</div><div class="v" style="font-size:12px">ещё не замерен</div></div>';
+  var svg = $("equity-svg");
+  if (svg){
+    var sorted = allClosed.slice().sort(function(a, b){ return (a.when || "") < (b.when || "") ? -1 : 1; });
+    if (!sorted.length){ svg.innerHTML = '<text x="200" y="40" text-anchor="middle">нет закрытых сделок</text>'; }
+    else {
+      var eq = store.startCash * 3, pts = [];
+      sorted.forEach(function(r){ eq += r.pnl; pts.push(eq); });
+      var minV = Math.min.apply(null, pts.concat([store.startCash * 3])), maxV = Math.max.apply(null, pts.concat([store.startCash * 3]));
+      var span = (maxV - minV) || 1, W = 400, H = 70, pad = 6;
+      var d = pts.map(function(v, i){
+        var x = pad + i * (W - pad * 2) / Math.max(1, pts.length - 1);
+        var y = H - pad - ((v - minV) / span) * (H - pad * 2);
+        return (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+      }).join(" ");
+      var col = pts[pts.length - 1] >= store.startCash * 3 ? "#35e0a1" : "#ff5270";
+      svg.innerHTML = '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="1.8"/>';
+    }
   }
   var hist = $("closed-list");
   if (!allClosed.length){ hist.innerHTML = '<div style="color:var(--dim);text-align:center;">Пока пусто.</div>'; return; }
-  var rows = allClosed.slice().sort(function(a, b){ return (b.when || "") < (a.when || "") ? -1 : 1; }).slice(0, 15);
+  var rows = allClosed.slice().sort(function(a, b){ return (b.when || "") < (a.when || "") ? -1 : 1; }).slice(0, 20);
   hist.innerHTML = rows.map(function(r){
     var cls = r.pnl >= 0 ? "var(--green)" : "var(--red)";
-    return '<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06);"><span>' + EYE_NAMES[r.eye] + " · " + r.t + " · " + (r.kind === "take" ? "тейк" : r.kind === "stop" ? "стоп" : r.kind === "manual" ? "сдача" : "срок") + '</span><span style="color:' + cls + '">' + (r.pnl >= 0 ? "+" : "") + fmt(r.pnl, 0) + " ₽</span></div>";
+    return '<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06);"><span>' + EYE_NAMES[r.eye] + " · " + r.t + " · " + (r.kind === "take" ? "тейк" : r.kind === "stop" ? "стоп" : r.kind === "manual" ? "сдача" : r.kind === "partial" ? "частично" : "срок") + '</span><span style="color:' + cls + '">' + (r.pnl >= 0 ? "+" : "") + fmt(r.pnl, 0) + " ₽</span></div>";
   }).join("");
 }
 function renderPhase(){
@@ -958,38 +991,69 @@ function renderPhase(){
   el.textContent = ph.label;
   el.className = "pill " + ph.phase;
 }
-function renderAll(){
-  renderEyes(); renderSignals(); renderPositions(); renderCourt(); renderLog(); renderPhase();
-}
+function renderAll(){ renderEyes(); renderSignals(); renderPositions(); renderPortfolio(); renderCourt(); renderLog(); renderPhase(); }
 
-// ═══════════════════ РУЧНАЯ ТОРГОВЛЯ ═══════════════════
-window.manualTrade = function(t, dir){
+// ═══════════ ДОСЬЕ ГЛАЗА ═══════════
+var _eyeModalOpen = null;
+function openEyeModal(en){
+  _eyeModalOpen = en;
+  var eye = store.eyes[en];
+  var modal = $("eye-modal");
+  if (!modal) return;
+  $("eye-modal-name").textContent = EYE_NAMES[en];
+  $("eye-modal-nature").textContent = EYE_NAMES[en] + " · " + (getLeader() === en ? "👑 Лидер" : "претендент");
+  var eq = equityOf(eye, QUOTES);
+  var pnl = eq - store.startCash;
+  var pf = eyeProfitFactor(en);
+  var wins = eye.closed.filter(function(r){ return r.pnl > 0; }).length;
+  $("eye-stats").innerHTML =
+    '<div class="ctile"><div class="k">Счёт</div><div class="v ' + (pnl >= 0 ? "green" : "red") + '">' + fmt(eq, 0) + " ₽</div></div>" +
+    '<div class="ctile"><div class="k">P&L</div><div class="v ' + (pnl >= 0 ? "green" : "red") + '">' + (pnl >= 0 ? "+" : "") + fmt(pnl, 0) + "</div></div>" +
+    '<div class="ctile"><div class="k">ПФ</div><div class="v">' + (pf != null ? fmt(pf, 2) : "—") + "</div></div>" +
+    '<div class="ctile"><div class="k">Winrate</div><div class="v">' + (eye.closed.length ? Math.round(wins / eye.closed.length * 100) : 0) + "%</div></div>";
+  $("eye-positions").innerHTML = eye.positions.length ? eye.positions.map(function(p){
+    var q = QUOTES[p.t];
+    var now = q && q.p > 0 ? q.p : p.entry;
+    var pnlNow = p.dir * p.shares * (now - p.entry);
+    return '<div style="font-family:var(--mono);font-size:10px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.06);">' + p.t + " · " + (p.dir > 0 ? "лонг" : "шорт") + " · " + fmt(pnlNow, 0) + " ₽</div>";
+  }).join("") : '<div class="empty">Нет открытых позиций</div>';
+  $("eye-history").innerHTML = eye.closed.length ? eye.closed.slice().reverse().slice(0, 15).map(function(r){
+    var cls = r.pnl >= 0 ? "var(--green)" : "var(--red)";
+    return '<div style="padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06);display:flex;justify-content:space-between;"><span>' + r.t + " · " + r.kind + '</span><span style="color:' + cls + '">' + (r.pnl >= 0 ? "+" : "") + fmt(r.pnl, 0) + " ₽</span></div>";
+  }).join("") : '<div class="empty">Пока пусто</div>';
+  modal.classList.add("show");
+}
+function closeEyeModal(){ var modal = $("eye-modal"); if (modal) modal.classList.remove("show"); _eyeModalOpen = null; }
+
+// ═══════════ РУЧНАЯ ТОРГОВЛЯ ═══════════
+function manualTrade(t, dir, type){
   var q = QUOTES[t];
   if (!q || !(q.p > 0)){ toast("Нет цены"); return; }
-  var sig = { signal: dir, type: "gold", strength: 0.5, reason: "Твоя рука" };
+  var sig = { dir: dir, type: type || "gold", strength: 0.5, reason: "Твоя рука" };
   var arr = CANDLES[t] || [];
   var a = atrAt(arr, arr.length - 1, ATR_N) / q.p;
   if (!(a > 0)) a = 0.01;
+  var cfg = EYE_CFG[type || "gold"];
   var stop, take;
-  if (dir > 0){ stop = q.p * (1 - ATR_STOP * a); take = q.p * (1 + ATR_TAKE * a); }
-  else { stop = q.p * (1 + ATR_STOP * a); take = q.p * (1 - ATR_TAKE * a); }
-  var p = openPosition("gold", sig, t, q.p, stop, take, moscowStamp());
+  if (dir > 0){ stop = q.p * (1 - cfg.stop * a); take = q.p * (1 + cfg.take * a); }
+  else { stop = q.p * (1 + cfg.stop * a); take = q.p * (1 - cfg.take * a); }
+  var p = openPosition(type || "gold", sig, t, q.p, stop, take, moscowStamp(), arr.slice(-60));
   if (p){ save(); renderAll(); } else toast("Не удалось открыть");
-};
+}
 
-// ═══════════════════ ВКЛАДКИ ═══════════════════
+// ═══════════ ВКЛАДКИ ═══════════
 document.querySelectorAll(".tab").forEach(function(btn){
   btn.addEventListener("click", function(){
     document.querySelectorAll(".pane").forEach(function(p){ p.classList.add("hidden"); });
     document.querySelectorAll(".tab").forEach(function(b){ b.classList.remove("active"); });
     btn.classList.add("active");
     $("tab-" + btn.getAttribute("data-tab")).classList.remove("hidden");
-    SND.ping();
     if (btn.getAttribute("data-tab") === "court") renderCourt();
+    if (btn.getAttribute("data-tab") === "pos") renderPortfolio();
   });
 });
 
-// ═══════════════════ ПАМЯТЬ ═══════════════════
+// ═══════════ ПАМЯТЬ ═══════════
 $("btn-wipe").addEventListener("click", function(){
   if (!confirm("Обнулить турнир? Счета вернутся к старту, летопись сотрётся.")) return;
   if (!confirm("Точно? Дороги назад не будет.")) return;
@@ -999,6 +1063,28 @@ $("btn-wipe").addEventListener("click", function(){
   save();
   renderAll();
   toast("Память чиста");
+});
+$("btn-close-all").addEventListener("click", function(){
+  var count = 0;
+  ["gold","silver","bronze"].forEach(function(en){
+    store.eyes[en].positions.slice().forEach(function(p){
+      var q = QUOTES[p.t];
+      var price = q && q.p > 0 ? q.p : p.entry;
+      closePosition(en, p, price, "manual", today());
+      count++;
+    });
+  });
+  if (count){ renderAll(); toast("Закрыто позиций: " + count); }
+  else toast("Нет открытых позиций");
+});
+$("btn-reset-closed").addEventListener("click", function(){
+  if (!confirm("Сбросить закрытые сделки? Журнал останется.")) return;
+  ["gold","silver","bronze"].forEach(function(en){
+    store.eyes[en].closed = [];
+    store.eyes[en].peak = store.eyes[en].cash;
+  });
+  save(); renderAll();
+  toast("Закрытые сделки сброшены");
 });
 $("sw-auto").addEventListener("click", function(){
   store.auto = !store.auto;
@@ -1033,31 +1119,32 @@ $("btn-backup").addEventListener("click", function(){
     a.href = URL.createObjectURL(blob);
     a.download = "oracle_soul_" + today() + ".json";
     document.body.appendChild(a); a.click(); a.remove();
-    journal("копия души записана на диск", "ok");
+    life("копия души записана на диск", "ok");
   } catch(e){ toast("Копия не удалась"); }
 });
-$("btn-diag").addEventListener("click", function(){
-  runRoadDiagnostics();
-});
+$("btn-diag").addEventListener("click", function(){ runRoadDiagnostics(); });
 
-// ═══════════════════ ХОТСПОТЫ ═══════════════════
+// ═══════════ ХОТСПОТЫ ═══════════
 $("eye-spot").addEventListener("click", function(){ runScan(false); });
 $("btn-scan").addEventListener("click", function(){ runScan(false); });
 $("hs-head").addEventListener("click", function(){ document.querySelector('.tab[data-tab="court"]').click(); });
 $("hs-hand-l").addEventListener("click", function(){ document.querySelector('.tab[data-tab="pos"]').click(); });
 $("hs-hand-r").addEventListener("click", function(){ document.querySelector('.tab[data-tab="mem"]').click(); });
 
-// ═══════════════════ СТАРТ ═══════════════════
+// ═══════════ МОДАЛКА ГЛАЗА ═══════════
+$("eye-close").addEventListener("click", closeEyeModal);
+$("eye-modal").addEventListener("click", function(e){ if (e.target === this) closeEyeModal(); });
+
+// ═══════════ СТАРТ ═══════════
 renderAll();
 $("sw-auto").classList.toggle("on", store.auto);
 if ($("risk")) $("risk").value = store.riskPct;
-journal("Оракул-Пришелец 27.2 пробуждён · " + marketPhase().label.toLowerCase(), "ok");
+life("Оракул-Пришелец 32.0 пробуждён · " + marketPhase().label.toLowerCase(), "ok");
 setTimeout(function(){ runScan(false); }, 800);
 startLiveUpdates();
 setInterval(renderPhase, 60000);
 setInterval(function(){
-  var ph = marketPhase();
-  if (ph.phase !== "closed") runScan(true);
+  if (marketPhase().phase !== "closed") runScan(true);
 }, 15 * 60000);
 document.addEventListener("visibilitychange", function(){
   if (!document.hidden) runScan(true);
